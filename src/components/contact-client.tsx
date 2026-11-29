@@ -10,6 +10,7 @@ import { MixedTypographyTitle, NotebookSectionHeader } from "@/components/ui/mix
 import { SketchyFrame, StickyNote } from "@/components/ui/notebook-elements";
 import { motion, useReducedMotion } from "framer-motion";
 import { useState, useMemo, useCallback } from "react";
+import { TURNSTILE_SITE_KEY, TurnstileWidget } from "@/components/turnstile-widget";
 import { useLocale, useTranslations } from "next-intl";
 import { Mail, Phone, MapPin, Github, Linkedin, Twitter, PenTool, BookOpen, Briefcase, Zap, Bot, BarChart3, Code, ShoppingBag, TrendingUp, CheckCircle2, XCircle, Rocket } from "lucide-react";
 
@@ -35,6 +36,8 @@ export function ContactClient() {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [botToken, setBotToken] = useState("");
+  const [botReset, setBotReset] = useState(0);
   const [submitStatus, setSubmitStatus] = useState<{
     type: 'success' | 'error' | null;
     message: string;
@@ -80,6 +83,11 @@ export function ContactClient() {
       setSubmitStatus({ type: 'error', message: t("errorFixErrors") });
       return;
     }
+    if (TURNSTILE_SITE_KEY && !botToken) {
+      // The widget has not produced a token yet (or needs a click): do not send a request that will be refused.
+      setSubmitStatus({ type: 'error', message: t("verifyPending") });
+      return;
+    }
     setIsSubmitting(true);
     setSubmitStatus({ type: null, message: '' });
 
@@ -90,7 +98,7 @@ export function ContactClient() {
           'Content-Type': 'application/json',
         },
         // locale feeds the anonymous contact_sent count (KPI-O-01).
-        body: JSON.stringify({ ...formData, locale }),
+        body: JSON.stringify({ ...formData, locale, turnstileToken: botToken }),
       });
 
       const data = await response.json().catch(() => ({}));
@@ -118,6 +126,7 @@ export function ContactClient() {
         message: t("errorNetwork")
       });
     } finally {
+      setBotReset((n) => n + 1); // tokens are single-use
       setIsSubmitting(false);
     }
   };
@@ -264,6 +273,8 @@ export function ContactClient() {
                 />
                 {errors.message && <p id="message-error" className="text-xs text-destructive font-[family-name:var(--font-doodle)]" role="alert">{errors.message}</p>}
               </div>
+
+              <TurnstileWidget onToken={setBotToken} resetKey={botReset} action="contact" />
 
               <Button type="submit" className="w-full" disabled={isSubmitting} aria-busy={isSubmitting}>
                 {isSubmitting ? (

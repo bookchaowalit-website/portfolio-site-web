@@ -510,7 +510,8 @@
     "allTags": "All Tags",
     "clearTag": "Clear",
     "showingResults": "{count} articles found",
-    "noResults": "No articles found"
+    "noResults": "No articles found",
+    "verifyPending": "Checking that you're not a bot — please try again in a moment."
   },
   "contact": {
     "title": "Get In Touch",
@@ -579,7 +580,8 @@
     "emailMe": "Email Me",
     "quickResponse": "Quick Response",
     "availableGlobally": "Available Globally",
-    "multipleChannels": "Multiple Channels"
+    "multipleChannels": "Multiple Channels",
+    "verifyPending": "Checking that you're not a bot — please try again in a moment."
   },
   "newsletter": {
     "titleWord1": "Stay",
@@ -588,7 +590,8 @@
     "subscribedMessage": "Thanks! You're on the list.",
     "subscribe": "Subscribe",
     "noSpam": "No spam. Unsubscribe anytime.",
-    "errorMessage": "Something went wrong. Please try again."
+    "errorMessage": "Something went wrong. Please try again.",
+    "verifyPending": "Checking that you're not a bot — please try again in a moment."
   },
   "common": {
     "featured": "Featured",

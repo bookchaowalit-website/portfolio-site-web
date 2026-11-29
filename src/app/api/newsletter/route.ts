@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { clientIp, verifyTurnstile } from '@/lib/turnstile';
 
 export const runtime = 'edge';
 
@@ -7,12 +8,21 @@ const NEWSLETTER_AUDIENCE_ID = process.env.RESEND_AUDIENCE_ID;
 
 export async function POST(request: NextRequest) {
   try {
-    const { email } = await request.json();
+    const { email, turnstileToken } = await request.json();
 
     if (!email || typeof email !== 'string' || !email.includes('@')) {
       return NextResponse.json(
         { error: 'Invalid email address' },
         { status: 400 }
+      );
+    }
+
+    // Bot check before the address is added (anti-scraping plan L6). Fails closed in production.
+    const human = await verifyTurnstile(turnstileToken, clientIp(request.headers));
+    if (!human.ok) {
+      return NextResponse.json(
+        { error: 'Please complete the verification and try again', code: 'BOT_CHECK_FAILED' },
+        { status: 403 }
       );
     }
 

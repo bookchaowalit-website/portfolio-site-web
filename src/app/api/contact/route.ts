@@ -1,6 +1,7 @@
 import { after, NextRequest, NextResponse } from 'next/server';
 import { trackServer } from '@/lib/server-analytics';
 import { Resend } from 'resend';
+import { clientIp, verifyTurnstile } from '@/lib/turnstile';
 
 // Initialize Resend only if API key is available
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
@@ -38,7 +39,16 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        const { name, email, subject, message, locale } = body;
+        const { name, email, subject, message, locale, turnstileToken } = body;
+
+        // Bot check before anything is sent (anti-scraping plan L6). Fails closed in production.
+        const human = await verifyTurnstile(turnstileToken, clientIp(request.headers));
+        if (!human.ok) {
+            return NextResponse.json(
+                { error: 'Please complete the verification and try again', code: 'BOT_CHECK_FAILED' },
+                { status: 403 }
+            );
+        }
 
         // Validate type, presence, and size on the server. Client validation is
         // helpful UX, but it cannot protect the email endpoint by itself.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { TURNSTILE_SITE_KEY, TurnstileWidget } from "@/components/turnstile-widget";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { MixedTypographyTitle, NotebookSectionHeader } from "@/components/ui/mixed-typography";
@@ -77,18 +78,24 @@ export function BlogNewsletter() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [botToken, setBotToken] = useState("");
+  const [botReset, setBotReset] = useState(0);
   const [error, setError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
+    if (TURNSTILE_SITE_KEY && !botToken) {
+      setError(t("verifyPending"));
+      return;
+    }
     setLoading(true);
     setError("");
     try {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim() }),
+        body: JSON.stringify({ email: email.trim(), turnstileToken: botToken }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -100,6 +107,7 @@ export function BlogNewsletter() {
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
+      setBotReset((n) => n + 1); // tokens are single-use
       setLoading(false);
     }
   };
@@ -182,6 +190,7 @@ export function BlogNewsletter() {
                   {t("subscribe")}
                 </Button>
               </motion.form>
+              <TurnstileWidget onToken={setBotToken} resetKey={botReset} action="newsletter" />
               {error && (
                 <motion.p
                   initial={false}
