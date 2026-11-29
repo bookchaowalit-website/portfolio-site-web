@@ -2,7 +2,8 @@ import type { MetadataRoute } from 'next'
 
 // AI policy (owner decision 2026-11-29): search engines and AI assistants that fetch a page
 // for a user may read the site; crawlers that collect pages to train models may not.
-// The Vercel Firewall "AI Crawlers" ruleset enforces the same list for bots that ignore robots.txt.
+// The Vercel Firewall "AI Crawlers" ruleset blocks training crawlers that ignore robots.txt; its list is
+// Vercel's own and also covers Applebot, so the firewall bypass rule lets Applebot (Apple search) through.
 const aiTrainingCrawlers = [
   'GPTBot',
   'CCBot',
@@ -15,6 +16,8 @@ const aiTrainingCrawlers = [
   'cohere-training-data-crawler',
   'Diffbot',
   'omgili',
+  'Amazonbot',
+  'AI2Bot',
 ]
 
 export default function robots(): MetadataRoute.Robots {

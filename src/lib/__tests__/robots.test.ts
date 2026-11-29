@@ -9,10 +9,10 @@ test('robots blocks AI training crawlers and keeps search engines and AI assista
   const rules = result.rules as Rule[]
   const training = rules.find((rule) => Array.isArray(rule.userAgent))
   assert.ok(training, 'a rule lists the AI training crawlers')
-  for (const bot of ['GPTBot', 'CCBot', 'Google-Extended', 'ClaudeBot']) {
+  for (const bot of ['GPTBot', 'CCBot', 'Google-Extended', 'ClaudeBot', 'Amazonbot', 'AI2Bot']) {
     assert.ok((training.userAgent as string[]).includes(bot), `${bot} is listed`)
   }
-  for (const bot of ['ChatGPT-User', 'OAI-SearchBot', 'Claude-User', 'PerplexityBot', 'Googlebot']) {
+  for (const bot of ['ChatGPT-User', 'OAI-SearchBot', 'Claude-User', 'PerplexityBot', 'Googlebot', 'Applebot', 'Amzn-SearchBot', 'Amzn-User']) {
     assert.ok(!(training.userAgent as string[]).includes(bot), `${bot} is not blocked`)
   }
   assert.equal(training.disallow, '/')
