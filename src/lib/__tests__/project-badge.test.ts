@@ -53,9 +53,16 @@ describe("unavailable demo copy", () => {
   const messages = (locale: string) => JSON.parse(readFileSync(new URL(`../../../messages/${locale}.json`, import.meta.url), "utf8"));
 
   it("says offline, not 'no deployment' or 'internal', for a live project whose host is down", () => {
-    const booknbook = allProjects.find((project) => project.slug === "booknbook")!;
-    assert.equal(projectDemoState(booknbook), "offline");
+    assert.equal(projectDemoState({ url: "https://consulting.bookchaowalit.com", status: "live", demoUnavailable: true }), "offline");
     assert.deepEqual(unavailableCopy("offline"), { cardNote: "offlinePreviewNote", detailPreview: "previewOffline", detailButton: "demoOffline" });
+  });
+
+  it("calls a retired card with its demo link removed 'retired', not internal (BookNBook, 2026-11-29)", () => {
+    const booknbook = allProjects.find((project) => project.slug === "booknbook")!;
+    assert.equal(booknbook.url, "");
+    assert.equal(projectDemoState(booknbook), "retired");
+    assert.equal(projectDemoState({ url: "", status: "live" }), "none");
+    assert.equal(projectDemoState({ url: "", status: "archived" }), "none");
   });
 
   it("keeps the retired and internal wording for projects with no demo of ours", () => {

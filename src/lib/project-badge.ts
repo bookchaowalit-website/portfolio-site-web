@@ -37,7 +37,8 @@ export type DemoState = "demo" | "offline" | "retired" | "none";
 
 /** "demo": link it. "offline": a live project whose host is down. "retired": archived, no demo. "none": no public URL (internal systems). */
 export function projectDemoState(project: { url: string; status: Status; demoUnavailable?: boolean }): DemoState {
-  if (!project.url) return "none";
+  // A retired demo whose link was removed (url "") is still "retired", not an internal system with no demo.
+  if (!project.url) return project.status === "archived" && project.demoUnavailable ? "retired" : "none";
   if (!project.demoUnavailable) return "demo";
   return project.status === "archived" ? "retired" : "offline";
 }

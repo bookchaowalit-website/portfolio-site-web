@@ -97,11 +97,13 @@ describe("featured cards", () => {
     }
   });
 
-  it("un-features BookNBook while consulting.bookchaowalit.com answers 503", () => {
+  it("keeps BookNBook archived with no demo link since consulting.bookchaowalit.com was removed (2026-11-29)", () => {
     const booknbook = find("booknbook");
     assert.equal(booknbook.featured, false);
     assert.equal(booknbook.featuredRank, undefined);
     assert.equal(booknbook.demoUnavailable, true);
+    assert.equal(booknbook.status, "archived");
+    assert.equal(booknbook.url, "");
   });
 
   it("keeps featured ranks unique", () => {
