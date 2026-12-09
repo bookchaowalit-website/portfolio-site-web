@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { SketchyFrame } from "@/components/ui/notebook-elements";
 import { MixedTypographyTitle } from "@/components/ui/mixed-typography";
 import { useState } from "react";
+import { TURNSTILE_SITE_KEY, TurnstileWidget } from "@/components/turnstile-widget";
 import { Check, Mail, Loader2, AlertCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -14,12 +15,18 @@ export function NewsletterCTA() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [botToken, setBotToken] = useState("");
+  const [botReset, setBotReset] = useState(0);
   const [error, setError] = useState("");
   const t = useTranslations('newsletter');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
+    if (TURNSTILE_SITE_KEY && !botToken) {
+      setError(t("verifyPending"));
+      return;
+    }
 
     setLoading(true);
     setError("");
@@ -28,7 +35,7 @@ export function NewsletterCTA() {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim() }),
+        body: JSON.stringify({ email: email.trim(), turnstileToken: botToken }),
       });
 
       const data = await res.json();
@@ -43,6 +50,7 @@ export function NewsletterCTA() {
     } catch {
       setError(t('errorMessage'));
     } finally {
+      setBotReset((n) => n + 1); // tokens are single-use
       setLoading(false);
     }
   };
@@ -109,6 +117,7 @@ export function NewsletterCTA() {
                   {t('subscribe')}
                 </Button>
               </form>
+              <TurnstileWidget onToken={setBotToken} resetKey={botReset} action="newsletter" />
               {error && (
                 <motion.p
                   initial={reducedMotion ? false : { opacity: 0 }}

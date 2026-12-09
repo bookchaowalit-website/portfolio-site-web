@@ -105,11 +105,19 @@ describe("event catalog", () => {
     const front = review.slice(0, review.indexOf("\n---", 4));
     assert.doesNotMatch(front, /status:\s*template/);
     assert.match(review, /\| Review ID \| OR-201 \|/);
-    // Still pending (backlog-sync acts only on "decided"); the due date is filled in at go-live.
-    assert.match(review, /\| Status \| pending\b[^|]*\|/);
+    // Decided by the owner on 2026-11-26: backlog-sync turns each decision row into a task.
+    assert.match(front, /status:\s*decided\b/);
+    assert.match(review, /\| Status \| decided \d{4}-\d{2}-\d{2}\b[^|]*\|/);
     assert.match(review, /\| Due \| \d{4}-\d{2}-\d{2}\b/);
     assert.match(review, /^\| # \| Decision \| Type \| Owner \| Due \| Tracked in \|$/m);
-    assert.match(review, /^\| 1 \| \[[^\]]+\] \|/m);
+    // Decided rows carry no "[...]" placeholder or proposal mark (backlog-sync skips rows that start
+    // with "["), and each is tracked under its own task key.
+    const rows = [...review.matchAll(/^\| (\d+) \| ([^|]+)\|[^\n]*\| (outcome-review\/OR-201#\d+) \|$/gm)];
+    assert.ok(rows.length >= 1, "at least one decision row");
+    for (const [, n, decision, key] of rows) {
+      assert.doesNotMatch(decision, /^\s*\[/, `row ${n} is still a placeholder or proposal`);
+      assert.equal(key, `outcome-review/OR-201#${n}`);
+    }
     assert.ok(fs.existsSync(path.join(root, "docs/measurement/EXPERIMENT-LOG.md")));
   });
 });

@@ -30,16 +30,15 @@
     "closeMobileMenu": "Close navigation menu"
   },
   "home": {
-    "greeting": "Hello, I'm",
-    "name": "Book (Chaowalit Greepoke)",
+    "greeting": "Hi, I'm",
+    "name": "Book",
     "subtitle": "Generalist and Solopreneur who enjoys solving problems and building things end-to-end. Creating practical and scalable solutions from Bangkok, Thailand",
     "heroAlt": "Chaowalit Greepoke - Generalist",
     "heroWord1": "Generalist",
     "heroWord2": "&",
     "heroWord3": "Solopreneur",
-    "heroWord4": "💡",
     "heroValueProp": "I build full-stack products, integrate AI systems, and grow digital presence — from idea to deployment.",
-    "heroSubtitle": "Working across <strong>software engineering, data, AI, and digital growth</strong> — connecting different tools and technologies to create solutions that are <strong>practical and scalable</strong> 🇹🇭",
+    "heroSubtitle": "Working across <strong>software engineering, data, AI, and digital growth</strong> — connecting different tools and technologies to create solutions that are <strong>practical and scalable</strong>",
     "viewWork": "View My Work",
     "getInTouch": "Get In Touch",
     "skillsTitle": "Knowledge Atlas",
@@ -113,9 +112,9 @@
     "aboutWord1": "About",
     "aboutWord2": "Me",
     "aboutWord3": "👨‍💻",
-    "bangkokBased": "🇹🇭 Bangkok Based",
-    "yearsExperience": "💼 5+ Years Experience",
-    "techGeneralist": "🌐 45 Knowledge Domains",
+    "bangkokBased": "Bangkok Based",
+    "yearsExperience": "5+ Years Experience",
+    "techGeneralist": "45 Knowledge Domains",
     "problemSolving": "Problem Solving",
     "dataAnalysis": "Data & Analysis",
     "creativeDesign": "Creative Design",
@@ -127,7 +126,10 @@
     "viewAllProjects": "View All Projects",
     "blogTitleWord1": "Latest",
     "blogTitleWord2": "Blog",
-    "blogTitleWord3": "Posts"
+    "blogTitleWord3": "Posts",
+    "fullName": "Chaowalit Greepoke",
+    "blogEmpty": "No posts to show here yet.",
+    "blogEmptyCta": "Go to the blog"
   },
   "about": {
     "title": "About Me",
@@ -241,7 +243,7 @@
     "statWip": "WIP",
     "statArchived": "Archived",
     "statStars": "Stars",
-    "statusNote": "Published counts projects that are running (internal tools have no public demo); each label shows its evidence level.",
+    "statusNote": "Published counts projects that are running; internal tools have no public demo. Each label shows its evidence level.",
     "searchLabel": "Search projects",
     "searchPlaceholder": "Search projects... (press / to focus)",
     "browseByDomain": "Browse by domain",
@@ -311,6 +313,7 @@
     "previewLoadFailed": "Preview unavailable right now",
     "retiredPreviewNote": "Retired: no demo of ours remains; the case study records what it was.",
     "internalPreviewNote": "This is an internal system; the case study is the public view.",
+    "offlinePreviewNote": "Offline: the deployment exists but its host is not answering, so no demo is linked.",
     "noProjectsFound": "No projects found.",
     "clearFilters": "Clear filters",
     "footerDescription": "Most projects are standalone Next.js apps deployed independently on Vercel. Mobile apps are built with Flutter.",
@@ -341,18 +344,25 @@
     "laneDescription_growth": "SEO, campaigns, and funnels that turn an audience into measurable growth",
     "laneDescription_knowledge": "Knowledge bases, wikis, and learning paths that make information findable and usable",
     "laneDescription_dev_ai": "Developer utilities and AI playgrounds for building, testing, and debugging faster",
-    "laneDescription_experience": "Galleries, creative tools, and community features built for discovery and connection"
+    "laneDescription_experience": "Galleries, creative tools, and community features built for discovery and connection",
+    "demoOffline": "Offline",
+    "demoRetired": "Retired",
+    "sourceOnly": "Source only",
+    "featuredEmpty": "No featured projects right now.",
+    "designSystemLink": "How these sites are built: five shared shells"
   },
   "projectDetail": {
     "backToProjects": "All projects",
     "breadcrumbProjects": "Projects",
     "visitProject": "Try the demo",
     "demoUnavailable": "No public demo",
+    "demoOffline": "Demo offline",
     "viewSource": "View source",
     "previous": "Previous",
     "next": "Next",
     "screenshotUnavailable": "Screenshot unavailable",
     "previewUnavailable": "No public preview: there is no demo deployment of ours for this project.",
+    "previewOffline": "Demo offline: the deployment exists, but its host is not answering right now, so it is not linked.",
     "projectNotFound": "Project Not Found",
     "projectNotFoundDesc": "The project you're looking for doesn't exist.",
     "relatedProjects": "Related Projects",
@@ -500,7 +510,8 @@
     "allTags": "All Tags",
     "clearTag": "Clear",
     "showingResults": "{count} articles found",
-    "noResults": "No articles found"
+    "noResults": "No articles found",
+    "verifyPending": "Checking that you're not a bot — please try again in a moment."
   },
   "contact": {
     "title": "Get In Touch",
@@ -569,7 +580,8 @@
     "emailMe": "Email Me",
     "quickResponse": "Quick Response",
     "availableGlobally": "Available Globally",
-    "multipleChannels": "Multiple Channels"
+    "multipleChannels": "Multiple Channels",
+    "verifyPending": "Checking that you're not a bot — please try again in a moment."
   },
   "newsletter": {
     "titleWord1": "Stay",
@@ -578,7 +590,8 @@
     "subscribedMessage": "Thanks! You're on the list.",
     "subscribe": "Subscribe",
     "noSpam": "No spam. Unsubscribe anytime.",
-    "errorMessage": "Something went wrong. Please try again."
+    "errorMessage": "Something went wrong. Please try again.",
+    "verifyPending": "Checking that you're not a bot — please try again in a moment."
   },
   "common": {
     "featured": "Featured",
@@ -1356,9 +1369,10 @@
   "analyticsConsent": {
     "region": "Analytics consent",
     "title": "Analytics",
-    "body": "May this site count which pages and projects you open? Counts go to PostHog (EU servers) only if you allow it. Your name, email, messages and searches are never sent, and nothing loads until you choose.",
+    "body": "Count page views and project clicks with PostHog (EU servers)? It loads only if you choose Allow.",
     "decline": "Decline",
     "accept": "Allow analytics",
-    "choices": "Analytics choices"
+    "choices": "Analytics choices",
+    "privacy": "Privacy"
   }
 }
