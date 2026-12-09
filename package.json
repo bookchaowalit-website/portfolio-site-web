@@ -93,11 +93,11 @@
     "postcss": "^8.5.31",
     "@serwist/build": {
       "zod": "$zod",
-      "glob": "^14.0.4"
+      "glob": "^14.0.6"
     },
     "@serwist/next": {
       "zod": "$zod",
-      "glob": "^14.0.4"
+      "glob": "^14.0.6"
     },
     "@serwist/webpack-plugin": {
       "zod": "$zod"
@@ -106,13 +106,17 @@
       "basic-ftp": "^6.2.1"
     },
     "@sentry/bundler-plugins": {
-      "glob": "^14.0.4"
+      "glob": "^14.0.6"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.8"
+      "minimatch": "^11.0.10"
     },
     "@joshwooding/vite-plugin-react-docgen-typescript": {
-      "glob": "^14.0.4"
+      "glob": "^14.0.6"
+    },
+    "terser": "^5.51.3",
+    "lighthouse": {
+      "glob": "^14.0.6"
     }
   }
 }

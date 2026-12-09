@@ -65,3 +65,10 @@ reason = "glob 13 abort-signal bypass; build-time only via serwist, which never 
 id = "GHSA-g3hv-75wg-m249"
 ignoreUntil = 2027-02-01
 reason = "minimatch pattern amplification DoS; reached only with repo-authored glob patterns at lint/build time. Fixed only in minimatch 11, outside every consumer's range. Added 2026-11-02."
+
+# Dev-only: Lighthouse CI (@lhci/cli -> chrome-launcher -> rimraf 3 -> glob 7) removes the temporary
+# Chrome profile it created itself. Every glob 14 copy in the tree was moved to 14.0.9 on 2026-12-09.
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+ignoreUntil = 2027-03-09
+reason = "glob 7.2.3 reached only via @lhci/cli -> chrome-launcher -> rimraf 3 in CI, on a temp directory it made itself. Fixed only in glob 14.0.6, which rimraf 3 cannot take (callback API). Added 2026-12-09."
