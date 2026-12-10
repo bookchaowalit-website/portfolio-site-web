@@ -6,6 +6,7 @@ import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
 import { getTranslations } from "next-intl/server";
 import { getAllBlogPosts, type BlogPost } from '@/lib/blog';
+import { JsonLd } from "@/components/json-ld";
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
@@ -205,21 +206,12 @@ export default async function ProjectDetailPage({ params }: Props) {
         <BreadcrumbNav items={breadcrumbItems} />
       </div>
       <BreadcrumbJsonLd items={breadcrumbItems.map(item => ({ name: item.name, url: item.href ? `${process.env.NEXT_PUBLIC_BASE_URL || 'https://bookchaowalit.com'}${item.href}` : `${process.env.NEXT_PUBLIC_BASE_URL || 'https://bookchaowalit.com'}/${locale}/projects/${slug}` }))} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppJsonLd) }}
-      />
+      <JsonLd data={softwareAppJsonLd} />
       {sourceCodeJsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(sourceCodeJsonLd) }}
-        />
+        <JsonLd data={sourceCodeJsonLd} />
       )}
       {creativeWorkJsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(creativeWorkJsonLd) }}
-        />
+        <JsonLd data={creativeWorkJsonLd} />
       )}
       <ProjectDetailClient project={project} relatedBlogPosts={relatedBlogPosts} />
     </>

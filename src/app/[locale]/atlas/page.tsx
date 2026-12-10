@@ -3,6 +3,7 @@ import { AtlasClient } from '@/components/atlas-client';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
 import inventory from '@/content/domain-inventory.json';
+import { JsonLd } from "@/components/json-ld";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -168,10 +169,7 @@ export default async function AtlasPage({ params }: Props) {
         <BreadcrumbNav items={breadcrumbItems} />
       </div>
       <BreadcrumbJsonLd items={breadcrumbItems.map(item => ({ name: item.name, url: `${baseUrl}/${locale}/atlas` }))} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
 
       {/* Stats Hero Section */}
       <section className="container mx-auto px-4 py-8">

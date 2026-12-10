@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { NowClient } from '@/components/now-client';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
+import { JsonLd } from "@/components/json-ld";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -108,10 +109,7 @@ export default async function NowPage({ params }: Props) {
       <BreadcrumbNav items={[
         { name: locale === 'th' ? 'ตอนนี้' : 'Now' },
       ]} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <NowClient />
     </div>
   );

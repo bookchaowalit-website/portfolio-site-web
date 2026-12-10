@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
+import { JsonLd } from "@/components/json-ld";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -53,21 +54,18 @@ export default async function WebAppsPrivacyPage({ params }: Props) {
     <div className="min-h-screen bg-background py-20">
       <div className="container mx-auto px-4 max-w-4xl">
         <BreadcrumbJsonLd items={breadcrumbItems} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'PrivacyPolicy',
-              name: 'Web Applications Privacy Policy',
-              description: t('subtitle'),
-              url: `${baseUrl}/${locale}/privacy/web-apps`,
-              publisher: {
-                '@type': 'Person',
-                name: 'Chaowalit Greepoke',
-                url: 'https://bookchaowalit.com'
-              }
-            })
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'PrivacyPolicy',
+            name: 'Web Applications Privacy Policy',
+            description: t('subtitle'),
+            url: `${baseUrl}/${locale}/privacy/web-apps`,
+            publisher: {
+              '@type': 'Person',
+              name: 'Chaowalit Greepoke',
+              url: 'https://bookchaowalit.com'
+            }
           }}
         />
         <BreadcrumbNav items={[

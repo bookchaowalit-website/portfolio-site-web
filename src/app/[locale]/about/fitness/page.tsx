@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { FitnessJourneyClient } from '@/components/about/fitness-journey-client';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
+import { JsonLd } from "@/components/json-ld";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -89,10 +90,7 @@ export default async function FitnessJourney({ params }: Props) {
         <BreadcrumbNav items={breadcrumbItems} />
       </div>
       <BreadcrumbJsonLd items={breadcrumbItems.map(item => ({ name: item.name, url: item.href ? `${baseUrl}${item.href}` : `${baseUrl}/${locale}/about/fitness` }))} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <FitnessJourneyClient />
     </>
   );

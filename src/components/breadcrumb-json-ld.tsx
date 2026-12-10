@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/json-ld";
+
 interface BreadcrumbItem {
   name: string;
   url: string;
@@ -20,9 +22,6 @@ export function BreadcrumbJsonLd({ items }: BreadcrumbJsonLdProps) {
   };
 
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-    />
+    <JsonLd data={breadcrumbJsonLd} />
   );
 }

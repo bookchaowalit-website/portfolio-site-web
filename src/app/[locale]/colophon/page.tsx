@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { ColophonClient } from '@/components/colophon-client';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
+import { JsonLd } from "@/components/json-ld";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -95,10 +96,7 @@ export default async function ColophonPage({ params }: Props) {
       <BreadcrumbNav items={[
         { name: locale === 'th' ? 'โคลฟอน' : 'Colophon' },
       ]} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <ColophonClient />
     </div>
   );
