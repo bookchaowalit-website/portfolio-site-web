@@ -5,6 +5,7 @@ import { Link } from '@/i18n/routing';
 import { Button } from '@/components/ui/button';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
+import { serializeJsonLd } from "@/lib/json-ld";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -69,7 +70,7 @@ export default async function PrivacyPage({ params }: Props) {
       <div className="container mx-auto px-4 max-w-4xl">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd({
             '@context': 'https://schema.org',
             '@type': 'WebPage',
             name: locale === 'th' ? 'นโยบายความเป็นส่วนตัว' : 'Privacy Policy',

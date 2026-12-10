@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { TechJourneyClient } from '@/components/about/tech-journey-client';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
+import { serializeJsonLd } from "@/lib/json-ld";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -91,7 +92,7 @@ export default async function TechJourney({ params }: Props) {
       <BreadcrumbJsonLd items={breadcrumbItems.map(item => ({ name: item.name, url: item.href ? `${baseUrl}${item.href}` : `${baseUrl}/${locale}/about/journey` }))} />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <TechJourneyClient />
     </>

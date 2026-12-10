@@ -50,7 +50,32 @@ export function getAllBlogPosts(): BlogPost[] {
   return posts
 }
 
+/** A published post's slug: lowercase words joined by single hyphens, nothing else. */
+const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+
+/** The slugs of the published posts (the `.mdx` files in content/blog). */
+export function getPublishedSlugs(): string[] {
+  if (!fs.existsSync(blogDirectory)) {
+    return []
+  }
+  return fs
+    .readdirSync(blogDirectory)
+    .filter((name) => name.endsWith('.mdx'))
+    .map((name) => name.replace(/\.mdx$/, ''))
+}
+
+/**
+ * True only for the exact slug of a published post. A slug is never joined into
+ * a path before this check, so `x</script>../real-post` cannot resolve to a post.
+ */
+export function isPublishedSlug(slug: unknown): slug is string {
+  return typeof slug === 'string' && SLUG_PATTERN.test(slug) && getPublishedSlugs().includes(slug)
+}
+
 export function getBlogPost(slug: string): BlogPost | null {
+  if (!isPublishedSlug(slug)) {
+    return null
+  }
   try {
     const filePath = path.join(blogDirectory, `${slug}.mdx`)
     const fileContents = fs.readFileSync(filePath, 'utf8')

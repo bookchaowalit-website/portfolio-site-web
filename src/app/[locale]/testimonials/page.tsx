@@ -3,6 +3,7 @@ import { TestimonialsClient } from '@/components/testimonials-client';
 import { testimonials } from '@/data/testimonials';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
+import { serializeJsonLd } from "@/lib/json-ld";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -138,7 +139,7 @@ export default async function TestimonialsPage({ params }: Props) {
       ]} />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <TestimonialsClient testimonials={testimonials} />
     </div>

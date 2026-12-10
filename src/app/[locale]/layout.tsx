@@ -15,6 +15,7 @@ import { MotionProvider } from '@/components/motion-provider';
 import { readConfig } from '@/lib/browser-analytics';
 import { AnalyticsProvider } from "@/components/analytics/analytics-provider";
 import { consentBootScript } from "@/lib/consent-boot";
+import { serializeJsonLd } from "@/lib/json-ld";
 
 const Footer = dynamic(() => import("@/components/footer").then(mod => ({ default: mod.Footer })), {
   loading: () => null
@@ -212,7 +213,7 @@ export default async function LocaleLayout({
         )}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
         />
       </head>
       <body className="antialiased">

@@ -15,6 +15,7 @@ import { TableOfContents } from "@/components/table-of-contents";
 import { extractHeadings } from "@/lib/toc";
 import { getTranslations } from 'next-intl/server';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
+import { serializeJsonLd } from "@/lib/json-ld";
 
 async function RelatedPosts({ currentSlug, currentTags, locale }: { currentSlug: string; currentTags: string[]; locale: string }) {
   const t = await getTranslations({ locale, namespace: 'blog' });
@@ -238,7 +239,7 @@ export default async function BlogPost({ params }: BlogPostPageProps) {
       ]} />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       {/* Breadcrumb */}
       <BreadcrumbNav items={[

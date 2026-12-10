@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { ContactClient } from '@/components/contact-client';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
+import { serializeJsonLd } from "@/lib/json-ld";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -99,7 +100,7 @@ export default async function Contact({ params }: Props) {
     <div className="container mx-auto px-4 py-8 max-w-4xl">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(contactJsonLd) }}
       />
       <BreadcrumbJsonLd items={breadcrumbItems} />
       <BreadcrumbNav items={[
