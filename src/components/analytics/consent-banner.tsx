@@ -90,9 +90,11 @@ export function ConsentBanner({
       role="region"
       aria-label={text.region}
       // One short line plus the two choices (2026-11-18 UX review: the old
-      // title + paragraph banner was ~280px tall on phones). The region's
+      // title + paragraph banner was ~280px tall on phones). 2026-12-10 review:
+      // still covered the hero buttons on a 390px phone, so phones get a
+      // tighter box and shorter copy (two lines of text instead of three). The region's
       // aria-label ("Analytics consent") names it for screen readers.
-      className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-3xl flex-col gap-2 border border-border bg-background p-3 text-sm shadow-lg sm:inset-x-6 sm:bottom-6 sm:flex-row sm:items-center sm:gap-4 sm:px-4"
+      className="fixed inset-x-2 bottom-2 z-50 mx-auto flex max-w-3xl flex-col gap-2 border border-border bg-background p-2.5 text-[13px] shadow-lg sm:inset-x-6 sm:bottom-6 sm:flex-row sm:items-center sm:gap-4 sm:p-3 sm:px-4 sm:text-sm"
     >
       <p className="leading-snug [&:lang(th)]:leading-[1.7] text-foreground sm:flex-1">
         {text.body}{' '}
