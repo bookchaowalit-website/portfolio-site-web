@@ -1369,7 +1369,7 @@
   "analyticsConsent": {
     "region": "Analytics consent",
     "title": "Analytics",
-    "body": "Count page views and project clicks with PostHog (EU servers)? It loads only if you choose Allow.",
+    "body": "Count page views and clicks with PostHog (EU)? Off unless you allow it.",
     "decline": "Decline",
     "accept": "Allow analytics",
     "choices": "Analytics choices",
