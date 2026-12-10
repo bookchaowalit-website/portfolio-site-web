@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { PersonalGrowthClient } from '@/components/about/personal-growth-client';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
-import { serializeJsonLd } from "@/lib/json-ld";
+import { JsonLd } from "@/components/json-ld";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -90,10 +90,7 @@ export default async function PersonalGrowth({ params }: Props) {
         <BreadcrumbNav items={breadcrumbItems} />
       </div>
       <BreadcrumbJsonLd items={breadcrumbItems.map(item => ({ name: item.name, url: item.href ? `${baseUrl}${item.href}` : `${baseUrl}/${locale}/about/growth` }))} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <PersonalGrowthClient />
     </>
   );

@@ -4,7 +4,7 @@ import { ProjectsClient } from '@/components/projects-client';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
 import { allProjects, problemLaneOrder, type ProblemLane } from '@/data/app-projects';
-import { serializeJsonLd } from "@/lib/json-ld";
+import { JsonLd } from "@/components/json-ld";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -131,10 +131,7 @@ export default async function Projects({ params, searchParams }: Props) {
       <BreadcrumbNav items={[
         { name: locale === 'th' ? 'โปรเจกต์' : 'Projects' },
       ]} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <Suspense>
         <ProjectsClient
           initialLane={parseLane(query.focus)}

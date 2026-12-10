@@ -5,7 +5,7 @@ import { BlogSearchAndList } from "@/components/blog-search-and-list";
 import { getTranslations } from 'next-intl/server';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
-import { serializeJsonLd } from "@/lib/json-ld";
+import { JsonLd } from "@/components/json-ld";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -117,10 +117,7 @@ export default async function Blog({ params }: Props) {
       <BreadcrumbNav items={[
         { name: t('title'), href: '/blog' },
       ]} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <BlogHero />
 
       {/* Search + Tag Filter + Blog Posts */}

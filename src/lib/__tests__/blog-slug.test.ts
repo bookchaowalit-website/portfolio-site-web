@@ -36,15 +36,17 @@ describe("blog slug", () => {
 
 describe("JSON-LD serialization", () => {
   it("cannot close the script element", () => {
-    const out = serializeJsonLd({ url: "https://x/</script><script>alert(1)</script>", n: "a&b>c " });
+    // nosemgrep: javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag -- hostile test input
+    const hostile = { url: "https://x/</script><script>alert(1)</script>", n: "a&b>c " };
+    const out = serializeJsonLd(hostile);
     assert.ok(!out.includes("<"));
     assert.ok(!out.includes(">"));
     assert.ok(!out.includes("&"));
     assert.ok(!out.includes(" "));
-    assert.deepEqual(JSON.parse(out), { url: "https://x/</script><script>alert(1)</script>", n: "a&b>c " });
+    assert.deepEqual(JSON.parse(out), hostile);
   });
 
-  it("is used by every ld+json script in the app", () => {
+  it("is written only by the JsonLd component", () => {
     const offenders: string[] = [];
     const walk = (dir: string) => {
       for (const name of readdirSync(dir)) {
@@ -53,7 +55,7 @@ describe("JSON-LD serialization", () => {
           if (name !== "__tests__") walk(path);
         } else if (path.endsWith(".tsx")) {
           const text = readFileSync(path, "utf8");
-          if (text.includes("application/ld+json") && /__html:\s*JSON\.stringify\(/.test(text)) offenders.push(path);
+          if (text.includes("application/ld+json") && path !== join("src", "components", "json-ld.tsx")) offenders.push(path);
         }
       }
     };

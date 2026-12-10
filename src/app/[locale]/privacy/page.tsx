@@ -5,7 +5,7 @@ import { Link } from '@/i18n/routing';
 import { Button } from '@/components/ui/button';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
-import { serializeJsonLd } from "@/lib/json-ld";
+import { JsonLd } from "@/components/json-ld";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -68,9 +68,8 @@ export default async function PrivacyPage({ params }: Props) {
   return (
     <div className="min-h-screen bg-background py-20">
       <div className="container mx-auto px-4 max-w-4xl">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd({
+        <JsonLd
+          data={{
             '@context': 'https://schema.org',
             '@type': 'WebPage',
             name: locale === 'th' ? 'นโยบายความเป็นส่วนตัว' : 'Privacy Policy',
@@ -78,7 +77,7 @@ export default async function PrivacyPage({ params }: Props) {
             description: locale === 'th'
               ? 'นโยบายความเป็นส่วนตัวของเชาวลิต กรีโภค'
               : 'Privacy policy for Chaowalit Greepoke portfolio and applications.',
-          }) }}
+          }}
         />
         <BreadcrumbJsonLd items={breadcrumbItems} />
         <BreadcrumbNav items={[

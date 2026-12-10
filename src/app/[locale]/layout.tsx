@@ -15,7 +15,7 @@ import { MotionProvider } from '@/components/motion-provider';
 import { readConfig } from '@/lib/browser-analytics';
 import { AnalyticsProvider } from "@/components/analytics/analytics-provider";
 import { consentBootScript } from "@/lib/consent-boot";
-import { serializeJsonLd } from "@/lib/json-ld";
+import { JsonLd } from "@/components/json-ld";
 
 const Footer = dynamic(() => import("@/components/footer").then(mod => ({ default: mod.Footer })), {
   loading: () => null
@@ -211,10 +211,7 @@ export default async function LocaleLayout({
           // Before first paint: hide the banner for visitors who already chose.
           <script dangerouslySetInnerHTML={{ __html: consentBootScript() }} />
         )}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
-        />
+        <JsonLd data={structuredData} />
       </head>
       <body className="antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>

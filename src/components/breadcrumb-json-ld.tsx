@@ -1,4 +1,4 @@
-import { serializeJsonLd } from "@/lib/json-ld";
+import { JsonLd } from "@/components/json-ld";
 
 interface BreadcrumbItem {
   name: string;
@@ -22,9 +22,6 @@ export function BreadcrumbJsonLd({ items }: BreadcrumbJsonLdProps) {
   };
 
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
-    />
+    <JsonLd data={breadcrumbJsonLd} />
   );
 }

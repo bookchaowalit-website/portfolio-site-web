@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { AboutClient } from '@/components/about-client';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
-import { serializeJsonLd } from "@/lib/json-ld";
+import { JsonLd } from "@/components/json-ld";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -138,10 +138,7 @@ export default async function About({ params }: Props) {
       <BreadcrumbNav items={[
         { name: locale === 'th' ? 'เกี่ยวกับ' : 'About' },
       ]} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
-      />
+      <JsonLd data={faqJsonLd} />
       <AboutClient />
     </div>
   );

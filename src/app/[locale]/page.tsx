@@ -4,7 +4,7 @@ import { HeroSection } from '@/components/lazy/hero-section';
 import { SectionNav } from '@/components/section-nav';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { getAllBlogPosts } from '@/lib/blog';
-import { serializeJsonLd } from "@/lib/json-ld";
+import { JsonLd } from "@/components/json-ld";
 
 // Loading skeleton with notebook theme
 const SectionSkeleton = ({ height = 'h-64' }: { height?: string }) => (
@@ -165,10 +165,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
-      />
+      <JsonLd data={faqJsonLd} />
       <SectionNav />
       <div className="container mx-auto px-4 space-y-16 md:space-y-20 lg:space-y-24">
       <div id="hero">

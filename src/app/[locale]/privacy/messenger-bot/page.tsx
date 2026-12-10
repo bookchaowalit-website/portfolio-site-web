@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
-import { serializeJsonLd } from "@/lib/json-ld";
+import { JsonLd } from "@/components/json-ld";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -54,21 +54,18 @@ export default async function MessengerBotPrivacyPage({ params }: Props) {
     <div className="min-h-screen bg-background py-20">
       <div className="container mx-auto px-4 max-w-4xl">
         <BreadcrumbJsonLd items={breadcrumbItems} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: serializeJsonLd({
-              '@context': 'https://schema.org',
-              '@type': 'PrivacyPolicy',
-              name: 'Messenger Bot Privacy Policy',
-              description: t('subtitle'),
-              url: `${baseUrl}/${locale}/privacy/messenger-bot`,
-              publisher: {
-                '@type': 'Person',
-                name: 'Chaowalit Greepoke',
-                url: 'https://bookchaowalit.com'
-              }
-            })
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'PrivacyPolicy',
+            name: 'Messenger Bot Privacy Policy',
+            description: t('subtitle'),
+            url: `${baseUrl}/${locale}/privacy/messenger-bot`,
+            publisher: {
+              '@type': 'Person',
+              name: 'Chaowalit Greepoke',
+              url: 'https://bookchaowalit.com'
+            }
           }}
         />
         <BreadcrumbNav items={[
