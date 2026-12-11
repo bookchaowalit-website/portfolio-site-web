@@ -58,6 +58,10 @@ export function reserveScrollSpace(el: HTMLElement | null) {
     const space = el.offsetHeight ? `${el.offsetHeight + BANNER_GAP_PX}px` : ''
     root.style.scrollPaddingBottom = space
     document.body.style.paddingBottom = space
+    // Fixed corner buttons (back to top, section menus) sit this much higher
+    // so the bar never covers them (WCAG 2.4.11, design floor).
+    if (el.offsetHeight) root.style.setProperty('--consent-bar-h', `${el.offsetHeight}px`)
+    else root.style.removeProperty('--consent-bar-h')
   }
   apply()
   const observer = new ResizeObserver(apply)
@@ -66,6 +70,7 @@ export function reserveScrollSpace(el: HTMLElement | null) {
     observer.disconnect()
     root.style.scrollPaddingBottom = ''
     document.body.style.paddingBottom = ''
+    root.style.removeProperty('--consent-bar-h')
   }
 }
 

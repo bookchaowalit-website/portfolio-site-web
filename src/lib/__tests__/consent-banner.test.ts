@@ -160,12 +160,18 @@ describe("consent banner", () => {
       observe() {}
       disconnect() { this.disconnected = true; }
     };
-    g.document = { documentElement: { style: {} }, body: { style: {} } };
+    const rootStyle: any = {
+      props: {} as Record<string, string>,
+      setProperty(k: string, v: string) { this.props[k] = v; },
+      removeProperty(k: string) { delete this.props[k]; },
+    };
+    g.document = { documentElement: { style: rootStyle }, body: { style: {} } };
     try {
       const el = { offsetHeight: 120 };
       const cleanup = banner.reserveScrollSpace(el);
       assert.equal(g.document.documentElement.style.scrollPaddingBottom, "152px");
       assert.equal(g.document.body.style.paddingBottom, "152px");
+      assert.equal(rootStyle.props["--consent-bar-h"], "120px");
       el.offsetHeight = 200; // narrow screen: the text wraps and the banner grows
       observers[0].cb();
       assert.equal(g.document.documentElement.style.scrollPaddingBottom, "232px");
@@ -173,6 +179,7 @@ describe("consent banner", () => {
       assert.equal(observers[0].disconnected, true);
       assert.equal(g.document.documentElement.style.scrollPaddingBottom, "");
       assert.equal(g.document.body.style.paddingBottom, "");
+      assert.equal(rootStyle.props["--consent-bar-h"], undefined);
       assert.equal(banner.reserveScrollSpace(null), undefined);
     } finally {
       delete g.ResizeObserver;

@@ -44,7 +44,7 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "lg:hidden fixed bottom-20 right-6 z-40 rounded-full p-3 shadow-lg",
+          "lg:hidden fixed bottom-[calc(5rem+var(--consent-bar-h,0px))] right-6 z-40 rounded-full p-3 shadow-lg",
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
           "transition-all duration-300"
         )}
