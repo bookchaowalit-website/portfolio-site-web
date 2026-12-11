@@ -23,7 +23,6 @@ check /th
 check /en/projects
 check /en/projects/booktrading
 check /en/projects/base64
-check /en/projects/localcrm
 
 # Cards must not link the pre-rename bookchaowalit-<slug>-frontend repositories.
 legacy=$(curl -sS -L --max-time 30 "$BASE/en/projects" | grep -oE 'github\.com/bookchaowalit-website/bookchaowalit-[a-z0-9-]+-frontend' | sort -u || true)

@@ -15,8 +15,8 @@ import {
 
 describe("portfolio catalog integrity", () => {
   it("keeps the current catalog count and status breakdown explicit", () => {
-    assert.equal(allProjects.length, 129);
-    assert.deepEqual(getProjectStatusCounts(), { live: 117, wip: 0, archived: 12 });
+    assert.equal(allProjects.length, 128);
+    assert.deepEqual(getProjectStatusCounts(), { live: 117, wip: 0, archived: 11 });
   });
 
   it("keeps project records addressable and case-study complete", () => {
@@ -41,7 +41,7 @@ describe("portfolio catalog integrity", () => {
   it("hides source links that are currently unavailable", () => {
     assert.deepEqual(
       allProjects.filter((project) => project.sourceUnavailable).map((project) => project.slug).sort(),
-      ["booknbook", "digital-products", "legal-templates", "linerichmenu", "localcrm", "philosophy-archive", "religion-compare"],
+      ["booknbook", "digital-products", "legal-templates", "linerichmenu", "philosophy-archive", "religion-compare"],
     );
   });
 
@@ -49,7 +49,7 @@ describe("portfolio catalog integrity", () => {
     for (const project of allProjects) {
       assert.equal(publicSourceUrl(project), project.sourceUnavailable ? "" : project.githubUrl, project.slug);
     }
-    for (const slug of ["localcrm", "digital-products"]) {
+    for (const slug of ["digital-products"]) {
       const project = allProjects.find((item) => item.slug === slug);
       assert.equal(project?.githubUrl, "", `${slug} ships no source URL to the client bundle`);
     }
