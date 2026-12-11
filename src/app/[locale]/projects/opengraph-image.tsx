@@ -82,7 +82,7 @@ export default async function Image() {
                 {cat.label}
               </div>
               <div style={{ fontSize: "14px", color: "#666" }}>
-                {cat.count} projects
+                {`${cat.count} projects`}
               </div>
             </div>
           ))}
