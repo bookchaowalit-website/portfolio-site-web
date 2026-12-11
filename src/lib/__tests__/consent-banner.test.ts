@@ -98,6 +98,20 @@ describe("consent banner", () => {
     });
   }
 
+  it("is a compact bar pinned to the bottom edge, in the corner from lg up (2026-12-11 UX review)", () => {
+    // The floating card (bottom-2 / bottom-6, shadow) covered the hero buttons
+    // on laptops and phones. Now: flush with the bottom edge, full width on
+    // phones and tablets, and from lg a corner bar narrower than the space
+    // beside the centred hero buttons (half the viewport minus 11rem).
+    const html = renderToStaticMarkup(React.createElement(banner.ConsentBanner, { text: text("en"), onAccept() {}, onDecline() {} }));
+    const region = /<div([^>]*role="region"[^>]*)>/.exec(html)![1];
+    const cls = /class="([^"]+)"/.exec(region)![1].split(/\s+/);
+    for (const c of ["fixed", "inset-x-0", "bottom-0", "border-t", "bg-background", "lg:left-auto", "lg:w-[min(34rem,calc(50vw-11rem))]"]) {
+      assert.ok(cls.includes(c), `region has ${c}`);
+    }
+    assert.ok(!cls.some((c) => /^(sm:)?(bottom|inset-x)-[1-9]/.test(c) || /shadow/.test(c)), "no floating gap or shadow");
+  });
+
   it("marks the first-visit banner so the pre-paint script can hide it for returning visitors", () => {
     const first = renderToStaticMarkup(React.createElement(banner.ConsentBanner, { text: text("en"), onAccept() {}, onDecline() {} }));
     assert.match(first, /data-consent-banner="initial"/);
