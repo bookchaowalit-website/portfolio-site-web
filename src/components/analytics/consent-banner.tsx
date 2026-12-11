@@ -42,7 +42,7 @@ export function panelFor(slot: PanelSlot, enabled: boolean, consent: Consent, re
 // Monochrome, sharp corners, hairline border (DESIGN.md). One class string for
 // both buttons so neither choice looks preferred.
 const CHOICE_BUTTON =
-  'inline-flex min-h-[44px] w-full items-center justify-center border border-foreground bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-w-[8rem]'
+  'inline-flex min-h-[44px] w-full items-center justify-center border border-foreground bg-background px-3 py-1.5 text-[13px] font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-w-[8rem] sm:px-4 sm:text-sm'
 
 // WCAG 2.4.11: the fixed banner must not hide the focused control. While it is
 // shown, its height (plus the bottom gap) is reserved as scroll padding, so
@@ -58,6 +58,10 @@ export function reserveScrollSpace(el: HTMLElement | null) {
     const space = el.offsetHeight ? `${el.offsetHeight + BANNER_GAP_PX}px` : ''
     root.style.scrollPaddingBottom = space
     document.body.style.paddingBottom = space
+    // Fixed corner buttons (back to top, section menus) sit this much higher
+    // so the bar never covers them (WCAG 2.4.11, design floor).
+    if (el.offsetHeight) root.style.setProperty('--consent-bar-h', `${el.offsetHeight}px`)
+    else root.style.removeProperty('--consent-bar-h')
   }
   apply()
   const observer = new ResizeObserver(apply)
@@ -66,6 +70,7 @@ export function reserveScrollSpace(el: HTMLElement | null) {
     observer.disconnect()
     root.style.scrollPaddingBottom = ''
     document.body.style.paddingBottom = ''
+    root.style.removeProperty('--consent-bar-h')
   }
 }
 
@@ -89,27 +94,31 @@ export function ConsentBanner({
       data-consent-banner={reopened ? 'reopened' : 'initial'}
       role="region"
       aria-label={text.region}
-      // One short line plus the two choices (2026-11-18 UX review: the old
-      // title + paragraph banner was ~280px tall on phones). 2026-12-10 review:
-      // still covered the hero buttons on a 390px phone, so phones get a
-      // tighter box and shorter copy (two lines of text instead of three). The region's
-      // aria-label ("Analytics consent") names it for screen readers.
-      className="fixed inset-x-2 bottom-2 z-50 mx-auto flex max-w-3xl flex-col gap-2 border border-border bg-background p-2.5 text-[13px] shadow-lg sm:inset-x-6 sm:bottom-6 sm:flex-row sm:items-center sm:gap-4 sm:p-3 sm:px-4 sm:text-sm"
+      // A compact bar pinned to the bottom edge with a hairline border
+      // (2026-12-11 UX review: the floating card covered "View My Work" and
+      // "Get In Touch" on laptops and phones). Phones: full width, the line of
+      // text above the two choices. Tablets: full width, one row. From lg up
+      // it sits in the bottom-right corner and stays narrower than the space
+      // beside the centred hero buttons, so it never covers them. The
+      // region's aria-label ("Analytics consent") names it for screen readers.
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] text-[12px] sm:text-[13px] lg:left-auto lg:w-[min(34rem,calc(50vw-11rem))] lg:border-l"
     >
-      <p className="leading-snug [&:lang(th)]:leading-[1.7] text-foreground sm:flex-1">
-        {text.body}{' '}
-        <a href={text.privacyHref} className="whitespace-nowrap underline underline-offset-4 hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          {text.privacy}
-        </a>
-      </p>
-      {/* Two 1fr columns: both buttons take the width of the longer label. */}
-      <div className="grid shrink-0 grid-cols-2 gap-2">
-        <button type="button" className={CHOICE_BUTTON} onClick={onDecline}>
-          {text.decline}
-        </button>
-        <button type="button" className={CHOICE_BUTTON} onClick={onAccept}>
-          {text.accept}
-        </button>
+      <div className="mx-auto flex max-w-5xl flex-col gap-1.5 px-3 py-2 sm:flex-row sm:items-center sm:gap-4 sm:px-6 sm:py-1.5 lg:flex-col lg:items-stretch lg:gap-2 lg:px-4 lg:py-2 xl:flex-row xl:items-center">
+        <p className="leading-snug [&:lang(th)]:leading-[1.7] text-foreground sm:flex-1">
+          {text.body}{' '}
+          <a href={text.privacyHref} className="whitespace-nowrap underline underline-offset-4 hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            {text.privacy}
+          </a>
+        </p>
+        {/* Two 1fr columns: both buttons take the width of the longer label. */}
+        <div className="grid shrink-0 grid-cols-2 gap-2">
+          <button type="button" className={CHOICE_BUTTON} onClick={onDecline}>
+            {text.decline}
+          </button>
+          <button type="button" className={CHOICE_BUTTON} onClick={onAccept}>
+            {text.accept}
+          </button>
+        </div>
       </div>
     </div>
   )

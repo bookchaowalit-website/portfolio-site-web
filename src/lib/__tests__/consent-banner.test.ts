@@ -98,6 +98,20 @@ describe("consent banner", () => {
     });
   }
 
+  it("is a compact bar pinned to the bottom edge, in the corner from lg up (2026-12-11 UX review)", () => {
+    // The floating card (bottom-2 / bottom-6, shadow) covered the hero buttons
+    // on laptops and phones. Now: flush with the bottom edge, full width on
+    // phones and tablets, and from lg a corner bar narrower than the space
+    // beside the centred hero buttons (half the viewport minus 11rem).
+    const html = renderToStaticMarkup(React.createElement(banner.ConsentBanner, { text: text("en"), onAccept() {}, onDecline() {} }));
+    const region = /<div([^>]*role="region"[^>]*)>/.exec(html)![1];
+    const cls = /class="([^"]+)"/.exec(region)![1].split(/\s+/);
+    for (const c of ["fixed", "inset-x-0", "bottom-0", "border-t", "bg-background", "lg:left-auto", "lg:w-[min(34rem,calc(50vw-11rem))]"]) {
+      assert.ok(cls.includes(c), `region has ${c}`);
+    }
+    assert.ok(!cls.some((c) => /^(sm:)?(bottom|inset-x)-[1-9]/.test(c) || /shadow/.test(c)), "no floating gap or shadow");
+  });
+
   it("marks the first-visit banner so the pre-paint script can hide it for returning visitors", () => {
     const first = renderToStaticMarkup(React.createElement(banner.ConsentBanner, { text: text("en"), onAccept() {}, onDecline() {} }));
     assert.match(first, /data-consent-banner="initial"/);
@@ -146,12 +160,18 @@ describe("consent banner", () => {
       observe() {}
       disconnect() { this.disconnected = true; }
     };
-    g.document = { documentElement: { style: {} }, body: { style: {} } };
+    const rootStyle: any = {
+      props: {} as Record<string, string>,
+      setProperty(k: string, v: string) { this.props[k] = v; },
+      removeProperty(k: string) { delete this.props[k]; },
+    };
+    g.document = { documentElement: { style: rootStyle }, body: { style: {} } };
     try {
       const el = { offsetHeight: 120 };
       const cleanup = banner.reserveScrollSpace(el);
       assert.equal(g.document.documentElement.style.scrollPaddingBottom, "152px");
       assert.equal(g.document.body.style.paddingBottom, "152px");
+      assert.equal(rootStyle.props["--consent-bar-h"], "120px");
       el.offsetHeight = 200; // narrow screen: the text wraps and the banner grows
       observers[0].cb();
       assert.equal(g.document.documentElement.style.scrollPaddingBottom, "232px");
@@ -159,6 +179,7 @@ describe("consent banner", () => {
       assert.equal(observers[0].disconnected, true);
       assert.equal(g.document.documentElement.style.scrollPaddingBottom, "");
       assert.equal(g.document.body.style.paddingBottom, "");
+      assert.equal(rootStyle.props["--consent-bar-h"], undefined);
       assert.equal(banner.reserveScrollSpace(null), undefined);
     } finally {
       delete g.ResizeObserver;
