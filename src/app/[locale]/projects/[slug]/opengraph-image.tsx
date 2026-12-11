@@ -72,7 +72,7 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
               ))}
               {tech.length > 5 && (
                 <div style={{ fontSize: 14, padding: '6px 14px', color: '#666' }}>
-                  +{tech.length - 5} more
+                  {`+${tech.length - 5} more`}
                 </div>
               )}
             </div>
