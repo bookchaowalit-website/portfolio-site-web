@@ -17,7 +17,7 @@ describe("project stars", () => {
     const projects = [
       { slug: "booktrading", repo: "bookchaowalit-ai/finance-booktrading" },
       { slug: "base64", repo: "bookchaowalit-website/devtools-suite-web" },
-      { slug: "localcrm" },
+      { slug: "no-source" },
     ];
     const stars = starsBySlug(
       [
