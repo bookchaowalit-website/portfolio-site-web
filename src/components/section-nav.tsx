@@ -120,7 +120,7 @@ export function SectionNav() {
       </motion.nav>
 
       {/* Mobile: floating pill button + expandable picker */}
-      <div className="fixed bottom-4 right-4 z-40 lg:hidden" ref={mobileRef}>
+      <div className="fixed bottom-[calc(1rem+var(--consent-bar-h,0px))] right-4 z-40 lg:hidden" ref={mobileRef}>
         <AnimatePresence>
           {mobileOpen && (
             <motion.div

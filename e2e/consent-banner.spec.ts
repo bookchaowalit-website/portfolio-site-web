@@ -79,6 +79,43 @@ for (const path of ['/en', '/th']) {
   }
 }
 
+// 2026-12-11 UX review: the floating banner covered "View My Work" and "Get In
+// Touch". The bar is pinned to the bottom edge (a corner bar from lg up). On a
+// laptop the hero buttons stay visible and clickable with the bar up; at every
+// width, scrolling them into view or tabbing to them puts them clear of the bar.
+const heroButtons = 'main section a[href$="/projects"], main section a[href$="/contact"]';
+const coveredByBar = (els: Element[]) => {
+  const bar = [...document.querySelectorAll('[data-consent-banner]')].find((e) => (e as HTMLElement).offsetHeight > 0)!;
+  const b = bar.getBoundingClientRect();
+  return els.slice(0, 2).map((el) => {
+    const r = el.getBoundingClientRect();
+    const overlap = r.bottom > b.top && r.top < Math.min(b.bottom, innerHeight) && r.right > b.left && r.left < b.right;
+    const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return { overlap, clickable: !!top && (top === el || el.contains(top)) };
+  });
+};
+for (const path of ['/en', '/th']) {
+  for (const [width, height] of [[1024, 900], [1440, 900], [1440, 800]] as const) {
+    test(`hero buttons are not covered by the bar on load at ${width}x${height} (${path})`, async ({ browser }) => {
+      const context = await browser.newContext({ viewport: { width, height } });
+      const page = await context.newPage();
+      await page.goto(path, { waitUntil: 'networkidle' });
+      for (const r of await page.locator(heroButtons).evaluateAll(coveredByBar)) expect(r.overlap).toBe(false);
+      await context.close();
+    });
+  }
+  for (const width of [320, 375, 768, 1024, 1440]) {
+    test(`hero buttons scroll clear of the bar and are clickable at ${width}px (${path})`, async ({ browser }) => {
+      const context = await browser.newContext({ viewport: { width, height: 900 } });
+      const page = await context.newPage();
+      await page.goto(path, { waitUntil: 'networkidle' });
+      await page.locator(heroButtons).nth(1).evaluate((el) => el.scrollIntoView({ block: 'end', behavior: 'instant' }));
+      for (const r of await page.locator(heroButtons).evaluateAll(coveredByBar)) expect(r).toEqual({ overlap: false, clickable: true });
+      await context.close();
+    });
+  }
+}
+
 for (const answer of ['granted', 'denied'] as const) {
   test(`returning visitor (${answer}): banner never painted, not even one frame`, async ({ browser, baseURL }) => {
     const context = await browser.newContext();
