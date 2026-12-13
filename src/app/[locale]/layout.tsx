@@ -169,7 +169,12 @@ export default async function LocaleLayout({
           "https://dev.to/bookchaowalit",
           "https://medium.com/@bookchaowalit",
           "https://www.upwork.com/freelancers/~01bb8b7612ad1fd8bc",
-          "https://fastwork.co/user/bookchao",
+          "https://fastwork.co/user/bookchaowalit",
+          "https://huggingface.co/bookchaowalit",
+          "https://www.facebook.com/profile.php?id=61590089473279",
+          "https://www.tiktok.com/@bookchaowalit",
+          "https://www.instagram.com/bookchaowalit_/",
+          "https://line.me/R/ti/p/@570ncdth",
           "https://www.strava.com/athletes/bookchaowalit"
         ]
       },
