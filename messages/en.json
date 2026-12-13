@@ -476,9 +476,9 @@
     "readMore": "Read More",
     "read": "Read →",
     "stayUpdated": "Stay Updated",
-    "newsletterDescription": "Subscribe to my newsletter to get the latest articles and updates delivered straight to your inbox.",
+    "newsletterDescription": "Get the free 25-point checklist for putting an AI app into real use on your own, plus a short AI + DevOps email every Sunday.",
     "emailPlaceholder": "Enter your email",
-    "subscribe": "Subscribe",
+    "subscribe": "Send me the checklist",
     "backToBlog": "← Back to Blog",
     "share": "Share",
     "about": "About",
@@ -511,7 +511,9 @@
     "clearTag": "Clear",
     "showingResults": "{count} articles found",
     "noResults": "No articles found",
-    "verifyPending": "Checking that you're not a bot — please try again in a moment."
+    "verifyPending": "Checking that you're not a bot — please try again in a moment.",
+    "subscribed": "Done! Check your inbox for the checklist.",
+    "newsletterConsent": "Your email is used only for the checklist and the weekly letter. Never sold. Unsubscribe from any email (see the privacy policy)."
   },
   "contact": {
     "title": "Get In Touch",
@@ -584,12 +586,12 @@
     "verifyPending": "Checking that you're not a bot — please try again in a moment."
   },
   "newsletter": {
-    "titleWord1": "Stay",
-    "titleWord2": "Updated!",
-    "description": "Get the latest articles on business strategy, digital products, creative insights, and solopreneur journeys delivered to your inbox.",
-    "subscribedMessage": "Thanks! You're on the list.",
-    "subscribe": "Subscribe",
-    "noSpam": "No spam. Unsubscribe anytime.",
+    "titleWord1": "Free",
+    "titleWord2": "checklist!",
+    "description": "25 checks to put an AI app into real use on your own: deploys, backups, uptime and AI costs. Plus one short email every Sunday.",
+    "subscribedMessage": "Done! Check your inbox for the checklist.",
+    "subscribe": "Send me the checklist",
+    "noSpam": "Your email is used only for the checklist and the weekly letter. Never sold. Unsubscribe from any email (see the privacy policy).",
     "errorMessage": "Something went wrong. Please try again.",
     "verifyPending": "Checking that you're not a bot — please try again in a moment."
   },
@@ -629,13 +631,15 @@
         "title": "Information We Collect",
         "website_analytics": "Optional usage analytics (PostHog, EU servers), only if you allow it in the analytics banner; cookieless page counts (Vercel Web Analytics)",
         "contact_info": "Contact form submissions",
-        "usage_data": "General usage patterns and preferences"
+        "usage_data": "General usage patterns and preferences",
+        "newsletter": "The email address you enter in the newsletter form (stored with the email provider Kit)"
       },
       "data_usage": {
         "title": "How We Use Information",
         "improve_services": "To improve our services and user experience",
         "respond_inquiries": "To respond to inquiries and provide support",
-        "analytics": "To analyze website performance and usage patterns"
+        "analytics": "To analyze website performance and usage patterns",
+        "newsletter": "To send the checklist and the weekly letter you signed up for; unsubscribe from the link in any email"
       },
       "contact": {
         "title": "Contact Information",

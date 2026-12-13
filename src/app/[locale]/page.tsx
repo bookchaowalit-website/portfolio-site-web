@@ -5,6 +5,7 @@ import { SectionNav } from '@/components/section-nav';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { getAllBlogPosts } from '@/lib/blog';
 import { JsonLd } from "@/components/json-ld";
+import { newsletterProvider } from "@/lib/newsletter";
 
 // Loading skeleton with notebook theme
 const SectionSkeleton = ({ height = 'h-64' }: { height?: string }) => (
@@ -23,6 +24,10 @@ const FeaturedProjects = dynamic(() => import('@/components/lazy/featured-projec
 });
 
 const BlogSection = dynamic(() => import('@/components/lazy/blog-section').then(mod => ({ default: mod.BlogSection })), {
+  loading: () => <SectionSkeleton height="h-64" />
+});
+
+const NewsletterCTA = dynamic(() => import('@/components/lazy/newsletter-cta').then(mod => ({ default: mod.NewsletterCTA })), {
   loading: () => <SectionSkeleton height="h-64" />
 });
 
@@ -186,6 +191,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <BlogSection blogPosts={blogPosts} />
         </div>
       </ErrorBoundary>
+      {newsletterProvider() && (
+        <ErrorBoundary>
+          <div id="newsletter">
+            <NewsletterCTA />
+          </div>
+        </ErrorBoundary>
+      )}
       <ErrorBoundary>
         <div id="contact">
           <ContactSection />

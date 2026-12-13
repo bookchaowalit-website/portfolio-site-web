@@ -6,6 +6,7 @@ import { getTranslations } from 'next-intl/server';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
 import { JsonLd } from "@/components/json-ld";
+import { newsletterProvider } from "@/lib/newsletter";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -124,7 +125,7 @@ export default async function Blog({ params }: Props) {
       <BlogSearchAndList allPosts={allPosts} />
 
       {/* Newsletter Signup */}
-      <BlogNewsletter />
+      {newsletterProvider() && <BlogNewsletter />}
     </div>
   );
 }
