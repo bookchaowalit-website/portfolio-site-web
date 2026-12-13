@@ -203,6 +203,9 @@ export function BlogNewsletter() {
               )}
             </>
           )}
+          <p className="text-xs text-muted-foreground mt-4 font-[family-name:var(--font-doodle)]">
+            {t("newsletterConsent")}
+          </p>
         </div>
       </SketchyFrame>
     </motion.section>
