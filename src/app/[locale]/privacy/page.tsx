@@ -112,6 +112,7 @@ export default async function PrivacyPage({ params }: Props) {
               <ul className="list-disc list-inside text-muted-foreground space-y-1">
                 <li>{t('general.data_collection.website_analytics')}</li>
                 <li>{t('general.data_collection.contact_info')}</li>
+                <li>{t('general.data_collection.newsletter')}</li>
                 <li>{t('general.data_collection.usage_data')}</li>
               </ul>
             </div>
@@ -121,6 +122,7 @@ export default async function PrivacyPage({ params }: Props) {
               <ul className="list-disc list-inside text-muted-foreground space-y-1">
                 <li>{t('general.data_usage.improve_services')}</li>
                 <li>{t('general.data_usage.respond_inquiries')}</li>
+                <li>{t('general.data_usage.newsletter')}</li>
                 <li>{t('general.data_usage.analytics')}</li>
               </ul>
             </div>
