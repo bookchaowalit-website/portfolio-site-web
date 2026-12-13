@@ -80,7 +80,7 @@ export default async function NowPage({ params }: Props) {
       url: baseUrl,
       sameAs: [
         'https://github.com/bookchaowalit',
-        'https://linkedin.com/in/bookchaowalit',
+        'https://www.linkedin.com/in/chaowalit-greepoke-b687351a0/',
       ],
     },
     mainEntity: {

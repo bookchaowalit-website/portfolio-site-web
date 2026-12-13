@@ -168,7 +168,7 @@ export function Footer() {
                 <Briefcase className="w-5 h-5" />
               </motion.a>
               <motion.a
-                href="https://fastwork.co/user/bookchao"
+                href="https://fastwork.co/user/bookchaowalit"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={hoverPrimary}
