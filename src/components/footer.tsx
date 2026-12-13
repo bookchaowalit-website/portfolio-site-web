@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Link } from "@/i18n/routing";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useTranslations } from "next-intl";
-import { Github, Linkedin, Twitter, PenTool, BookOpen, Briefcase, Zap, Mail, Rss } from "lucide-react";
+import { Github, Linkedin, Twitter, Facebook, Instagram, MessageCircle, Music2, PenTool, BookOpen, Briefcase, Zap, Mail, Rss } from "lucide-react";
 
 const SUPPORT_LINKS = [
   { key: "supportMatcha", emoji: "🍵", href: "https://buy.stripe.com/5kQ6oI8Z17mS4lL7Ei3ks03" },
@@ -138,6 +138,46 @@ export function Footer() {
                 <Twitter className="w-5 h-5" />
               </motion.a>
               <motion.a
+                href="https://www.facebook.com/profile.php?id=61590089473279"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={hoverPrimary}
+                className="inline-flex min-h-11 min-w-11 items-center justify-center text-muted-foreground hover:text-primary transition-colors duration-200"
+                aria-label="Facebook"
+              >
+                <Facebook className="w-5 h-5" />
+              </motion.a>
+              <motion.a
+                href="https://www.tiktok.com/@bookchaowalit"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={hoverPrimary}
+                className="inline-flex min-h-11 min-w-11 items-center justify-center text-muted-foreground hover:text-primary transition-colors duration-200"
+                aria-label="TikTok"
+              >
+                <Music2 className="w-5 h-5" />
+              </motion.a>
+              <motion.a
+                href="https://www.instagram.com/bookchaowalit_/"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={hoverPrimary}
+                className="inline-flex min-h-11 min-w-11 items-center justify-center text-muted-foreground hover:text-primary transition-colors duration-200"
+                aria-label="Instagram"
+              >
+                <Instagram className="w-5 h-5" />
+              </motion.a>
+              <motion.a
+                href="https://line.me/R/ti/p/@570ncdth"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={hoverPrimary}
+                className="inline-flex min-h-11 min-w-11 items-center justify-center text-muted-foreground hover:text-primary transition-colors duration-200"
+                aria-label="LINE"
+              >
+                <MessageCircle className="w-5 h-5" />
+              </motion.a>
+              <motion.a
                 href="https://dev.to/bookchaowalit"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -168,7 +208,7 @@ export function Footer() {
                 <Briefcase className="w-5 h-5" />
               </motion.a>
               <motion.a
-                href="https://fastwork.co/user/bookchao"
+                href="https://fastwork.co/user/bookchaowalit"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={hoverPrimary}
