@@ -12,9 +12,11 @@ export async function registerServiceWorker(
   nav: Pick<Navigator, "serviceWorker"> | undefined = typeof navigator === "undefined" ? undefined : navigator,
   log: Logger = console,
 ): Promise<ServiceWorkerRegistration | undefined> {
-  const container = nav?.serviceWorker;
-  if (!container) return undefined;
   try {
+    // Inside the try: reading navigator.serviceWorker itself throws a SecurityError in a
+    // sandboxed frame.
+    const container = nav?.serviceWorker;
+    if (!container) return undefined;
     const registration = await container.register(SW_URL, { scope: "/" });
     // Some browsers resolve register() with nothing; that is "not registered", not an error.
     return registration ?? undefined;

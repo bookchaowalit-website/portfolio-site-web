@@ -59,6 +59,17 @@ describe("registerServiceWorker", () => {
     assert.equal(warnings.length, 0);
   });
 
+  it("a navigator whose serviceWorker getter throws (sandboxed frame) resolves to undefined", async () => {
+    const { log, warnings } = recordingLog();
+    const sandboxed = {
+      get serviceWorker(): ServiceWorkerContainer {
+        throw new DOMException("Service worker is disabled because the context is sandboxed.", "SecurityError");
+      },
+    } as unknown as Navigator;
+    assert.equal(await registerServiceWorker(sandboxed, log), undefined);
+    assert.equal(warnings.length, 1);
+  });
+
   it("does nothing where service workers are not supported", async () => {
     const { log, warnings } = recordingLog();
     assert.equal(await registerServiceWorker(fakeNavigator(undefined), log), undefined);
