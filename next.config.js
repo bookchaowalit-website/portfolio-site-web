@@ -13,7 +13,9 @@ const withSerwist = withSerwistInit({
   swDest: 'public/sw.js',
   swSrc: 'src/app/sw.ts',
   disable: process.env.NODE_ENV === 'development',
-  register: true,
+  // Off: src/lib/service-worker.ts registers the worker and handles a failed fetch
+  // (Sentry PORTFOLIO-SITE-WEB-1/-2). Serwist's own register() threw on those.
+  register: false,
   scope: '/',
   // Never precache the deprecated scraper-dashboard JSON. Consumers use
   // /data/data-products/*.json envelopes or local APIs on ports 8101–8110.
