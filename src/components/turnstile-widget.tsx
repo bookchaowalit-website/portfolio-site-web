@@ -64,25 +64,44 @@ export function TurnstileWidget({ onToken, resetKey = 0, action }: Props) {
   useEffect(() => {
     if (!TURNSTILE_SITE_KEY || !box.current) return;
     let cancelled = false;
+    let api: TurnstileApi | null = null;
+    let size: "compact" | "flexible" | null = null;
+    // "flexible" fills the form's width but is never narrower than 300 px. A form column
+    // narrower than that (the contact form on a 320 px phone is 208 px) gets the 150 px
+    // "compact" box, so the check never sticks out and makes the page scroll sideways.
+    const sizeFor = (el: HTMLElement) => (el.clientWidth < FLEXIBLE_MIN_WIDTH ? "compact" : "flexible");
+    const render = () => {
+      if (cancelled || !api || !box.current) return;
+      const wanted = sizeFor(box.current);
+      if (widgetId.current && wanted === size) return;
+      if (widgetId.current) {
+        // The column crossed 300 px (a phone was turned, a window resized): draw the other box.
+        api.remove(widgetId.current);
+        widgetId.current = null;
+        tokenCb.current(""); // the old box's token went with it
+      }
+      size = wanted;
+      widgetId.current = api.render(box.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        action,
+        appearance: "interaction-only",
+        size,
+        callback: (token: string) => tokenCb.current(token),
+        "expired-callback": () => tokenCb.current(""),
+        "error-callback": () => tokenCb.current(""),
+      });
+    };
     loadScript()
-      .then((api) => {
-        if (cancelled || !box.current || widgetId.current) return;
-        widgetId.current = api.render(box.current, {
-          sitekey: TURNSTILE_SITE_KEY,
-          action,
-          appearance: "interaction-only",
-          // "flexible" fills the form's width but is never narrower than 300 px. A form column
-          // narrower than that (the contact form on a 320 px phone is 208 px) gets the 150 px
-          // "compact" box, so the check never sticks out and makes the page scroll sideways.
-          size: box.current.clientWidth < FLEXIBLE_MIN_WIDTH ? "compact" : "flexible",
-          callback: (token: string) => tokenCb.current(token),
-          "expired-callback": () => tokenCb.current(""),
-          "error-callback": () => tokenCb.current(""),
-        });
+      .then((loaded) => {
+        api = loaded;
+        render();
       })
       .catch(() => tokenCb.current(""));
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(render);
+    observer?.observe(box.current);
     return () => {
       cancelled = true;
+      observer?.disconnect();
       if (widgetId.current && window.turnstile) window.turnstile.remove(widgetId.current);
       widgetId.current = null;
     };
