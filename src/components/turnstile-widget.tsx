@@ -21,6 +21,9 @@ declare global {
 const SCRIPT_ID = "cf-turnstile-script";
 const SCRIPT_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
+/** Cloudflare's "flexible" widget has a minimum width of 300 px. */
+const FLEXIBLE_MIN_WIDTH = 300;
+
 export const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
 function loadScript(): Promise<TurnstileApi> {
@@ -68,7 +71,10 @@ export function TurnstileWidget({ onToken, resetKey = 0, action }: Props) {
           sitekey: TURNSTILE_SITE_KEY,
           action,
           appearance: "interaction-only",
-          size: "flexible", // fills the form's width, so narrow newsletter forms do not overflow
+          // "flexible" fills the form's width but is never narrower than 300 px. A form column
+          // narrower than that (the contact form on a 320 px phone is 208 px) gets the 150 px
+          // "compact" box, so the check never sticks out and makes the page scroll sideways.
+          size: box.current.clientWidth < FLEXIBLE_MIN_WIDTH ? "compact" : "flexible",
           callback: (token: string) => tokenCb.current(token),
           "expired-callback": () => tokenCb.current(""),
           "error-callback": () => tokenCb.current(""),
