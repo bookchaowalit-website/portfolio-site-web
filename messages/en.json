@@ -124,6 +124,7 @@
     "latestBlogTitle": "Latest Blog Posts",
     "readAllPosts": "Read All Posts",
     "viewAllProjects": "View All Projects",
+    "viewAllProjectsCount": "View all {total} projects",
     "blogTitleWord1": "Latest",
     "blogTitleWord2": "Blog",
     "blogTitleWord3": "Posts",
@@ -349,6 +350,9 @@
     "demoRetired": "Retired",
     "sourceOnly": "Source only",
     "featuredEmpty": "No featured projects right now.",
+    "featuredOfTotal": "· {featured} of {total} projects",
+    "otherProjectsCount": "{count, plural, one {# other project} other {# other projects}} (featured not counted)",
+    "homeFeaturedCounts": "Showing {featured} featured projects. The full list has {other} more, {total} in all.",
     "designSystemLink": "How these sites are built: five shared shells"
   },
   "projectDetail": {
