@@ -274,7 +274,7 @@ export function ContactClient() {
                 {errors.message && <p id="message-error" className="text-xs text-destructive font-[family-name:var(--font-doodle)]" role="alert">{errors.message}</p>}
               </div>
 
-              <TurnstileWidget onToken={setBotToken} resetKey={botReset} action="contact" />
+              <TurnstileWidget onToken={setBotToken} resetKey={botReset} action="contact" compactWhenNarrow />
 
               <Button type="submit" className="w-full" disabled={isSubmitting} aria-busy={isSubmitting}>
                 {isSubmitting ? (

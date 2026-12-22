@@ -53,9 +53,15 @@ type Props = {
   /** Change this value (e.g. after each submit) to get a new single-use token. */
   resetKey?: number;
   action?: string;
+  /**
+   * Draw the 150 px "compact" box while the form column is narrower than 300 px, and switch
+   * when the column crosses that width. Only the contact form asks for this; the newsletter
+   * forms keep the "flexible" box, drawn once.
+   */
+  compactWhenNarrow?: boolean;
 };
 
-export function TurnstileWidget({ onToken, resetKey = 0, action }: Props) {
+export function TurnstileWidget({ onToken, resetKey = 0, action, compactWhenNarrow = false }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
   const tokenCb = useRef(onToken);
@@ -66,10 +72,12 @@ export function TurnstileWidget({ onToken, resetKey = 0, action }: Props) {
     let cancelled = false;
     let api: TurnstileApi | null = null;
     let size: "compact" | "flexible" | null = null;
-    // "flexible" fills the form's width but is never narrower than 300 px. A form column
-    // narrower than that (the contact form on a 320 px phone is 208 px) gets the 150 px
-    // "compact" box, so the check never sticks out and makes the page scroll sideways.
-    const sizeFor = (el: HTMLElement) => (el.clientWidth < FLEXIBLE_MIN_WIDTH ? "compact" : "flexible");
+    // "flexible" fills the form's width but is never narrower than 300 px. With
+    // compactWhenNarrow, a form column narrower than that (the contact form on a 320 px phone
+    // is 208 px) gets the 150 px "compact" box, so the check never sticks out and makes the
+    // page scroll sideways. Without it the box is always "flexible" and is drawn once.
+    const sizeFor = (el: HTMLElement) =>
+      compactWhenNarrow && el.clientWidth < FLEXIBLE_MIN_WIDTH ? "compact" : "flexible";
     const render = () => {
       if (cancelled || !api || !box.current) return;
       const wanted = sizeFor(box.current);
@@ -97,7 +105,8 @@ export function TurnstileWidget({ onToken, resetKey = 0, action }: Props) {
         render();
       })
       .catch(() => tokenCb.current(""));
-    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(render);
+    const observer =
+      compactWhenNarrow && typeof ResizeObserver !== "undefined" ? new ResizeObserver(render) : null;
     observer?.observe(box.current);
     return () => {
       cancelled = true;
@@ -105,7 +114,7 @@ export function TurnstileWidget({ onToken, resetKey = 0, action }: Props) {
       if (widgetId.current && window.turnstile) window.turnstile.remove(widgetId.current);
       widgetId.current = null;
     };
-  }, [action]);
+  }, [action, compactWhenNarrow]);
 
   useEffect(() => {
     if (resetKey && widgetId.current && window.turnstile) {
