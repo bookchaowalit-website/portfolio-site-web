@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { allProjects, categoryMeta, type AppProject } from "@/data/app-projects";
+import { categoryMeta, getFeaturedCounts, getHomeFeaturedProjects, type AppProject } from "@/data/app-projects";
 import { ProjectStatusBadge } from "@/components/project-status-badge";
 import { projectDemoState } from "@/lib/project-badge";
 import { Link } from "@/i18n/routing";
@@ -148,9 +148,8 @@ export function FeaturedProjects() {
   const tProjects = useTranslations("projects");
   const [preview, setPreview] = useState<AppProject | null>(null);
 
-  const featured = allProjects
-    .filter((p) => p.featuredRank != null)
-    .sort((a, b) => (a.featuredRank ?? 0) - (b.featuredRank ?? 0));
+  const featured = getHomeFeaturedProjects();
+  const counts = getFeaturedCounts(featured);
 
   return (
     <section className="space-y-8">
@@ -192,6 +191,10 @@ export function FeaturedProjects() {
                 )}
                 <ProjectStatusBadge project={project} />
               </div>
+
+              <p className={`text-xs uppercase tracking-wider mb-2 ${INK_MUTED}`} data-testid="featured-work-type">
+                {tProjects(`focus_${project.problemLane}`)}
+              </p>
 
               {project.promise && (
                 <p className={`text-sm font-medium leading-relaxed mb-1 ${INK}`}>
@@ -242,12 +245,15 @@ export function FeaturedProjects() {
         ))}
       </div>
 
-      <div className="text-center">
+      <div className="text-center space-y-3">
+        <p className="text-sm text-muted-foreground" data-testid="featured-counts">
+          {tProjects("homeFeaturedCounts", counts)}
+        </p>
         <Link
           href="/projects"
           className="inline-flex items-center px-6 py-2.5 text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
         >
-          {t("viewAllProjects")}
+          {t("viewAllProjectsCount", { total: counts.total })}
         </Link>
       </div>
 

@@ -124,6 +124,7 @@
     "latestBlogTitle": "บทความล่าสุด",
     "readAllPosts": "อ่านบทความทั้งหมด",
     "viewAllProjects": "ดูผลงานทั้งหมด",
+    "viewAllProjectsCount": "ดูผลงานทั้งหมด {total} รายการ",
     "blogTitleWord1": "อ่าน",
     "blogTitleWord2": "บทความ",
     "blogTitleWord3": "ล่าสุด",
@@ -349,6 +350,9 @@
     "demoRetired": "ปิดแล้ว",
     "sourceOnly": "มีเฉพาะซอร์สโค้ด",
     "featuredEmpty": "ยังไม่มีผลงานเด่นในตอนนี้",
+    "featuredOfTotal": "· {featured} จาก {total} โครงการ",
+    "otherProjectsCount": "โครงการอื่น {count} รายการ (ไม่นับผลงานแนะนำ)",
+    "homeFeaturedCounts": "แสดงผลงานเด่น {featured} ชิ้น หน้ารวมมีอีก {other} รายการ รวมทั้งหมด {total} รายการ",
     "designSystemLink": "เว็บเหล่านี้สร้างอย่างไร: shell กลางห้าแบบ"
   },
   "projectDetail": {

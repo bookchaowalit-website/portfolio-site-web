@@ -8,6 +8,8 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import {
   allProjects,
+  getCatalogFeaturedProjects,
+  getFeaturedCounts,
   problemLaneOrder,
   type AppProject,
   type ProblemLane,
@@ -32,7 +34,6 @@ import {
 } from "lucide-react";
 
 const PAGE_SIZE = 24;
-const FEATURED_LIMIT = 9;
 type PageItem = number | "ellipsis";
 
 function getFaviconUrl(projectUrl: string): string {
@@ -305,14 +306,8 @@ export function ProjectsClient({
   }, [replaceQuery]);
 
   // Featured projects
-  const featuredProjects = useMemo(
-    () =>
-      allProjects
-        .filter((p) => p.featured)
-        .sort((a, b) => (a.featuredRank ?? Number.MAX_SAFE_INTEGER) - (b.featuredRank ?? Number.MAX_SAFE_INTEGER))
-        .slice(0, FEATURED_LIMIT),
-    []
-  );
+  const featuredProjects = useMemo(() => getCatalogFeaturedProjects(), []);
+  const featuredCounts = useMemo(() => getFeaturedCounts(featuredProjects), [featuredProjects]);
   const featuredSlugs = useMemo(
     () => new Set(featuredProjects.map((project) => project.slug)),
     [featuredProjects]
@@ -609,6 +604,9 @@ export function ProjectsClient({
           <h2 className="text-sm font-medium text-muted-foreground mb-4 flex items-center gap-2">
             <Star className="size-3.5 text-foreground" />
             {t("featured")}
+            <span className="text-xs font-mono uppercase tracking-wider">
+              {t("featuredOfTotal", featuredCounts)}
+            </span>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border md:[&>*:last-child:nth-child(odd)]:col-span-2 lg:[&>*:last-child:nth-child(odd)]:col-span-1">
             {featuredProjects.map((project) => (
@@ -629,7 +627,9 @@ export function ProjectsClient({
         {/* Results count */}
         <div className="mb-6">
           <p className="text-xs text-muted-foreground font-mono uppercase tracking-wider" aria-live="polite" aria-atomic="true">
-            {projectsToDisplay.length} {projectsToDisplay.length === 1 ? t("singleProject") : t("pluralProjects")}
+            {hasFeaturedSection
+              ? t("otherProjectsCount", { count: projectsToDisplay.length })
+              : `${projectsToDisplay.length} ${projectsToDisplay.length === 1 ? t("singleProject") : t("pluralProjects")}`}
             {activeDomain !== "all" && ` ${t("inDomain")} ${domainLabel}`}
             {activeLane !== "all" && ` ${t("inFocus")} ${focusLabel}`}
             {search && ` ${t("matchingSearch")} "${search}"`}
