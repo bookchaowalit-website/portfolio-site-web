@@ -13,6 +13,9 @@ import { test, expect, type Page } from '@playwright/test';
 // shows a box only when Cloudflare wants a click, so its absence proves nothing there.)
 const VIEWPORT = { width: 320, height: 800 };
 const ALWAYS_SHOWN_KEY = '3x00000000000000000000FF';
+// Set for the test run too (Playwright's own server inherits it): then a box that never loads,
+// for any reason, fails the tests instead of being read as "this build has no box".
+const BOX_REQUIRED = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY === ALWAYS_SHOWN_KEY;
 
 /** Resolves to true once the page asks Cloudflare for a box with the always-shown test key. */
 function watchForTestKey(page: Page) {
@@ -45,7 +48,7 @@ for (const locale of ['en', 'th']) {
         .catch(() => false);
       await page.waitForTimeout(1000); // let the box reach its final size
     }
-    if (seen.testKey) expect(widgetShown, 'the bot check box is drawn').toBe(true);
+    if (BOX_REQUIRED || seen.testKey) expect(widgetShown, 'the bot check box is drawn').toBe(true);
 
     // Show every field error without sending: leave each empty field.
     for (const id of ['name', 'email', 'subject', 'message']) await page.focus(`#${id}`);
@@ -108,8 +111,9 @@ test('bot check follows the form when a phone is turned upright', async ({ brows
     widget.evaluate((el) => ({ column: el.clientWidth, content: el.scrollWidth, height: el.getBoundingClientRect().height }));
   // Only a page built with the always-shown test key is sure to draw a box to measure.
   const usesTestKey =
-    (await widget.count()) > 0 &&
-    (await expect.poll(() => seen.testKey, { timeout: 15_000 }).toBe(true).then(() => true).catch(() => false));
+    BOX_REQUIRED ||
+    ((await widget.count()) > 0 &&
+      (await expect.poll(() => seen.testKey, { timeout: 15_000 }).toBe(true).then(() => true).catch(() => false)));
   test.skip(!usesTestKey, 'needs a build with the always-shown Turnstile test key');
   await expect.poll(async () => (await size()).height, { timeout: 20_000 }).toBeGreaterThan(0);
   expect((await size()).column, 'sideways: the column fits the wide box').toBeGreaterThanOrEqual(300);
