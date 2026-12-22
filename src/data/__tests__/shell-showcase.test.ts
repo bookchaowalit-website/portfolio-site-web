@@ -1,7 +1,17 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
-import { allProjects, publicDemoUrl, publicSourceUrl } from "../app-projects.ts";
+import {
+  allProjects,
+  CATALOG_FEATURED_LIMIT,
+  getCatalogFeaturedProjects,
+  getFeaturedCounts,
+  getHomeFeaturedProjects,
+  HOME_FEATURED_LIMIT,
+  publicDemoUrl,
+  publicSourceUrl,
+} from "../app-projects.ts";
 
 // 2026-11-13..19 the productivity apps, the data dashboards and the devtools
 // suite were rebuilt on shared shells (App shell, Dashboard shell, Workbench).
@@ -109,5 +119,59 @@ describe("featured cards", () => {
   it("keeps featured ranks unique", () => {
     const ranks = featured.map((project) => project.featuredRank);
     assert.equal(new Set(ranks).size, ranks.length);
+  });
+
+  it("shows Solo Empire CLI, Devtools Workbench and Chat Playground on the home page, in that order", () => {
+    const home = getHomeFeaturedProjects();
+    assert.deepEqual(home.map((project) => project.slug), ["solo-empire-cli", "devtools-workbench", "chat-playground"]);
+    assert.equal(home.length, HOME_FEATURED_LIMIT);
+    for (const project of home) {
+      assert.ok(project.evidenceLevel, `${project.slug} states its evidence level`);
+      assert.ok(project.problemLane, `${project.slug} states its type of work`);
+      assert.ok(project.promise, `${project.slug} links its case study page`);
+      const evidence = publicDemoUrl(project) || publicSourceUrl(project);
+      assert.match(evidence, /^https:\/\//, `${project.slug} needs a demo or source link to open`);
+    }
+  });
+
+  it("counts featured and other cards so they always add up to the catalog", () => {
+    for (const shown of [getHomeFeaturedProjects(), getCatalogFeaturedProjects()]) {
+      const counts = getFeaturedCounts(shown);
+      assert.equal(counts.featured, shown.length);
+      assert.equal(counts.featured + counts.other, allProjects.length);
+      assert.equal(counts.total, allProjects.length);
+    }
+    assert.ok(getCatalogFeaturedProjects().length <= CATALOG_FEATURED_LIMIT);
+    // The home cards lead the /projects Featured block, so nothing featured is missing from the full list.
+    assert.deepEqual(
+      getCatalogFeaturedProjects().slice(0, HOME_FEATURED_LIMIT).map((project) => project.slug),
+      getHomeFeaturedProjects().map((project) => project.slug),
+    );
+  });
+
+  it("follows the catalog when a card is added or removed", () => {
+    const home = getHomeFeaturedProjects();
+    const fewer = allProjects.slice(0, -1).filter((project) => !home.includes(project)).concat(home);
+    assert.deepEqual(getFeaturedCounts(home, fewer), { featured: 3, other: fewer.length - 3, total: fewer.length });
+    const withoutFirst = allProjects.filter((project) => project.slug !== home[0].slug);
+    assert.equal(getHomeFeaturedProjects(withoutFirst).length, HOME_FEATURED_LIMIT);
+    assert.deepEqual(getFeaturedCounts(home, withoutFirst), { featured: 2, other: withoutFirst.length - 2, total: withoutFirst.length });
+  });
+
+  it("writes the count labels with placeholders, never a typed number, in both languages", () => {
+    for (const locale of ["en", "th"]) {
+      const messages = JSON.parse(readFileSync(new URL(`../../../messages/${locale}.json`, import.meta.url), "utf8"));
+      const labels: [string, string[]][] = [
+        [messages.home.viewAllProjectsCount, ["{total}"]],
+        [messages.projects.homeFeaturedCounts, ["{featured}", "{other}", "{total}"]],
+        [messages.projects.featuredOfTotal, ["{featured}", "{total}"]],
+        [messages.projects.otherProjectsCount, ["{count"]],
+      ];
+      for (const [label, placeholders] of labels) {
+        assert.equal(typeof label, "string", `${locale} is missing a count label`);
+        for (const placeholder of placeholders) assert.ok(label.includes(placeholder), `${locale}: "${label}" needs ${placeholder}`);
+        assert.doesNotMatch(label, /\d/, `${locale}: "${label}" must not type a number`);
+      }
+    }
   });
 });
