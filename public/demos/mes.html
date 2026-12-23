@@ -157,8 +157,7 @@ function resume(m){m.auto=0;m.drift=0;if(m.o&&m.left>0){m.until=S.t+m.left;m.lef
 function minute(live){
  S.t++;const h=Math.floor((S.t-1)/60);
  for(const m of S.m){
-  if(m.s==='setup'&&S.t>=m.until)resume(m);
-  if(m.auto&&S.t>=m.auto)resume(m);
+  if((m.s==='setup'&&S.t>=m.until)||(m.auto&&S.t>=m.auto)){resume(m);continue}
   if(!m.o)continue;
   const o=ord(m.o),p=P[o.p],l=lot(m.l),H=m.hr[h]??={g:0,r:0,i:0};
   H.i+=60/p.cy*p.cav*.85;
@@ -167,7 +166,7 @@ function minute(live){
   m.ra+=n*m.rr*(.4+rnd()*1.2);const r=Math.min(n,Math.floor(m.ra));m.ra-=r;
   reject(m,r,DEF[Math.min(4,Math.floor(rnd()**1.7*5))]);
   const g=n-r;H.g+=g;H.r+=r;l.g+=g;l.r+=r;o.g+=g;m.it+=n*p.cy/p.cav;m.ig+=g*p.cy/p.cav;
-  if(m.drv)m.drift+=.03;
+  if(m.drv)m.drift+=.06;
   if(S.t%30===0)m.spc.push({t:S.t,p:o.p,l:l.id,v:+(p.x+sd(o.p)*(gauss()*.75+m.drift)).toFixed(3)});
   if(o.g>=o.q)finish(m);
   else if(live&&rnd()<.0012){m.auto=S.t+6+Math.floor(rnd()*16);setS(m,'down',WHY[1+Math.floor(rnd()*4)])}
@@ -202,7 +201,7 @@ function nextShift(){
 const dur=(m,s)=>m.seg.reduce((a,g)=>a+(!s||g.s===s?(g.b??S.t)-g.a:0),0);
 function oee(ms){let run=0,pl=0,it=0,ig=0;for(const m of ms){run+=dur(m,'run');pl+=dur(m);it+=m.it;ig+=m.ig}const A=pl?run/pl:0,Pf=run?it/(run*60):0,Q=it?ig/it:0;return{A,P:Pf,Q,O:A*Pf*Q}}
 const tot=(m,k)=>Object.values(m.hr).reduce((a,h)=>a+h[k],0);
-function eta(o){const m=S.m.find(m=>m.o===o.id);if(!m||m.s==='down')return null;const p=P[o.p];let left=(o.q-o.g)/(60/p.cy*p.cav*m.pf)+(m.s==='setup'?m.until-S.t:0),d=0,t=S.t;while(t+left>END){left-=END-t;t=START;d++}return{d,t:t+left}}
+function eta(o){const m=S.m.find(m=>m.o===o.id);if(!m||m.s==='down')return null;const p=P[o.p];let left=(o.q-o.g)/(60/p.cy*p.cav*m.pf*(1-m.rr))+(m.s==='setup'?m.until-S.t:0),d=0,t=S.t;while(t+left>END){left+=15-(END-t);t=START;d++}return{d,t:t+left}}
 const DUE=1020,late=o=>{const e=eta(o);return e?e.d>o.due||(e.d===o.due&&e.t>DUE):o.s!=='done'&&(o.due<0||(o.due===0&&S.t>DUE))};
 const lim=p=>({c:P[p].x,u:P[p].x+3*sd(p),l:P[p].x-3*sd(p)});
 const outs=(p,v)=>v>lim(p).u||v<lim(p).l;
@@ -316,8 +315,8 @@ $('frm').addEventListener('submit',e=>{e.preventDefault();if(!form)return;const{
  stop:()=>act(m.n+' หยุดแล้ว',()=>{m.auto=0;if(m.s==='setup')m.left=m.until-S.t;setS(m,'down',v('f-why'))}),
  rej:()=>{if(!m.l)return toast('งานนี้จบไปแล้ว บันทึกไม่ได้');const l=lot(m.l),n=Math.min(l.g,Math.round(+v('f-n')));if(n<1)return toast('ล็อตนี้ยังไม่มีชิ้นงานให้บันทึกของเสีย');
   act(`บันทึกของเสีย ${nf(n)} ชิ้น`,()=>{const o=ord(m.o),p=P[o.p];let h=Math.floor(S.t/60),left=n;l.g-=n;l.r+=n;o.g-=n;m.ig-=n*p.cy/p.cav;for(;left&&h>=8;h--){const H=m.hr[h];if(!H)continue;const d=Math.min(left,H.g);H.g-=d;H.r+=d;left-=d}reject(m,n,v('f-why'))})},
- give:()=>{const o=ord(v('f-o')),M=S.m[+v('f-m')];if(M.o||o.s!=='wait')return toast('เครื่องหรืองานนี้ถูกใช้ไปแล้ว');const op=v('f-op'),mt=v('f-mat');act(`${o.id} ลง ${M.n} แล้ว กำลังตั้งเครื่อง 15 นาที`,()=>{sel=M.id-1;begin(M,o,op,mt)})},
- order:()=>{const d={p:v('f-p'),c:v('f-c').trim(),q:Math.round(+v('f-q')),due:+v('f-d')};if(!d.c)return toast('ใส่ชื่อลูกค้าก่อน');if(x.o){act('แก้ไข '+x.o+' แล้ว',()=>Object.assign(ord(x.o),d))}else act('เปิดใบสั่งผลิตแล้ว',()=>{S.o.push({id:'WO-'+(++S.on),g:0,s:'wait',m:null,...d});ochip='all';$('oq').value=''})},
+ give:()=>{const o=ord(v('f-o')),M=S.m[+v('f-m')];if(!o||M.o||o.s!=='wait')return toast('เครื่องหรืองานนี้ถูกใช้ไปแล้ว');const op=v('f-op'),mt=v('f-mat');act(`${o.id} ลง ${M.n} แล้ว กำลังตั้งเครื่อง 15 นาที`,()=>{sel=M.id-1;begin(M,o,op,mt)})},
+ order:()=>{const d={p:v('f-p'),c:v('f-c').trim(),q:Math.round(+v('f-q')),due:+v('f-d')};if(!d.c)return toast('ใส่ชื่อลูกค้าก่อน');if(x.o){if(ord(x.o)?.s!=='wait')return toast('ใบนี้เริ่มผลิตหรือถูกลบไปแล้ว');act('แก้ไข '+x.o+' แล้ว',()=>Object.assign(ord(x.o),d))}else act('เปิดใบสั่งผลิตแล้ว',()=>{S.o.push({id:'WO-'+(++S.on),g:0,s:'wait',m:null,...d});ochip='all';$('oq').value=''})},
  measure:()=>{const M=S.m[qm],p=qp();if(!M.l)return toast('งานนี้จบไปแล้ว บันทึกไม่ได้');const y=+v('f-v');act('บันทึกค่าวัดแล้ว',()=>{M.spc.push({t:S.t,p,l:M.l,v:y})})},
  reset:()=>act('เริ่มข้อมูลใหม่แล้ว',()=>{seed();sel=4})};
  go[k]();closeD()});
@@ -326,18 +325,18 @@ const A={
  sel:d=>{sel=+d.i;render();if(innerWidth<=900||$('panel').getBoundingClientRect().top>innerHeight-160)$('panel').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},
  resume:()=>{const m=S.m[sel];act(m.n+(m.left>0?' กลับไปตั้งเครื่องต่อ':' เดินเครื่องแล้ว'),()=>resume(m))},
  stop:()=>ask('stop',{i:sel}),rej:()=>ask('rej',{i:sel}),assign:d=>ask('give',{i:d.i??sel}),give:d=>ask('give',{o:d.o}),
- new:()=>ask('order'),edit:d=>ask('order',{o:d.o}),del:()=>{const id=form.x.o;closeD();act('ลบ '+id+' แล้ว',()=>S.o=S.o.filter(o=>o.id!==id))},
+ new:()=>ask('order'),edit:d=>ask('order',{o:d.o}),del:()=>{const id=form.x.o;closeD();if(ord(id)?.s!=='wait')return toast('ใบนี้เริ่มผลิตหรือถูกลบไปแล้ว');act('ลบ '+id+' แล้ว',()=>S.o=S.o.filter(o=>o.id!==id))},
  measure:()=>ask('measure'),reset:()=>ask('reset'),close:closeD,
  spc:d=>{qm=+d.i;$('qm').value=qm;location.hash='quality'},chip:d=>{ochip=d.k;render()},hsel:d=>{hm0=d.k==='all'?'all':+d.k;render()},lot:d=>{lotSel=d.o;render();$('tq').scrollIntoView({block:'start'})},
  qc:d=>act(`${d.o} ${QC[d.k][1]}`,()=>lot(d.o).qc=d.k),holdall:d=>act('กักทุกล็อตที่ใช้ '+d.k+' แล้ว',()=>S.l.forEach(l=>{if(l.mat===d.k)l.qc='hold'})),
- undo:()=>{if(undo){S=JSON.parse(undo);undo=null;save();render();toast('เลิกทำแล้ว')}}};
+ undo:()=>{if(undo){const{run,fast}=S;S=Object.assign(JSON.parse(undo),{run,fast});undo=null;save();render();toast('เลิกทำแล้ว')}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset)});
 $('pause').onclick=()=>{if(S.t>=END){act('เริ่มกะวันถัดไป งานที่ค้างยกมาทำต่อ',nextShift);return}S.run=!S.run;save();render()};
 $('fast').onclick=()=>{S.fast=!S.fast;save();render()};
 $('oq').oninput=rOrders;$('tq').oninput=()=>{lotSel=null;rTrace()};$('qm').onchange=e=>{qm=+e.target.value;rQuality()};
 addEventListener('pointerdown',()=>held=true,true);for(const x of['pointerup','pointercancel','blur'])addEventListener(x,()=>setTimeout(()=>held=false,60),true);
 document.addEventListener('pointerover',e=>{const t=e.target.closest?.('[data-tip]');$('tip').hidden=!t;if(t){$('tip').textContent=t.dataset.tip;const w=$('tip').offsetWidth;$('tip').style.left=Math.max(8,Math.min(innerWidth-w-8,e.clientX+12))+'px';$('tip').style.top=Math.max(8,e.clientY-46)+'px'}});
-function route(){const h=location.hash.slice(1);view=R[h]?h:'floor';for(const k in R)$('v-'+k).hidden=k!==view;$('nav').className=view==='floor'?'floor':'';for(const a of $('nav').children)a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('tip').hidden=true;const c=$('nav').querySelector('[aria-current]');$('nav').scrollLeft=c.offsetLeft-$('nav').offsetLeft-60;render()}
+function route(){const h=location.hash.slice(1);view=Object.hasOwn(R,h)?h:'floor';for(const k in R)$('v-'+k).hidden=k!==view;$('nav').className=view==='floor'?'floor':'';for(const a of $('nav').children)a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('tip').hidden=true;const c=$('nav').querySelector('[aria-current]');$('nav').scrollLeft=c.offsetLeft-$('nav').offsetLeft-60;render()}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});addEventListener('pagehide',()=>{if(dirty)save()});
 let n=0;setInterval(()=>{n++;if(!S.run||S.t>=END||document.hidden||held||undo||$('dlg').open)return;if(!S.fast&&n%8)return;minute(true);dirty=true;if(S.t%5===0)save();render()},250);
 function boot(){
