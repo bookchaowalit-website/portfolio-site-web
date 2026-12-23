@@ -100,11 +100,11 @@ export const testimonials: Testimonial[] = [
 ];
 
 export function getTestimonialsByCategory(category: Testimonial['category']): Testimonial[] {
-  return testimonials.filter(t => t.category === category);
+  return publishedTestimonials.filter(t => t.category === category);
 }
 
 export function getFeaturedTestimonials(limit = 3): Testimonial[] {
-  return testimonials.filter(t => t.featured).slice(0, limit);
+  return publishedTestimonials.filter(t => t.featured).slice(0, limit);
 }
 
 export function getTestimonialCategories(): Testimonial['category'][] {
