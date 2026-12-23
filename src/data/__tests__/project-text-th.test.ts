@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import { allProjects, getCatalogFeaturedProjects } from "../app-projects.ts";
 import { localizeProject, projectSearchText, projectTextTh } from "../project-text-th.ts";
 
-const thai = /[\u0E00-\u0E7F]/;
+const thai = /[\u0E01-\u0E2E]/;
 const texts = (project: ReturnType<typeof getCatalogFeaturedProjects>[number]) => [
   project.description,
   project.promise,
@@ -19,6 +19,24 @@ describe("Thai project text", () => {
   it("covers every catalog Featured project", () => {
     for (const project of getCatalogFeaturedProjects()) {
       for (const text of texts(localizeProject(project, "th"))) assert.match(text ?? "", thai, project.slug);
+    }
+  });
+
+  it("covers the six demos reopened on 2026-12-23", () => {
+    for (const slug of ["ab-testing", "contact-forms", "link-analytics", "popular-pages", "sales-pipeline", "ticket-booking"]) {
+      assert.ok(Object.hasOwn(projectTextTh, slug), slug);
+    }
+  });
+
+  it("has Thai letters in every text and no text left as the English", () => {
+    for (const slug of Object.keys(projectTextTh)) {
+      const project = allProjects.find((candidate) => candidate.slug === slug);
+      assert.ok(project, slug);
+      const english = texts(project);
+      texts(localizeProject(project, "th")).forEach((text, index) => {
+        assert.match(text ?? "", thai, slug);
+        assert.notEqual(text, english[index], slug);
+      });
     }
   });
 
