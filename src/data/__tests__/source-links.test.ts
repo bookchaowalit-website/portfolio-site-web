@@ -48,7 +48,12 @@ describe("card source links", () => {
       regex: "bookchaowalit-website/devtools-suite-web",
     };
     for (const [slug, repo] of Object.entries(expected)) {
-      assert.equal(allProjects.find((project) => project.slug === slug)?.repo, repo, slug);
+      const project = allProjects.find((candidate) => candidate.slug === slug);
+      assert.ok(project, `${slug} is missing from the catalog`);
+      const [owner] = repo.split("/");
+      assert.equal(project.repo?.split("/")[0], owner, `${slug} must be owned by ${owner}, not ${project.repo}`);
+      assert.equal(project.repo, repo, slug);
+      assert.equal(project.githubUrl, `https://github.com/${repo}`, `${slug} githubUrl must resolve to ${repo}`);
     }
   });
 });
