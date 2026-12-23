@@ -51,13 +51,13 @@ export function TestimonialsClient({ testimonials }: TestimonialsClientProps) {
             { text: "★", style: "bubble", size: "lg" },
           ]}
         />
-        <p className="text-muted-foreground font-[family-name:var(--font-doodle)] max-w-2xl mx-auto">
+        {testimonials.length > 0 && <p className="text-muted-foreground font-[family-name:var(--font-doodle)] max-w-2xl mx-auto">
           {t("pageSubtitle")}
-        </p>
+        </p>}
       </div>
 
       {/* Filter Buttons */}
-      <div className="flex flex-wrap justify-center gap-2">
+      {testimonials.length > 0 && <div className="flex flex-wrap justify-center gap-2">
         {filters.map((filter) => (
           <Button
             key={filter.key}
@@ -69,13 +69,13 @@ export function TestimonialsClient({ testimonials }: TestimonialsClientProps) {
             {filter.label}
           </Button>
         ))}
-      </div>
+      </div>}
 
       {/* Testimonials Grid */}
       {filteredTestimonials.length === 0 ? (
         <div className="text-center py-12">
           <p className="text-muted-foreground font-[family-name:var(--font-doodle)]">
-            {t("noTestimonials")}
+            {t(testimonials.length === 0 ? "nonePublished" : "noTestimonials")}
           </p>
         </div>
       ) : (

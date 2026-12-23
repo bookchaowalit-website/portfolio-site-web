@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { allProjects } from '@/data/app-projects'
+import { publishedTestimonials } from '@/data/testimonials'
 import { getActiveProjectDomains } from '@/data/project-domains'
 import { getAllBlogPosts } from '@/lib/blog'
 
@@ -53,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entry('/blog', { changeFrequency: 'weekly', priority: 0.8 }),
     ...entry('/contact', { priority: 0.7 }),
     ...entry('/atlas', { changeFrequency: 'weekly', priority: 0.8 }),
-    ...entry('/testimonials', { changeFrequency: 'weekly', priority: 0.8 }),
+    ...(publishedTestimonials.length > 0 ? entry('/testimonials', { changeFrequency: 'weekly', priority: 0.8 }) : []),
     ...entry('/uses', { priority: 0.7 }),
     ...entry('/now', { changeFrequency: 'monthly', priority: 0.5 }),
     ...entry('/colophon', { priority: 0.6 }),

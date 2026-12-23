@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
 import { TradingClient } from '@/components/about/trading-client';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
@@ -72,10 +73,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function TradingPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://bookchaowalit.com';
 
   const breadcrumbItems = [
-    { name: locale === 'th' ? 'เกี่ยวกับ' : 'About', href: `/${locale}/about` },
+    { name: locale === 'th' ? 'เกี่ยวกับ' : 'About', href: '/about' },
     { name: locale === 'th' ? 'เทรด' : 'Trading' },
   ];
 
@@ -99,7 +101,7 @@ export default async function TradingPage({ params }: Props) {
       <div className="container mx-auto px-4 pt-4">
         <BreadcrumbNav items={breadcrumbItems} />
       </div>
-      <BreadcrumbJsonLd items={breadcrumbItems.map(item => ({ name: item.name, url: item.href ? `${baseUrl}${item.href}` : `${baseUrl}/${locale}/about/trading` }))} />
+      <BreadcrumbJsonLd items={breadcrumbItems.map(item => ({ name: item.name, url: item.href ? `${baseUrl}/${locale}${item.href}` : `${baseUrl}/${locale}/about/trading` }))} />
       <JsonLd data={jsonLd} />
       <TradingClient />
     </>

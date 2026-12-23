@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
 import { LiveSystemsClient } from '@/components/live-systems-client';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
@@ -12,13 +13,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
 
   const seoTitles = {
-    en: "Live Systems - Data Product APIs | Chaowalit Greepoke",
-    th: "ระบบสด - Data Product APIs | เชาวลิต กรีโภค"
+    en: "Data Product Demo (Sample Data) | Chaowalit Greepoke",
+    th: "เดโม Data Product (ข้อมูลตัวอย่าง) | เชาวลิต กรีโภค"
   };
 
   const seoDescriptions = {
-    en: "Portfolio consumer for seven free-only local data-product APIs (ports 8101–8110) with fixture fallback, envelope contracts, and no external writes.",
-    th: "หน้า consumer สำหรับ data-product API แบบ free-only ทั้ง 7 ตัว (พอร์ต 8101–8110) พร้อม fixture fallback และไม่มีการ write ภายนอก"
+    en: "How an app reads seven data-product APIs, shown with saved sample data. Nothing on this page is live.",
+    th: "ตัวอย่างการอ่านข้อมูลจาก data-product API ทั้ง 7 ตัว แสดงด้วยข้อมูลตัวอย่างที่บันทึกไว้ ไม่ใช่ข้อมูลสด"
   };
 
   return {
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: seoTitles[locale as keyof typeof seoTitles] || seoTitles.en,
       description: seoDescriptions[locale as keyof typeof seoDescriptions] || seoDescriptions.en,
       siteName: 'Chaowalit Greepoke Portfolio',
-      images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Live Systems - Automation Ecosystem' }],
+      images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Data Product Demo' }],
     },
     twitter: {
       card: 'summary_large_image',
@@ -64,12 +65,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function LiveSystemsPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://bookchaowalit.com';
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: locale === 'th' ? 'ระบบสด - Data Product APIs' : 'Live Systems - Data Product APIs',
+    name: locale === 'th' ? 'เดโม Data Product (ข้อมูลตัวอย่าง)' : 'Data Product Demo (Sample Data)',
     url: `${baseUrl}/${locale}/live-systems`,
     description: locale === 'th'
       ? 'Consumer สำหรับ data-product API แบบ free-only พร้อม fixture fallback'
@@ -102,14 +104,14 @@ export default async function LiveSystemsPage({ params }: Props) {
 
   const breadcrumbItems = [
     { name: 'Home', url: baseUrl },
-    { name: locale === 'th' ? 'ระบบอัตโนมัติ' : 'Live Systems', url: `${baseUrl}/${locale}/live-systems` },
+    { name: locale === 'th' ? 'เดโม Data Product' : 'Data Product Demo', url: `${baseUrl}/${locale}/live-systems` },
   ];
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-5xl">
       <BreadcrumbJsonLd items={breadcrumbItems} />
       <BreadcrumbNav items={[
-        { name: locale === 'th' ? 'ระบบอัตโนมัติ' : 'Live Systems' },
+        { name: locale === 'th' ? 'เดโม Data Product' : 'Data Product Demo' },
       ]} />
       <JsonLd data={jsonLd} />
       <LiveSystemsClient />

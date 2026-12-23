@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from "next";
 import { Link } from "@/i18n/routing";
 import { ArrowUpRight } from "lucide-react";
@@ -89,6 +90,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function DesignSystemPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const lang = langOf(locale);
   const base = process.env.NEXT_PUBLIC_BASE_URL || "https://bookchaowalit.com";
   const rows = shellGuaranteeRows();

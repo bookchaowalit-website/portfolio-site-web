@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
 import { ContactClient } from '@/components/contact-client';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
@@ -72,6 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Contact({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://bookchaowalit.com';
   const breadcrumbItems = [
     { name: locale === 'th' ? 'หน้าแรก' : 'Home', url: baseUrl },

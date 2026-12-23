@@ -1,4 +1,6 @@
 export interface Testimonial {
+  /** True only after the owner confirmed the person is real and agreed to be quoted. */
+  confirmed?: boolean;
   id: string;
   name: string;
   nameTh?: string;
@@ -108,3 +110,6 @@ export function getFeaturedTestimonials(limit = 3): Testimonial[] {
 export function getTestimonialCategories(): Testimonial['category'][] {
   return ['client', 'colleague', 'partner', 'mentor'];
 }
+
+/** What the site may show. No entry is confirmed yet, so the page shows its empty state and publishes no rating. */
+export const publishedTestimonials = testimonials.filter((testimonial) => testimonial.confirmed === true);

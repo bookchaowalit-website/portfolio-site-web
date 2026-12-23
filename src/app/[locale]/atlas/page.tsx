@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
 import { AtlasClient } from '@/components/atlas-client';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
@@ -68,6 +69,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function AtlasPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
 
   const breadcrumbItems = [
     { name: locale === 'th' ? 'แผนที่ความรู้' : 'Knowledge Atlas' },
@@ -82,7 +84,7 @@ export default async function AtlasPage({ params }: Props) {
     domains: cat.domains,
   }));
 
-  const totalFiles = inventory.meta?.totalFiles || 21000;
+  const totalFiles = inventory.domains.reduce((sum, domain) => sum + domain.fileCount, 0);
   const totalDomains = inventory.meta?.totalDomains || inventory.domains.length;
   const totalCategories = inventory.categories.length;
 

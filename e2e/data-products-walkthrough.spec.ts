@@ -59,20 +59,20 @@ function assertLocalOnly(requests: { method: string; url: string }[]) {
 }
 
 test.describe("Portfolio Live Systems walkthrough", () => {
-  test("fixture mode shows offline fixture sources and a11y labels", async ({ page }) => {
+  test("fixture mode shows sample data sources and a11y labels", async ({ page }) => {
     const requests = trackRequests(page);
     await page.goto("/en/live-systems?fixtures=1");
 
     // Loading then ready
-    await expect(page.getByRole("heading", { name: /Live Data Products/i })).toBeVisible();
-    await expect(page.getByRole("status").filter({ hasText: /Offline fixture mode/i })).toBeVisible({
+    await expect(page.getByRole("heading", { name: /Data Product Demo/i })).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: /Sample data/i })).toBeVisible({
       timeout: 20_000,
     });
 
     // Product cards with status + data source labels
     await expect(page.getByRole("list", { name: /Data product health cards/i })).toBeVisible();
     await expect(page.getByText("Crypto Markets").first()).toBeVisible();
-    await expect(page.getByLabel(/Crypto Markets data source: offline fixture/i)).toBeVisible();
+    await expect(page.getByLabel(/Crypto Markets data source: sample data/i)).toBeVisible();
     await expect(page.getByLabel(/Crypto Markets status:/i)).toBeVisible();
 
     // Free-only policy labels
@@ -89,15 +89,15 @@ test.describe("Portfolio Live Systems walkthrough", () => {
     const requests = trackRequests(page);
     await page.goto("/en/live-systems");
 
-    await expect(page.getByRole("heading", { name: /Live Data Products/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Data Product Demo/i })).toBeVisible();
     // Banner after load
     await expect(
-      page.getByRole("status").filter({ hasText: /Loaded \d+ from local APIs|fixture fallbacks|free-only/i }),
+      page.getByRole("status").filter({ hasText: /Loaded \d+ from local APIs|from sample data|free-only/i }),
     ).toBeVisible({ timeout: 25_000 });
 
     // Expect local API data-source labels for at least one product when APIs are up
     const apiSource = page.getByLabel(/data source: local API/i);
-    const fixtureSource = page.getByLabel(/data source: offline fixture/i);
+    const fixtureSource = page.getByLabel(/data source: sample data/i);
     await expect(apiSource.or(fixtureSource).first()).toBeVisible({ timeout: 25_000 });
 
     // Schema ports visible in map
@@ -122,7 +122,7 @@ test.describe("Portfolio Live Systems walkthrough", () => {
 
   test("keyboard focus reaches primary content and nav", async ({ page }) => {
     await page.goto("/en/live-systems?fixtures=1");
-    await expect(page.getByRole("heading", { name: /Live Data Products/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Data Product Demo/i })).toBeVisible();
 
     // Tab through interactive elements; focus should be visible on links/buttons
     await page.keyboard.press("Tab");
@@ -140,11 +140,11 @@ test.describe("Portfolio Live Systems walkthrough", () => {
   test("responsive layout at mobile and desktop widths", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/en/live-systems?fixtures=1");
-    await expect(page.getByRole("heading", { name: /Live Data Products/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Data Product Demo/i })).toBeVisible();
     await expect(page.getByText("Crypto Markets").first()).toBeVisible();
 
     await page.setViewportSize({ width: 390, height: 844 });
-    await expect(page.getByRole("heading", { name: /Live Data Products/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Data Product Demo/i })).toBeVisible();
     await expect(page.getByText("Crypto Markets").first()).toBeVisible();
     // Cards still readable
     const card = page.locator('[aria-labelledby^="product-"]').first();
@@ -187,7 +187,7 @@ test.describe("Portfolio Live Systems walkthrough", () => {
 
     const requests = trackRequests(page);
     await page.goto("/en/live-systems");
-    await expect(page.getByRole("heading", { name: /Live Data Products/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Data Product Demo/i })).toBeVisible();
     await page.waitForTimeout(1500);
     await expect(page.getByRole("status").filter({ hasText: /free-only|fixture|Loaded/i })).toBeVisible({
       timeout: 20_000,

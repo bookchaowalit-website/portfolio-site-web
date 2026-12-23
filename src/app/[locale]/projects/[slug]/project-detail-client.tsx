@@ -210,7 +210,7 @@ export function ProjectDetailClient({ project, relatedBlogPosts = [] }: { projec
           </span>
         </div>
 
-        {project.evidenceLevel && (
+        {project.evidenceLevel && projectDemoState(project) !== "offline" && (
           <p className="-mt-6 mb-8 max-w-2xl text-xs leading-relaxed text-muted-foreground">
             {tProjects(evidenceDescriptionKey[project.evidenceLevel])}
           </p>

@@ -12,6 +12,7 @@ import {
   publicDemoUrl,
   publicSourceUrl,
 } from "../app-projects.ts";
+import { offlineDemoSlugs } from "../offline-demos.ts";
 
 // 2026-11-13..19 the productivity apps, the data dashboards and the devtools
 // suite were rebuilt on shared shells (App shell, Dashboard shell, Workbench).
@@ -53,7 +54,8 @@ describe("shell rebuild showcase", () => {
     for (const [slug, host] of Object.entries(apps)) {
       it(`${slug} links ${host}.bookchaowalit.com and names the ${shell}`, () => {
         const project = find(slug);
-        assert.equal(publicDemoUrl(project), `https://${host}.bookchaowalit.com`);
+        assert.equal(project.url, `https://${host}.bookchaowalit.com`);
+        assert.equal(publicDemoUrl(project), offlineDemoSlugs.has(slug) ? "" : project.url);
         assert.ok(publicSourceUrl(project), `${slug} links its public repository`);
         assert.ok(JSON.stringify(project.caseStudy).includes(shell), `${slug} case study names the ${shell}`);
       });

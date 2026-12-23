@@ -62,9 +62,9 @@ export const shellSystem: Shell[] = [
       ...site("bookchaowalit-ai", ["ai-sentiment-analyzer-web", "ai-recommendation-engine-web"]),
     ],
     examples: [
-      { slug: "services", url: "https://services.bookchaowalit.com", label: { en: "Services (the pilot)", th: "Services (แอปนำร่อง)" } },
       { slug: "todo-board", url: "https://todo-board.bookchaowalit.com", label: { en: "Todo Board", th: "Todo Board" } },
-      { slug: "press", url: "https://press.bookchaowalit.com", label: { en: "Press", th: "Press" } },
+      { slug: "habit-tracker", url: "https://habit-tracker.bookchaowalit.com", label: { en: "Habit Tracker", th: "Habit Tracker" } },
+      { slug: "pomodoro-timer", url: "https://pomodoro-timer.bookchaowalit.com", label: { en: "Pomodoro Timer", th: "Pomodoro Timer" } },
     ],
   },
   {
@@ -85,8 +85,8 @@ export const shellSystem: Shell[] = [
       "bookchaowalit-ai/data-analytics-dashboard-web",
     ],
     examples: [
-      { slug: "energy-dashboard", url: "https://energy.bookchaowalit.com", label: { en: "Energy (the pilot)", th: "Energy (แอปนำร่อง)" } },
-      { slug: "status", url: "https://status.bookchaowalit.com", label: { en: "Status Page", th: "Status Page" } },
+      { slug: "analytics-dashboard", url: "https://analytics-dashboard.bookchaowalit.com", label: { en: "Analytics Dashboard", th: "Analytics Dashboard" } },
+      { slug: "real-estate-analyzer", url: "https://real-estate.bookchaowalit.com", label: { en: "Yield Line", th: "Yield Line" } },
       { slug: "seo-analyzer", url: "https://seo-analyzer.bookchaowalit.com", label: { en: "SEO Analyzer", th: "SEO Analyzer" } },
     ],
   },
@@ -118,8 +118,8 @@ export const shellSystem: Shell[] = [
     ],
     examples: [
       { slug: "techblog", url: "https://techblog.bookchaowalit.com", label: { en: "Tech Blog (the pilot)", th: "Tech Blog (เว็บนำร่อง)" } },
-      { slug: "learn", url: "https://learn.bookchaowalit.com", label: { en: "Learn", th: "Learn" } },
-      { slug: "psychology-explorer", url: "https://psychology.bookchaowalit.com", label: { en: "Psychology", th: "Psychology" } },
+      { slug: "knowledgehub", url: "https://knowledgehub.bookchaowalit.com", label: { en: "Knowledge Hub", th: "Knowledge Hub" } },
+      { slug: "artblog", url: "https://artblog.bookchaowalit.com", label: { en: "Art Blog", th: "Art Blog" } },
     ],
   },
   {

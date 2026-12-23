@@ -7,11 +7,11 @@ export const contentType = 'image/png';
 const content: Record<string, { title: string; subtitle: string }> = {
   en: {
     title: "Testimonials",
-    subtitle: "What clients and partners say about working with me",
+    subtitle: "Share your experience of working with me",
   },
   th: {
     title: "เสียงตอบรับ",
-    subtitle: "ลูกค้าและพันธมิตรพูดถึงการทำงานร่วมกันอย่างไร",
+    subtitle: "เคยทำงานร่วมกัน ส่งรีวิวได้ที่นี่",
   },
 };
 

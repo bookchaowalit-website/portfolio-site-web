@@ -8,6 +8,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import {
   allProjects,
+  getOpenDemoCount,
   getCatalogFeaturedProjects,
   getFeaturedCounts,
   problemLaneOrder,
@@ -495,7 +496,7 @@ export function ProjectsClient({
           </div>
         </div>
         <p className="mx-auto mt-4 max-w-lg text-center text-xs leading-relaxed text-muted-foreground">
-          {t("statusNote")}
+          {t("statusNote", { count: getOpenDemoCount(focusScopedProjects) })}
         </p>
       </div>
 

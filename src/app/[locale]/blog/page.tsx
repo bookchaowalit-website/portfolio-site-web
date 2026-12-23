@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { getAllBlogPosts } from "@/lib/blog";
 import { BlogHero, BlogNewsletter } from "@/components/blog-client-wrapper";
 import { BlogSearchAndList } from "@/components/blog-search-and-list";
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
 import { JsonLd } from "@/components/json-ld";
@@ -76,6 +76,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Blog({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'blog' });
   const allPosts = getAllBlogPosts();
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://bookchaowalit.com';
