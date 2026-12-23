@@ -1,10 +1,11 @@
 // Cards whose demo host did not answer in the live-link check of 2026-12-23: 67 Vercel
 // deployments are paused (503 DEPLOYMENT_PAUSED) and the mobile web preview is gone (404).
 // The card keeps its case study and source link, and shows "offline" in place of the demo button.
+// Six were reopened later that day (ab-testing, contact-forms, link-analytics, popular-pages,
+// sales-pipeline, ticket-booking), so 62 are left.
 // To bring a demo back: unpause its deployment, check that it answers 200
 // (scripts/live-link-audit.mjs), then delete its slug here.
 export const offlineDemoSlugs: ReadonlySet<string> = new Set([
-  "ab-testing",
   "announcements",
   "bookchaowalit-portfolio-mobile",
   "bookreviews",
@@ -17,7 +18,6 @@ export const offlineDemoSlugs: ReadonlySet<string> = new Set([
   "collaborations",
   "comments",
   "community",
-  "contact-forms",
   "deeplinks",
   "design",
   "donation-tip-jar",
@@ -35,7 +35,6 @@ export const offlineDemoSlugs: ReadonlySet<string> = new Set([
   "language-forge",
   "learn",
   "legal-knowledge",
-  "link-analytics",
   "linktree",
   "math-workshop",
   "mcpdocs",
@@ -46,7 +45,6 @@ export const offlineDemoSlugs: ReadonlySet<string> = new Set([
   "newsletter",
   "notes-app",
   "ops-center",
-  "popular-pages",
   "press",
   "prompt-library",
   "psychology-explorer",
@@ -56,7 +54,6 @@ export const offlineDemoSlugs: ReadonlySet<string> = new Set([
   "redirect-manager",
   "reminders",
   "roadmaps",
-  "sales-pipeline",
   "science-lab",
   "services",
   "speech-to-text",
@@ -66,7 +63,6 @@ export const offlineDemoSlugs: ReadonlySet<string> = new Set([
   "team",
   "testimonials",
   "text-summarizer",
-  "ticket-booking",
   "time-tracker",
   "translation",
   "travel-planner",
