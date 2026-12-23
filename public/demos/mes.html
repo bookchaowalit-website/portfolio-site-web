@@ -205,7 +205,7 @@ const mins=(o,m)=>{const p=P[o.p];return(o.q-o.g)/(60/p.cy*p.cav*m.pf*(1-m.rr))}
 const turn=o=>{const f=S.m.map(free);for(const w of S.o.filter(w=>w.s==='wait').sort((a,b)=>a.due-b.due)){const i=f.indexOf(Math.min(...f));if(w===o)return f[i];f[i]+=15+mins(w,ANY)}return Math.min(...f)};
 const free=m=>{if(m.s==='down'&&!m.auto)return Infinity;if(!m.o)return 0;const e=eta(ord(m.o),true);return e.d*(END-START)+e.t-S.t};
 function eta(o,now){let m=S.m.find(m=>m.o===o.id);if(!m||m.s==='down'){if(!now)return null;m=m||{...ANY,left:15+turn(o)}}let left=mins(o,m)+(m.s==='setup'?m.until-S.t:(m.left||0)+(m.auto?Math.max(0,m.auto-S.t):0)),d=0,t=S.t;if(left===Infinity)return{d:left,t:END};while(t+left>END){left+=15-(END-t);t=START;d++}return{d,t:t+left}}
-const DUE=1020,past=o=>o.due<0||(o.due===0&&S.t>DUE),late=o=>{if(o.s==='done')return false;const m=S.m.find(m=>m.o===o.id);if(m?.s==='down'&&!m.auto&&o.due<=0)return true;const e=eta(o,true);return past(o)||e.d>o.due||(e.d===o.due&&e.t>DUE)};
+const DUE=1020,past=o=>o.due<0||(o.due===0&&S.t>DUE),late=o=>{if(o.s==='done')return false;const m=S.m.find(m=>m.o===o.id);if(m?.s==='down'&&!m.auto)return true;const e=eta(o,true);return past(o)||e.d>o.due||(e.d===o.due&&e.t>DUE)};
 const lim=p=>({c:P[p].x,u:+(P[p].x+3*sd(p)).toFixed(3),l:+(P[p].x-3*sd(p)).toFixed(3)});
 const outs=(p,v)=>v>lim(p).u||v<lim(p).l;
 
@@ -228,7 +228,7 @@ function rFloor(){
   const x=m.o&&m.spc.filter(s=>s.l===m.l).at(-1);if(x&&outs(x.p,x.v))A.push(['down',`${m.n} ค่าวัดหลุดเกณฑ์`,`${P[x.p].dim} ${x.v} มม. เมื่อ ${hm(x.t)} ปรับเครื่องแล้ววัดซ้ำ`,'spc',i,'ดูกราฟ'])});
  S.o.forEach(o=>{if(o.s==='wait'&&late(o))A.push(['down',`${o.id} ${past(o)?'เลยกำหนดส่ง':'เสี่ยงส่งช้า'}`,`${P[o.p].n} ยังไม่ได้จ่ายงาน`,'give',o.id,'จ่ายงาน']);if(o.s==='run'&&late(o)){const i=S.m.findIndex(m=>m.o===o.id);A.push(['setup',`${o.id} เสี่ยงส่งช้า`,`กำหนด ${dayN(o.due)} 17:00`,'sel',i,'ดูเครื่อง'])}});
  S.m.forEach((m,i)=>{if(m.s==='idle')A.push(['idle',`${m.n} ว่างอยู่`,`รองานมา ${S.t-m.since} นาที`,'assign',i,'จ่ายงาน'])});
- $('alerts').innerHTML=A.map((a,k)=>`<div class="al">${ico(a[0])}<div><b>${a[1]}</b><div class="small mute">${esc(a[2])}</div></div><button id="al${k}" data-a="${a[3]}" ${a[3]==='give'?'data-o':'data-i'}="${a[4]}">${a[5]}</button></div>`).join('')||'<p class="mute" style="margin-top:12px">ทุกเครื่องเดินปกติ ไม่มีเรื่องค้าง</p>';
+ $('alerts').innerHTML=A.map((a,k)=>`<div class="al">${ico(a[0])}<div><b>${a[1]}</b><div class="small mute">${esc(a[2])}</div></div><button id="al-${a[3]}-${a[4]}-${A.slice(0,k).filter(b=>b[3]===a[3]&&b[4]===a[4]).length}" data-a="${a[3]}" ${a[3]==='give'?'data-o':'data-i'}="${a[4]}">${a[5]}</button></div>`).join('')||'<p class="mute" style="margin-top:12px">ทุกเครื่องเดินปกติ ไม่มีเรื่องค้าง</p>';
 }
 const tl=m=>`<div class="tl">${m.seg.map(g=>`<i class="b-${g.s}" style="width:${((g.b??S.t)-g.a)/(END-START)*100}%" data-tip="${m.n} ${hm(g.a)}–${g.b?hm(g.b):'ตอนนี้'} ${ST[g.s]}${g.why?' · '+esc(g.why):''}"></i>`).join('')}</div>`;
 const axis=()=>`<div class="ax">${[8,11,14,17,20].map(h=>`<span>${hm(h*60)}</span>`).join('')}</div>`;
