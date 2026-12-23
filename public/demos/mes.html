@@ -201,10 +201,10 @@ function nextShift(){
 const dur=(m,s)=>m.seg.reduce((a,g)=>a+(!s||g.s===s?(g.b??S.t)-g.a:0),0);
 function oee(ms){let run=0,pl=0,it=0,ig=0;for(const m of ms){run+=dur(m,'run');pl+=dur(m);it+=m.it;ig+=m.ig}const A=pl?run/pl:0,Pf=run?it/(run*60):0,Q=it?ig/it:0;return{A,P:Pf,Q,O:A*Pf*Q}}
 const tot=(m,k)=>Object.values(m.hr).reduce((a,h)=>a+h[k],0);
-const free=m=>{if(!m.o)return 0;const e=eta(ord(m.o),true);return e.d*(END-START)+e.t-S.t};
-function eta(o,now){let m=S.m.find(m=>m.o===o.id);if(!m||m.s==='down'){if(!now)return null;m=m||{pf:1,rr:0,left:15+Math.min(...S.m.map(free))}}const p=P[o.p];let left=(o.q-o.g)/(60/p.cy*p.cav*m.pf*(1-m.rr))+(m.s==='setup'?m.until-S.t:m.left||0),d=0,t=S.t;while(t+left>END){left+=15-(END-t);t=START;d++}return{d,t:t+left}}
+const free=m=>{if(m.s==='down'&&!m.auto)return Infinity;if(!m.o)return 0;const e=eta(ord(m.o),true);return e.d*(END-START)+e.t-S.t};
+function eta(o,now){let m=S.m.find(m=>m.o===o.id);if(!m||m.s==='down'){if(!now)return null;m=m||{pf:1,rr:0,left:15+Math.min(...S.m.map(free))}}const p=P[o.p];let left=(o.q-o.g)/(60/p.cy*p.cav*m.pf*(1-m.rr))+(m.s==='setup'?m.until-S.t:m.left||0),d=0,t=S.t;if(left===Infinity)return{d:left,t:END};while(t+left>END){left+=15-(END-t);t=START;d++}return{d,t:t+left}}
 const DUE=1020,past=o=>o.due<0||(o.due===0&&S.t>DUE),late=o=>{if(o.s==='done')return false;const e=eta(o,true);return past(o)||e.d>o.due||(e.d===o.due&&e.t>DUE)};
-const lim=p=>({c:P[p].x,u:P[p].x+3*sd(p),l:P[p].x-3*sd(p)});
+const lim=p=>({c:P[p].x,u:+(P[p].x+3*sd(p)).toFixed(3),l:+(P[p].x-3*sd(p)).toFixed(3)});
 const outs=(p,v)=>v>lim(p).u||v<lim(p).l;
 
 const art=`<svg viewBox="0 0 220 104" aria-hidden="true"><path d="M6 97h208" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><path d="M12 68h196v26H12z" fill="#d7e5e5"/><path d="M12 84h196v10H12z" fill="#9db9bb"/><path d="M24 74h26v5H24zM150 74h44v5h-44z" fill="#5f8386"/><path d="M14 30h20v38H14z" fill="#f4f8f8"/><path d="M28 30h6v38h-6z" fill="#b9cfd0"/><path d="M34 38h66M34 60h66" stroke="#b9cfd0" stroke-width="4"/><path class="plat" d="M60 28h16v40H60z" fill="#f4f8f8"/><path class="plat" d="M76 36h8v24h-8z" fill="#7fa3a6"/><path d="M92 36h8v24h-8z" fill="#7fa3a6"/><path d="M100 26h17v42h-17z" fill="#f4f8f8"/><path d="M112 26h5v42h-5z" fill="#b9cfd0"/><path d="M117 44l10-4h50v17h-50l-10-4z" fill="#e6efef"/><path d="M127 51h50v6h-50z" fill="#a9c3c5"/><path d="M134 40v17M145 40v17M156 40v17" stroke="#6d9295" stroke-width="3"/><path d="M177 34h30v34h-30z" fill="#f4f8f8"/><path d="M200 34h7v34h-7z" fill="#b9cfd0"/><path d="M152 12h28l-8 19v9h-12v-9z" fill="#fff"/><path d="M170 12h10l-8 19v9h-5v-9z" fill="#b9cfd0"/><path d="M195 28v6" stroke="#fff" stroke-width="3"/><path class="lamp l1" d="M189 4h12v8h-12z"/><path class="lamp l2" d="M189 12h12v8h-12z"/><path class="lamp l3" d="M189 20h12v8h-12z"/></svg>`;
@@ -265,9 +265,9 @@ function rQuality(){
 }
 function draw(){
  const s=$('spc'),w=s.clientWidth,h=290,p=qp();if(!w)return;if(!p){s.innerHTML='';return}
- const D=S.m[qm].spc.filter(x=>x.p===p),L=lim(p),dv=D.map(d=>Math.abs(d.v-L.c)),R=Math.max(4*sd(p),...dv.map(v=>v*1.12)),r=w<500?66:92;
- const X=t=>10+(t-START)/(END-START)*(w-r-20),Y=v=>18+(L.c+R-v)/(2*R)*(h-50),dg=P[p].tol<.05?3:2;
- s.innerHTML=[['u','เส้นบน'],['c','ค่ากลาง'],['l','เส้นล่าง']].map(([k,n])=>`<path d="M10 ${Y(L[k])}H${w-r}" stroke="var(--${k==='c'?'line':'mute'})" ${k==='c'?'':'stroke-dasharray="6 5"'} stroke-width="1.5"/><text x="${w-r+6}" y="${Y(L[k])+5}" font-size="13" fill="var(--mute)">${w<500?'':n+' '}${L[k].toFixed(dg)}</text>`).join('')
+ const D=S.m[qm].spc.filter(x=>x.p===p),L=lim(p),dv=D.map(d=>Math.abs(d.v-L.c)),R=Math.max(4*sd(p),...dv.map(v=>v*1.12)),r=w<500?66:112;
+ const X=t=>10+(t-START)/(END-START)*(w-r-20),Y=v=>18+(L.c+R-v)/(2*R)*(h-50);
+ s.innerHTML=[['u','เส้นบน'],['c','ค่ากลาง'],['l','เส้นล่าง']].map(([k,n])=>`<path d="M10 ${Y(L[k])}H${w-r}" stroke="var(--${k==='c'?'line':'mute'})" ${k==='c'?'':'stroke-dasharray="6 5"'} stroke-width="1.5"/><text x="${w-r+6}" y="${Y(L[k])+5}" font-size="13" fill="var(--mute)">${w<500?'':n+' '}${L[k].toFixed(3)}</text>`).join('')
  +[480,660,840,1020,1200].map(t=>`<text x="${X(t)}" y="${h-6}" font-size="13" text-anchor="${t===480?'start':'middle'}" fill="var(--mute)">${hm(t)}</text>`).join('')
  +`<path d="${D.map((d,i)=>(i?'L':'M')+X(d.t)+' '+Y(d.v)).join('')}" fill="none" stroke="var(--run)" stroke-width="2"/>`
  +D.map(d=>{const o=outs(p,d.v),x=X(d.t),y=Y(d.v);return(o?`<path d="M${x-6} ${y-6}h12v12h-12z" fill="var(--down)" stroke="var(--bg)" stroke-width="2"/>`:`<circle cx="${x}" cy="${y}" r="5" fill="var(--run)" stroke="var(--bg)" stroke-width="2"/>`)+`<circle cx="${x}" cy="${y}" r="15" fill="transparent" data-tip="${hm(d.t)} ค่า ${d.v} มม.${o?' หลุดเส้นควบคุม':''}"/>`}).join('');
@@ -286,9 +286,10 @@ function render(){
  const f=document.activeElement?.id;$('clock').textContent=hm(S.t);const end=S.t>=END;
  $('pause').textContent=end?'เริ่มกะใหม่':S.run?'หยุดเวลา':'เดินเวลา';$('fast').setAttribute('aria-pressed',!!S.fast);
  R[view]();if(f&&document.activeElement?.id!==f)$(f)?.focus({preventScroll:true})}
-let lead=true;const save=()=>{lead=true;S.w=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const me=(()=>{try{return sessionStorage.mes||(sessionStorage.mes=Math.random().toString(36).slice(2))}catch{return'x'}})();
+let lead=true;const save=()=>{lead=true;S.w=Date.now();S.by=me;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const n=JSON.parse(e.newValue);if(n?.v===1){S=n;lead=false;undo=null;$('toast').hidden=true;const f=form;if(f)closeD();render();if(f)toast('ข้อมูลเปลี่ยนจากอีกหน้าต่าง เปิดฟอร์มใหม่อีกครั้ง')}}catch{}});
-let uf;function act(msg,fn){undo=JSON.stringify(S);uf=[ochip,$('oq').value];fn();save();render();toast(msg,true)}
+let uf;function act(msg,fn){undo=JSON.stringify(S);uf=null;fn();save();render();toast(msg,true)}
 let tt;function toast(msg,u){clearTimeout(tt);$('toast').innerHTML=`<span>${esc(msg)}</span>${u?'<button data-a="undo">เลิกทำ</button>':''}`;$('toast').hidden=false;tt=setTimeout(()=>{$('toast').hidden=true;undo=null},7000);if(!u)undo=null}
 
 const opt=(L,v)=>L.map(([k,t])=>`<option value="${esc(k)}" ${k==v?'selected':''}>${esc(t)}</option>`).join('');
@@ -317,7 +318,7 @@ $('frm').addEventListener('submit',e=>{e.preventDefault();if(!form)return;const{
  rej:()=>{if(!m.l)return toast('งานนี้จบไปแล้ว บันทึกไม่ได้');const l=lot(m.l),n=Math.min(l.g,Math.round(+v('f-n')));if(n<1)return toast('ล็อตนี้ยังไม่มีชิ้นงานให้บันทึกของเสีย');
   act(`บันทึกของเสีย ${nf(n)} ชิ้น`,()=>{const o=ord(m.o),p=P[o.p];let h=Math.floor(S.t/60),left=n;l.g-=n;l.r+=n;o.g-=n;m.ig-=n*p.cy/p.cav;for(;left&&h>=8;h--){const H=m.hr[h];if(!H)continue;const d=Math.min(left,H.g);H.g-=d;H.r+=d;left-=d}reject(m,n,v('f-why'))})},
  give:()=>{const o=ord(v('f-o')),M=S.m[+v('f-m')];if(!o||M.o||o.s!=='wait')return toast('เครื่องหรืองานนี้ถูกใช้ไปแล้ว');const op=v('f-op'),mt=v('f-mat');act(`${o.id} ลง ${M.n} แล้ว กำลังตั้งเครื่อง 15 นาที`,()=>{sel=M.id-1;begin(M,o,op,mt)})},
- order:()=>{const d={p:v('f-p'),c:v('f-c').trim(),q:Math.round(+v('f-q')),due:+v('f-d')};if(!d.c)return toast('ใส่ชื่อลูกค้าก่อน');if(x.o){if(ord(x.o)?.s!=='wait')return toast('ใบนี้เริ่มผลิตหรือถูกลบไปแล้ว');act('แก้ไข '+x.o+' แล้ว',()=>Object.assign(ord(x.o),d))}else act('เปิดใบสั่งผลิตแล้ว',()=>{S.o.push({id:'WO-'+(++S.on),g:0,s:'wait',m:null,...d});ochip='all';$('oq').value=''})},
+ order:()=>{const d={p:v('f-p'),c:v('f-c').trim(),q:Math.round(+v('f-q')),due:+v('f-d')};if(!d.c)return toast('ใส่ชื่อลูกค้าก่อน');if(x.o){if(ord(x.o)?.s!=='wait')return toast('ใบนี้เริ่มผลิตหรือถูกลบไปแล้ว');act('แก้ไข '+x.o+' แล้ว',()=>Object.assign(ord(x.o),d))}else act('เปิดใบสั่งผลิตแล้ว',()=>{S.o.push({id:'WO-'+(++S.on),g:0,s:'wait',m:null,...d});uf=[ochip,$('oq').value];ochip='all';$('oq').value=''})},
  measure:()=>{const M=S.m[qm],p=qp();if(!M.l)return toast('งานนี้จบไปแล้ว บันทึกไม่ได้');const y=+v('f-v');act('บันทึกค่าวัดแล้ว',()=>{M.spc.push({t:S.t,p,l:M.l,v:y})})},
  reset:()=>act('เริ่มข้อมูลใหม่แล้ว',()=>{seed();sel=4})};
  go[k]();closeD()});
@@ -330,7 +331,7 @@ const A={
  measure:()=>ask('measure'),reset:()=>ask('reset'),close:closeD,
  spc:d=>{qm=+d.i;$('qm').value=qm;location.hash='quality'},chip:d=>{ochip=d.k;render()},hsel:d=>{hm0=d.k==='all'?'all':+d.k;render()},lot:d=>{lotSel=d.o;render();$('tq').scrollIntoView({block:'start'})},
  qc:d=>act(`${d.o} ${QC[d.k][1]}`,()=>lot(d.o).qc=d.k),holdall:d=>act('กักทุกล็อตที่ใช้ '+d.k+' แล้ว',()=>S.l.forEach(l=>{if(l.mat===d.k)l.qc='hold'})),
- undo:()=>{if(undo){const{run,fast}=S;S=Object.assign(JSON.parse(undo),{run,fast});[ochip,$('oq').value]=uf;undo=null;save();render();toast('เลิกทำแล้ว')}}};
+ undo:()=>{if(undo){const{run,fast}=S;S=Object.assign(JSON.parse(undo),{run,fast});if(uf)[ochip,$('oq').value]=uf;undo=null;save();render();toast('เลิกทำแล้ว')}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset)});
 $('pause').onclick=()=>{if(S.t>=END){act('เริ่มกะวันถัดไป งานที่ค้างยกมาทำต่อ',nextShift);return}S.run=!S.run;save();render()};
 $('fast').onclick=()=>{S.fast=!S.fast;save();render()};
@@ -342,7 +343,7 @@ addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 let n=0;setInterval(()=>{n++;if(!lead||!S.run||S.t>=END||document.hidden||held||undo||$('dlg').open)return;if(!S.fast&&n%8)return;minute(true);save();render()},250);
 function boot(){
  try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
- if(S?.v!==1)seed();
+ if(S?.v!==1)seed();else lead=!S.by||S.by===me||Date.now()-S.w>9e3;
  $('qm').innerHTML=opt(S.m.map((m,i)=>[i,m.n]),qm);
  route();const ro=new ResizeObserver(()=>{if(view==='quality')draw()});ro.observe($('spc'));
 }
