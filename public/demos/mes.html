@@ -201,8 +201,8 @@ function nextShift(){
 const dur=(m,s)=>m.seg.reduce((a,g)=>a+(!s||g.s===s?(g.b??S.t)-g.a:0),0);
 function oee(ms){let run=0,pl=0,it=0,ig=0;for(const m of ms){run+=dur(m,'run');pl+=dur(m);it+=m.it;ig+=m.ig}const A=pl?run/pl:0,Pf=run?it/(run*60):0,Q=it?ig/it:0;return{A,P:Pf,Q,O:A*Pf*Q}}
 const tot=(m,k)=>Object.values(m.hr).reduce((a,h)=>a+h[k],0);
-function eta(o){const m=S.m.find(m=>m.o===o.id);if(!m||m.s==='down')return null;const p=P[o.p];let left=(o.q-o.g)/(60/p.cy*p.cav*m.pf*(1-m.rr))+(m.s==='setup'?m.until-S.t:0),d=0,t=S.t;while(t+left>END){left+=15-(END-t);t=START;d++}return{d,t:t+left}}
-const DUE=1020,late=o=>{const e=eta(o);return e?e.d>o.due||(e.d===o.due&&e.t>DUE):o.s!=='done'&&(o.due<0||(o.due===0&&S.t>DUE))};
+function eta(o,now){let m=S.m.find(m=>m.o===o.id);if(!m||m.s==='down'){if(!now)return null;m=m||{pf:1,rr:0,left:15}}const p=P[o.p];let left=(o.q-o.g)/(60/p.cy*p.cav*m.pf*(1-m.rr))+(m.s==='setup'?m.until-S.t:m.left||0),d=0,t=S.t;while(t+left>END){left+=15-(END-t);t=START;d++}return{d,t:t+left}}
+const DUE=1020,past=o=>o.due<0||(o.due===0&&S.t>DUE),late=o=>{if(o.s==='done')return false;const e=eta(o,true);return past(o)||e.d>o.due||(e.d===o.due&&e.t>DUE)};
 const lim=p=>({c:P[p].x,u:P[p].x+3*sd(p),l:P[p].x-3*sd(p)});
 const outs=(p,v)=>v>lim(p).u||v<lim(p).l;
 
@@ -223,7 +223,7 @@ function rFloor(){
  const A=[];
  S.m.forEach((m,i)=>{if(m.s==='down')A.push(['down',`${m.n} หยุด ${S.t-m.since} นาที`,m.why,'sel',i,'ดูเครื่อง']);
   const x=m.o&&m.spc.filter(s=>s.l===m.l).at(-1);if(x&&outs(x.p,x.v))A.push(['down',`${m.n} ค่าวัดหลุดเกณฑ์`,`${P[x.p].dim} ${x.v} มม. เมื่อ ${hm(x.t)} ปรับเครื่องแล้ววัดซ้ำ`,'spc',i,'ดูกราฟ'])});
- S.o.forEach(o=>{if(o.s==='wait'&&late(o))A.push(['down',`${o.id} เลยกำหนดส่ง`,`${P[o.p].n} ยังไม่ได้จ่ายงาน`,'give',o.id,'จ่ายงาน']);if(o.s==='run'&&late(o)){const i=S.m.findIndex(m=>m.o===o.id);A.push(['setup',`${o.id} เสี่ยงส่งช้า`,`กำหนด ${dayN(o.due)} 17:00`,'sel',i,'ดูเครื่อง'])}});
+ S.o.forEach(o=>{if(o.s==='wait'&&late(o))A.push(['down',`${o.id} ${past(o)?'เลยกำหนดส่ง':'เสี่ยงส่งช้า'}`,`${P[o.p].n} ยังไม่ได้จ่ายงาน`,'give',o.id,'จ่ายงาน']);if(o.s==='run'&&late(o)){const i=S.m.findIndex(m=>m.o===o.id);A.push(['setup',`${o.id} เสี่ยงส่งช้า`,`กำหนด ${dayN(o.due)} 17:00`,'sel',i,'ดูเครื่อง'])}});
  S.m.forEach((m,i)=>{if(m.s==='idle')A.push(['idle',`${m.n} ว่างอยู่`,`รองานมา ${S.t-m.since} นาที`,'assign',i,'จ่ายงาน'])});
  $('alerts').innerHTML=A.map((a,k)=>`<div class="al">${ico(a[0])}<div><b>${a[1]}</b><div class="small mute">${esc(a[2])}</div></div><button id="al${k}" data-a="${a[3]}" ${a[3]==='give'?'data-o':'data-i'}="${a[4]}">${a[5]}</button></div>`).join('')||'<p class="mute" style="margin-top:12px">ทุกเครื่องเดินปกติ ไม่มีเรื่องค้าง</p>';
 }
@@ -236,7 +236,7 @@ function rOrders(){
  const q=$('oq').value.trim().toLowerCase(),rk={run:0,wait:1,done:2};
  const L=S.o.filter(o=>(ochip==='all'||o.s===ochip)&&(o.id+P[o.p].n+o.c).toLowerCase().includes(q)).sort((a,b)=>rk[a.s]-rk[b.s]||a.due-b.due);
  $('otab').innerHTML=L.map(o=>{const e=o.s==='run'&&eta(o),m=S.m.find(m=>m.o===o.id),lt=o.s!=='done'&&late(o);
- return `<tr><td data-l="เลขที่"><b>${o.id}</b></td><td data-l="สินค้า">${P[o.p].n}<div class="small mute">${esc(o.c)}</div></td><td data-l="ความคืบหน้า"><div class="bar"><i style="width:${Math.min(100,o.g/o.q*100)}%"></i></div><span class="small">${nf(o.g)} / ${nf(o.q)}</span></td><td data-l="กำหนดส่ง">${dayN(o.due)}</td><td data-l="คาดว่าเสร็จ">${e?`${dayN(e.d)} ${hm(e.t)}${lt?'<div class="small" style="color:var(--bad)">ช้ากว่ากำหนด</div>':''}`:o.s==='done'?(o.end?'เสร็จ '+hm(o.end):'เสร็จก่อนกะนี้'):(o.s==='run'?'เครื่องหยุดอยู่':'ยังไม่เริ่ม')+(lt?'<div class="small" style="color:var(--bad)">เลยกำหนดแล้ว</div>':'')}</td><td data-l="สถานะ">${tag(o.s,OSL[o.s])}${m?`<div class="small mute">${m.n}</div>`:''}</td><td data-l="">${o.s==='wait'?`<div class="row"><button id="a${o.id}" class="pri" data-a="give" data-o="${o.id}">จ่ายงาน</button><button id="e${o.id}" data-a="edit" data-o="${o.id}">แก้ไข</button></div>`:''}</td></tr>`}).join('')||'<tr><td colspan="7">ไม่พบใบสั่งผลิตที่ค้น ลองล้างคำค้นหรือเลือก "ทั้งหมด"</td></tr>';
+ return `<tr><td data-l="เลขที่"><b>${o.id}</b></td><td data-l="สินค้า">${P[o.p].n}<div class="small mute">${esc(o.c)}</div></td><td data-l="ความคืบหน้า"><div class="bar"><i style="width:${Math.min(100,o.g/o.q*100)}%"></i></div><span class="small">${nf(o.g)} / ${nf(o.q)}</span></td><td data-l="กำหนดส่ง">${dayN(o.due)}</td><td data-l="คาดว่าเสร็จ">${e?`${dayN(e.d)} ${hm(e.t)}${lt?'<div class="small" style="color:var(--bad)">ช้ากว่ากำหนด</div>':''}`:o.s==='done'?(o.end?'เสร็จ '+hm(o.end):'เสร็จก่อนกะนี้'):(o.s==='run'?'เครื่องหยุดอยู่':'ยังไม่เริ่ม')+(lt?'<div class="small" style="color:var(--bad)">'+(past(o)?'เลยกำหนดแล้ว':'เสี่ยงส่งช้า')+'</div>':'')}</td><td data-l="สถานะ">${tag(o.s,OSL[o.s])}${m?`<div class="small mute">${m.n}</div>`:''}</td><td data-l="">${o.s==='wait'?`<div class="row"><button id="a${o.id}" class="pri" data-a="give" data-o="${o.id}">จ่ายงาน</button><button id="e${o.id}" data-a="edit" data-o="${o.id}">แก้ไข</button></div>`:''}</td></tr>`}).join('')||'<tr><td colspan="7">ไม่พบใบสั่งผลิตที่ค้น ลองล้างคำค้นหรือเลือก "ทั้งหมด"</td></tr>';
 }
 function rOee(){
  const f=oee(S.m),R=S.m.map(m=>({m,...oee([m])})).sort((a,b)=>a.O-b.O),D={};
@@ -285,9 +285,9 @@ function render(){
  const f=document.activeElement?.id;$('clock').textContent=hm(S.t);const end=S.t>=END;
  $('pause').textContent=end?'เริ่มกะใหม่':S.run?'หยุดเวลา':'เดินเวลา';$('fast').setAttribute('aria-pressed',!!S.fast);
  R[view]();if(f&&document.activeElement?.id!==f)$(f)?.focus({preventScroll:true})}
-let dirty=false;const save=()=>{dirty=false;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const n=JSON.parse(e.newValue);if(n?.v===1){S=n;dirty=false;undo=null;$('toast').hidden=true;render()}}catch{}});
-function act(msg,fn){undo=JSON.stringify(S);fn();save();render();toast(msg,true)}
+let dirty=false,lead=true;const save=()=>{dirty=false;lead=true;S.w=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const n=JSON.parse(e.newValue);if(n?.v===1){S=n;dirty=lead=false;undo=null;$('toast').hidden=true;const f=form;if(f)closeD();render();if(f)toast('ข้อมูลเปลี่ยนจากอีกหน้าต่าง เปิดฟอร์มใหม่อีกครั้ง')}}catch{}});
+let uf;function act(msg,fn){undo=JSON.stringify(S);uf=[ochip,$('oq').value];fn();save();render();toast(msg,true)}
 let tt;function toast(msg,u){clearTimeout(tt);$('toast').innerHTML=`<span>${esc(msg)}</span>${u?'<button data-a="undo">เลิกทำ</button>':''}`;$('toast').hidden=false;tt=setTimeout(()=>{$('toast').hidden=true;undo=null},7000);if(!u)undo=null}
 
 const opt=(L,v)=>L.map(([k,t])=>`<option value="${esc(k)}" ${k==v?'selected':''}>${esc(t)}</option>`).join('');
@@ -329,16 +329,16 @@ const A={
  measure:()=>ask('measure'),reset:()=>ask('reset'),close:closeD,
  spc:d=>{qm=+d.i;$('qm').value=qm;location.hash='quality'},chip:d=>{ochip=d.k;render()},hsel:d=>{hm0=d.k==='all'?'all':+d.k;render()},lot:d=>{lotSel=d.o;render();$('tq').scrollIntoView({block:'start'})},
  qc:d=>act(`${d.o} ${QC[d.k][1]}`,()=>lot(d.o).qc=d.k),holdall:d=>act('กักทุกล็อตที่ใช้ '+d.k+' แล้ว',()=>S.l.forEach(l=>{if(l.mat===d.k)l.qc='hold'})),
- undo:()=>{if(undo){const{run,fast}=S;S=Object.assign(JSON.parse(undo),{run,fast});undo=null;save();render();toast('เลิกทำแล้ว')}}};
+ undo:()=>{if(undo){const{run,fast}=S;S=Object.assign(JSON.parse(undo),{run,fast});[ochip,$('oq').value]=uf;undo=null;save();render();toast('เลิกทำแล้ว')}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset)});
 $('pause').onclick=()=>{if(S.t>=END){act('เริ่มกะวันถัดไป งานที่ค้างยกมาทำต่อ',nextShift);return}S.run=!S.run;save();render()};
 $('fast').onclick=()=>{S.fast=!S.fast;save();render()};
 $('oq').oninput=rOrders;$('tq').oninput=()=>{lotSel=null;rTrace()};$('qm').onchange=e=>{qm=+e.target.value;rQuality()};
-addEventListener('pointerdown',()=>held=true,true);for(const x of['pointerup','pointercancel','blur'])addEventListener(x,()=>setTimeout(()=>held=false,60),true);
+addEventListener('pointerdown',()=>held=true,true);for(const x of['pointerdown','keydown'])addEventListener(x,()=>{if(!lead)save()},true);for(const x of['pointerup','pointercancel','blur'])addEventListener(x,()=>setTimeout(()=>held=false,60),true);
 document.addEventListener('pointerover',e=>{const t=e.target.closest?.('[data-tip]');$('tip').hidden=!t;if(t){$('tip').textContent=t.dataset.tip;const w=$('tip').offsetWidth;$('tip').style.left=Math.max(8,Math.min(innerWidth-w-8,e.clientX+12))+'px';$('tip').style.top=Math.max(8,e.clientY-46)+'px'}});
 function route(){const h=location.hash.slice(1);view=Object.hasOwn(R,h)?h:'floor';for(const k in R)$('v-'+k).hidden=k!==view;$('nav').className=view==='floor'?'floor':'';for(const a of $('nav').children)a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('tip').hidden=true;const c=$('nav').querySelector('[aria-current]');$('nav').scrollLeft=c.offsetLeft-$('nav').offsetLeft-60;render()}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});addEventListener('pagehide',()=>{if(dirty)save()});
-let n=0;setInterval(()=>{n++;if(!S.run||S.t>=END||document.hidden||held||undo||$('dlg').open)return;if(!S.fast&&n%8)return;minute(true);dirty=true;if(S.t%5===0)save();render()},250);
+let n=0;setInterval(()=>{n++;if(!lead||!S.run||S.t>=END||document.hidden||held||undo||$('dlg').open)return;if(!S.fast&&n%8)return;minute(true);dirty=true;if(S.t%5===0)save();render()},250);
 function boot(){
  try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
  if(S?.v!==1)seed();
