@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { allProjects } from '@/data/app-projects';
+import { localizeProject } from '@/data/project-text-th';
 
 export const dynamic = 'force-static';
 export const revalidate = 3600;
@@ -7,7 +8,7 @@ export const revalidate = 3600;
 const BASE_URL = 'https://bookchaowalit.com';
 
 export async function GET() {
-  const featured = allProjects.filter((p) => p.featured);
+  const featured = allProjects.filter((p) => p.featured).map((p) => localizeProject(p, 'th'));
 
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">

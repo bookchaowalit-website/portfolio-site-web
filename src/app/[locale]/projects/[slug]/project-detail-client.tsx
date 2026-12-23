@@ -3,11 +3,12 @@
 import { useState, useEffect } from "react";
 import { Link } from "@/i18n/routing";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   allProjects,
   type AppProject,
 } from "@/data/app-projects";
+import { localizeProject } from "@/data/project-text-th";
 import { getProjectDomains, projectDomainMeta } from "@/data/project-domains";
 import { statusConfig } from "./status-config";
 import { SketchArrow } from "@/components/ui/notebook-elements";
@@ -51,6 +52,7 @@ const evidenceDescriptionKey = {
 
 export function ProjectDetailClient({ project, relatedBlogPosts = [] }: { project: AppProject; relatedBlogPosts?: RelatedBlogPost[] }) {
   const t = useTranslations("projectDetail");
+  const locale = useLocale();
   // Offline (deployed, host down) and "no demo of ours" read differently on the detail page.
   const unavailable = unavailableCopy(projectDemoState(project));
   const [stars, setStars] = useState(0);
@@ -380,7 +382,7 @@ export function ProjectDetailClient({ project, relatedBlogPosts = [] }: { projec
                       {rp.name}
                     </h3>
                     <p className="text-sm text-muted-foreground line-clamp-2 mb-2">
-                      {rp.description}
+                      {localizeProject(rp, locale).description}
                     </p>
                     <div className="flex flex-wrap gap-1">
                       {rp.tech.slice(0, 3).map((tech) => (
