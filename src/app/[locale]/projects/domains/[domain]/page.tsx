@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ProjectsClient } from "@/components/projects-client";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
 import { BreadcrumbNav } from "@/components/breadcrumb-nav";
@@ -64,6 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectDomainPage({ params, searchParams }: Props) {
   const { locale, domain: rawDomain } = await params;
+  setRequestLocale(locale);
   const query = await searchParams;
   const domain = getCanonicalProjectDomain(rawDomain);
   if (!domain) {

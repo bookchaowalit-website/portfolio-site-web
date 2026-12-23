@@ -13,7 +13,7 @@ import { BreadcrumbNav } from "@/components/breadcrumb-nav";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
 import { TableOfContents } from "@/components/table-of-contents";
 import { extractHeadings } from "@/lib/toc";
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import { JsonLd } from "@/components/json-ld";
 
@@ -159,6 +159,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
 export default async function BlogPost({ params }: BlogPostPageProps) {
   const { slug, locale } = await params;
+  setRequestLocale(locale);
   const post = getBlogPost(slug);
 
   if (!post) {

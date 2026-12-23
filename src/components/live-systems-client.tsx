@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { useLocale } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import {
   Server,
@@ -124,7 +125,7 @@ function stateLabel(state: ConsumerLoadState): string {
     case "stale":
       return "Stale data";
     case "timeout":
-      return "Timeout (fixture)";
+      return "Timeout (sample data)";
     case "unavailable":
       return "API unavailable";
     case "error":
@@ -136,7 +137,7 @@ function stateLabel(state: ConsumerLoadState): string {
 
 function sourceLabel(source: ProductHealthSummary["source"]): string {
   if (source === "api") return "local API";
-  if (source === "fixture") return "offline fixture";
+  if (source === "fixture") return "sample data";
   return "no source";
 }
 
@@ -210,7 +211,7 @@ function SourceCard({
         </div>
         {summary.retrieved_at && (
           <div className="flex justify-between col-span-2">
-            <span className="text-muted-foreground">Retrieved</span>
+            <span className="text-muted-foreground">{summary.source === "api" ? "Retrieved" : "Sample saved"}</span>
             <span className="font-mono truncate" title={summary.retrieved_at}>
               {summary.retrieved_at}
             </span>
@@ -229,17 +230,24 @@ function SourceCard({
   );
 }
 
+/** The data-product APIs listen on the developer's own machine, so only a page opened there may call them. */
+function isLocalHost(hostname: string): boolean {
+  return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]";
+}
+
 export function LiveSystemsClient() {
+  const locale = useLocale();
   const reducedMotion = useReducedMotion();
   const [results, setResults] = useState<ProductLoadResult[] | null>(null);
   const [loading, setLoading] = useState(true);
-  const [banner, setBanner] = useState<string>("Connecting to local data-product APIs…");
+  const [banner, setBanner] = useState<string>("Loading sample data…");
 
   useEffect(() => {
     let cancelled = false;
     const params =
       typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
     const forceFixtures =
+      !isLocalHost(window.location.hostname) ||
       params?.get("fixtures") === "1" ||
       params?.get("offline") === "1" ||
       process.env.NEXT_PUBLIC_DATA_PRODUCTS_USE_FIXTURES === "true";
@@ -256,8 +264,8 @@ export function LiveSystemsClient() {
       const fixtureCount = loaded.filter((r) => r.source === "fixture").length;
       setBanner(
         forceFixtures
-          ? `Offline fixture mode · ${fixtureCount}/7 products · free-only · no external writes`
-          : `Loaded ${apiCount} from local APIs · ${fixtureCount} fixture fallbacks · free-only`,
+          ? `Sample data · ${fixtureCount}/7 products · free-only · no external writes`
+          : `Loaded ${apiCount} from local APIs · ${fixtureCount} from sample data · free-only`,
       );
       setLoading(false);
     })().catch(() => {
@@ -271,6 +279,8 @@ export function LiveSystemsClient() {
       cancelled = true;
     };
   }, []);
+
+  const showsLocalApi = results?.some((result) => result.source === "api") ?? false;
 
   const summaries = useMemo(
     () => (results ? toHealthSummaries(results) : []),
@@ -339,15 +349,17 @@ export function LiveSystemsClient() {
       >
         <div className="inline-flex items-center gap-2 px-3 py-1.5 border border-border bg-secondary text-foreground text-xs font-medium mb-4">
           <Activity className="w-3 h-3" aria-hidden="true" />
-          Free-only data products · loopback APIs
+          {showsLocalApi ? "Local API data (development)" : locale === "th" ? "ข้อมูลตัวอย่าง ไม่ใช่ข้อมูลสด" : "Sample data, not live"}
         </div>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
-          Live <span className="text-primary">Data Products</span>
+          Data Product <span className="text-primary">Demo</span>
         </h1>
         <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-          Portfolio consumers read versioned envelopes from seven local data-product APIs
-          (`127.0.0.1:8101–8110`). No upstream scraping, no paid fallbacks, and no external
-          writes from this app. Offline demos use sanitized fixtures.
+          {showsLocalApi
+            ? "Development view: products marked local API were read from this machine; the rest are saved samples."
+            : locale === "th"
+            ? "หน้านี้แสดงวิธีที่แอปอ่านข้อมูลจาก data-product API 7 ตัวซึ่งรันบนเครื่องของผู้พัฒนาเท่านั้น ตัวเลขและวันที่ด้านล่างเป็นข้อมูลตัวอย่างที่บันทึกไว้ ไม่ใช่ราคาหรือสถานะปัจจุบัน"
+            : "This page shows how an app reads seven data-product APIs that run only on the developer's machine. The figures and dates below are saved samples, not current prices or status."}
         </p>
         <p className="text-xs text-muted-foreground" role="status" aria-live="polite">
           {banner}
@@ -375,7 +387,7 @@ export function LiveSystemsClient() {
           <div>
             <h2 className="text-2xl font-bold">Data Product Health</h2>
             <p className="text-sm text-muted-foreground">
-              Loading, stale, timeout, empty, and API-unavailable states
+              States the consumer handles, shown with sample records
             </p>
           </div>
         </div>
@@ -570,8 +582,7 @@ export function LiveSystemsClient() {
         transition={reducedMotion ? { duration: 0 } : { duration: 0.6 }}
       >
         <p className="text-sm text-muted-foreground">
-          Legacy scraper-dashboard JSON is no longer the live source. This page consumes
-          data-product API envelopes (or fixtures) only.
+          On the public site this page reads saved sample envelopes only.
         </p>
         <div className="flex items-center justify-center gap-2 mt-3 text-xs text-muted-foreground">
           <ExternalLink className="w-3 h-3" />

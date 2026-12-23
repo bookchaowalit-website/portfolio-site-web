@@ -1,9 +1,9 @@
+import { setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
 import { TestimonialsClient } from '@/components/testimonials-client';
-import { testimonials } from '@/data/testimonials';
+import { publishedTestimonials as testimonials } from '@/data/testimonials';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
-import { JsonLd } from "@/components/json-ld";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -18,8 +18,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 
   const descriptions = {
-    en: 'What clients, colleagues, and partners say about working with Chaowalit Greepoke',
-    th: 'เสียงจากลูกค้า เพื่อนร่วมงาน และพาร์ทเนอร์เกี่ยวกับเชาวลิต กรีโภค',
+    en: testimonials.length > 0
+      ? 'What clients, colleagues, and partners say about working with Chaowalit Greepoke'
+      : 'Worked with Chaowalit Greepoke? Share your experience.',
+    th: testimonials.length > 0
+      ? 'เสียงจากลูกค้า เพื่อนร่วมงาน และพาร์ทเนอร์เกี่ยวกับเชาวลิต กรีโภค'
+      : 'เคยทำงานกับเชาวลิต กรีโภค ส่งรีวิวได้ที่นี่',
   };
 
   return {
@@ -33,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       'Freelance Feedback',
       'Chaowalit Greepoke'
     ].join(', '),
-    robots: 'index, follow',
+    robots: testimonials.length > 0 ? 'index, follow' : 'noindex, follow',
     alternates: {
       canonical: `/${locale}/testimonials`,
       languages: {
@@ -68,63 +72,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function TestimonialsPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://bookchaowalit.com';
-
-  // Google Review snippets only allow review/aggregateRating on supported types
-  // (e.g. LocalBusiness / ProfessionalService, Product, SoftwareApplication).
-  // Nesting them under WebPage triggers:
-  // "Invalid object type for field <parent_node>"
-  const reviewedEntity = {
-    '@type': 'ProfessionalService',
-    '@id': `${baseUrl}/#professional-service`,
-    name: 'Chaowalit Greepoke',
-    url: baseUrl,
-    image: `${baseUrl}/profile-2026.webp`,
-    description:
-      'Freelance software engineering, data, and AI services by Chaowalit Greepoke based in Bangkok, Thailand.',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Bangkok',
-      addressCountry: 'TH',
-    },
-  };
-
-  const reviews = testimonials.map((t) => ({
-    '@type': 'Review',
-    itemReviewed: {
-      '@id': reviewedEntity['@id'],
-    },
-    author: {
-      '@type': 'Person',
-      name: t.name,
-    },
-    reviewBody: t.quote,
-    reviewRating: {
-      '@type': 'Rating',
-      ratingValue: 5,
-      bestRating: 5,
-      worstRating: 1,
-    },
-  }));
-
-  const avgRating =
-    testimonials.length > 0
-      ? (testimonials.reduce((sum) => sum + 5, 0) / testimonials.length).toFixed(1)
-      : '5.0';
-
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    ...reviewedEntity,
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: avgRating,
-      bestRating: 5,
-      worstRating: 1,
-      ratingCount: testimonials.length,
-      reviewCount: testimonials.length,
-    },
-    review: reviews,
-  };
 
   const breadcrumbItems = [
     { name: 'Home', url: baseUrl },
@@ -137,7 +86,6 @@ export default async function TestimonialsPage({ params }: Props) {
       <BreadcrumbNav items={[
         { name: locale === 'th' ? 'รีวิว' : 'Testimonials' },
       ]} />
-      <JsonLd data={jsonLd} />
       <TestimonialsClient testimonials={testimonials} />
     </div>
   );

@@ -11,9 +11,9 @@ test.describe('Projects Page', () => {
   test('project detail keeps status and evidence localized', async ({ page }) => {
     await page.goto('/th/projects/real-estate-analyzer');
     await expect(page.getByRole('heading', { name: 'Yield Line — Property Decision Desk' })).toBeVisible();
-    await expect(page.getByText('ใช้งานจริง', { exact: true })).toBeVisible();
+    await expect(page.getByText('เผยแพร่แล้ว', { exact: true }).first()).toBeVisible();
     await expect(page.getByText('Evidence:', { exact: false })).not.toBeVisible();
-    await expect(page.getByText('หลักฐาน: ใช้งานจริง', { exact: true })).toBeVisible();
+    await expect(page.getByText('หลักฐาน: ต้นแบบ', { exact: true })).toBeVisible();
   });
 
   test('search input filters projects', async ({ page }) => {

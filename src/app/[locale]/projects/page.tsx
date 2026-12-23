@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
 import { Suspense } from 'react';
 import { ProjectsClient } from '@/components/projects-client';
@@ -93,6 +94,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Projects({ params, searchParams }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const query = await searchParams;
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://bookchaowalit.com';
 

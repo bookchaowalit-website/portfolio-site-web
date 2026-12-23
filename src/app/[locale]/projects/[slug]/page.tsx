@@ -4,7 +4,7 @@ import { allProjects, publicSourceUrl } from "@/data/app-projects";
 import { ProjectDetailClient } from "./project-detail-client";
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getAllBlogPosts, type BlogPost } from '@/lib/blog';
 import { JsonLd } from "@/components/json-ld";
 
@@ -112,11 +112,14 @@ function findRelatedBlogPosts(
 
 export default async function ProjectDetailPage({ params }: Props) {
   const { slug, locale } = await params;
+  // Static pages need the locale set here, or the breadcrumb links below fall back to "en".
+  setRequestLocale(locale);
   const project = allProjects.find((p) => p.slug === slug);
   const t = await getTranslations({ locale, namespace: "projectDetail" });
 
+  // Locale-free href: next-intl's Link adds the current locale itself.
   const breadcrumbItems = [
-    { name: t('breadcrumbProjects'), href: `/${locale}/projects` },
+    { name: t('breadcrumbProjects'), href: '/projects' },
     { name: project?.name || '' },
   ];
 
@@ -205,7 +208,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       <div className="container mx-auto px-4 pt-4">
         <BreadcrumbNav items={breadcrumbItems} />
       </div>
-      <BreadcrumbJsonLd items={breadcrumbItems.map(item => ({ name: item.name, url: item.href ? `${process.env.NEXT_PUBLIC_BASE_URL || 'https://bookchaowalit.com'}${item.href}` : `${process.env.NEXT_PUBLIC_BASE_URL || 'https://bookchaowalit.com'}/${locale}/projects/${slug}` }))} />
+      <BreadcrumbJsonLd items={breadcrumbItems.map(item => ({ name: item.name, url: item.href ? `${process.env.NEXT_PUBLIC_BASE_URL || 'https://bookchaowalit.com'}/${locale}${item.href}` : `${process.env.NEXT_PUBLIC_BASE_URL || 'https://bookchaowalit.com'}/${locale}/projects/${slug}` }))} />
       <JsonLd data={softwareAppJsonLd} />
       {sourceCodeJsonLd && (
         <JsonLd data={sourceCodeJsonLd} />

@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
 import { AboutClient } from '@/components/about-client';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
@@ -110,6 +111,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function About({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const faqs = faqData[locale as keyof typeof faqData] || faqData.en;
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://bookchaowalit.com';

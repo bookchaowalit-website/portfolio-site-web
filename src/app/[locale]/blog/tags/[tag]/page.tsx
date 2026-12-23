@@ -7,7 +7,7 @@ import { BreadcrumbNav } from '@/components/breadcrumb-nav';
 import { Link } from '@/i18n/routing';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Tag } from 'lucide-react';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { JsonLd } from "@/components/json-ld";
 
 type Props = {
@@ -81,6 +81,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogTagPage({ params }: Props) {
   const { locale, tag } = await params;
+  setRequestLocale(locale);
   const displayTag = findOriginalTagFromSlug(tag);
   const posts = getPostsByTag(displayTag);
   const t = await getTranslations({ locale, namespace: 'blog' });
@@ -137,14 +138,14 @@ export default async function BlogTagPage({ params }: Props) {
   };
 
   const breadcrumbItems = [
-    { name: t('breadcrumbBlog'), href: `/${locale}/blog` },
+    { name: t('breadcrumbBlog'), href: '/blog' },
     { name: `#${displayTag}` },
   ];
 
   return (
     <div className="container mx-auto px-4 py-8">
       <BreadcrumbNav items={breadcrumbItems} />
-      <BreadcrumbJsonLd items={breadcrumbItems.map(item => ({ name: item.name, url: item.href ? `${baseUrl}${item.href}` : tagUrl }))} />
+      <BreadcrumbJsonLd items={breadcrumbItems.map(item => ({ name: item.name, url: item.href ? `${baseUrl}/${locale}${item.href}` : tagUrl }))} />
       <JsonLd data={jsonLd} />
 
       {/* Tag header */}
