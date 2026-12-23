@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { allProjects, getCatalogFeaturedProjects } from "../app-projects.ts";
-import { localizeProject, projectTextTh } from "../project-text-th.ts";
+import { localizeProject, projectSearchText, projectTextTh } from "../project-text-th.ts";
 
 const thai = /[\u0E00-\u0E7F]/;
 const texts = (project: ReturnType<typeof getCatalogFeaturedProjects>[number]) => [
@@ -25,6 +25,17 @@ describe("Thai project text", () => {
   it("names only projects that exist", () => {
     const slugs = new Set(allProjects.map((project) => project.slug));
     for (const slug of Object.keys(projectTextTh)) assert.ok(slugs.has(slug), slug);
+  });
+
+  it("finds a project by any text on its card, in Thai or English", () => {
+    for (const project of getCatalogFeaturedProjects()) {
+      const text = projectSearchText(project);
+      for (const shown of [project, localizeProject(project, "th")]) {
+        for (const part of [shown.name, shown.description, shown.promise, shown.problem]) {
+          assert.ok(text.includes((part ?? "").toLowerCase()), project.slug);
+        }
+      }
+    }
   });
 
   it("leaves English pages and untranslated projects unchanged", () => {

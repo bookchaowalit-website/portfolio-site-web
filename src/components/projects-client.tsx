@@ -16,7 +16,7 @@ import {
   type ProblemLane,
   type ProjectDomain,
 } from "@/data/app-projects";
-import { localizeProject } from "@/data/project-text-th";
+import { localizeProject, projectSearchText } from "@/data/project-text-th";
 import { getActiveProjectDomains, getProjectsForDomain, getProjectDomains, projectDomainMeta } from "@/data/project-domains";
 import { ProjectStatusBadge } from "@/components/project-status-badge";
 import { projectDemoState, unavailableCopy } from "@/lib/project-badge";
@@ -218,7 +218,6 @@ export function ProjectsClient({
   initialSearch?: string;
 } = {}) {
   const t = useTranslations("projects");
-  const locale = useLocale();
   const startDomain = initialDomain ?? "all";
   const startLane = initialLane ?? "all";
   const startPage = Math.max(1, initialPage);
@@ -348,14 +347,11 @@ export function ProjectsClient({
       const q = search.toLowerCase();
       list = list.filter(
         (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q) ||
-          localizeProject(p, locale).description.toLowerCase().includes(q) ||
-          p.tech.some((t) => t.toLowerCase().includes(q))
+          projectSearchText(p).includes(q)
       );
     }
     return list;
-  }, [focusScopedProjects, locale, search]);
+  }, [focusScopedProjects, search]);
 
   const projectsToDisplay = useMemo(
     () => (hasFeaturedSection ? filtered.filter((project) => !featuredSlugs.has(project.slug)) : filtered),
