@@ -6,22 +6,22 @@ export const size = { width: 1200, height: 630 };
 const content: Record<string, { title: string; subtitle: string; milestones: { year: string; label: string }[] }> = {
   en: {
     title: 'Tech Journey',
-    subtitle: 'From electronics to AI — a decade of evolution',
+    subtitle: 'From electronics to AI',
     milestones: [
-      { year: '2015', label: 'Electronics' },
-      { year: '2018', label: 'Programming' },
-      { year: '2021', label: 'Full-Stack' },
+      { year: '2019', label: 'Electronics' },
+      { year: '2021', label: 'Infrastructure' },
+      { year: '2022', label: 'Web & SEO' },
       { year: '2024', label: 'AI / ML' },
     ],
   },
   th: {
     title: 'เส้นทางเทคโนโลยี',
-    subtitle: 'จากอิเล็กทรอนิกส์สู่ AI — วิวัฒนาการหนึ่งทศวรรษ',
+    subtitle: 'จากอิเล็กทรอนิกส์สู่ AI',
     milestones: [
-      { year: '2015', label: 'อิเล็กทรอนิกส์' },
-      { year: '2018', label: 'โปรแกรมมิ่ง' },
-      { year: '2021', label: 'ฟูลสแต็ก' },
-      { year: '2024', label: 'AI / ML' },
+      { year: '2562', label: 'อิเล็กทรอนิกส์' },
+      { year: '2564', label: 'โครงสร้างพื้นฐาน' },
+      { year: '2565', label: 'เว็บและ SEO' },
+      { year: '2567', label: 'AI / ML' },
     ],
   },
 };
