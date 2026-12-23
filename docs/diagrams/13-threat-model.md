@@ -71,4 +71,3 @@ Sources: ตามคอลัมน์ mitigation; `osv-scanner.toml`; `.gitign
 
 - `compiler.removeConsole` ใน `next.config.js` ลบ `console.*` ฝั่ง server ด้วยหรือไม่ (ถ้าใช่ log error ของ `/api/contact` จะหายไปด้วย)
 - ต้องการ CSP / rate limit (เช่น Vercel Firewall) สำหรับ `/api/contact` และ `/api/mcp` หรือไม่
-- Testimonials ใน `src/data/testimonials.ts` (เช่น "Sarah Chen, TechVenture Asia") เป็นคนจริงที่ยินยอมหรือเป็นตัวอย่าง — ถ้าไม่จริงขัดกับ SPEC-001 "claim only what ships"
