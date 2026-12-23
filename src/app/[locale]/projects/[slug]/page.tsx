@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { allProjects, publicSourceUrl } from "@/data/app-projects";
+import { localizeProject } from "@/data/project-text-th";
 import { ProjectDetailClient } from "./project-detail-client";
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
@@ -14,7 +15,8 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, locale } = await params;
-  const project = allProjects.find((p) => p.slug === slug);
+  const found = allProjects.find((p) => p.slug === slug);
+  const project = found && localizeProject(found, locale);
 
   if (!project) {
     return {
@@ -25,6 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://bookchaowalit.com';
   const projectUrl = `${baseUrl}/${locale}/projects/${slug}`;
+  const builtWith = `${project.description} — ${locale === 'th' ? 'สร้างด้วย' : 'Built with'} ${project.tech.join(', ')}`;
 
   return {
     title: `${project.name} - Chaowalit Greepoke Portfolio`,
@@ -43,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: locale,
       url: projectUrl,
       title: `${project.name} | Chaowalit Greepoke`,
-      description: `${project.description} — Built with ${project.tech.join(', ')}`,
+      description: builtWith,
       siteName: 'Chaowalit Greepoke Portfolio',
       images: [
         {
@@ -57,7 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: {
       card: 'summary_large_image',
       title: `${project.name} | Chaowalit Greepoke`,
-      description: `${project.description} — Built with ${project.tech.join(', ')}`,
+      description: builtWith,
       creator: '@bookchaowalit',
       images: [`/${locale}/projects/${slug}/opengraph-image`],
     },
@@ -114,7 +117,8 @@ export default async function ProjectDetailPage({ params }: Props) {
   const { slug, locale } = await params;
   // Static pages need the locale set here, or the breadcrumb links below fall back to "en".
   setRequestLocale(locale);
-  const project = allProjects.find((p) => p.slug === slug);
+  const found = allProjects.find((p) => p.slug === slug);
+  const project = found && localizeProject(found, locale);
   const t = await getTranslations({ locale, namespace: "projectDetail" });
 
   // Locale-free href: next-intl's Link adds the current locale itself.

@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { categoryMeta, getFeaturedCounts, getHomeFeaturedProjects, type AppProject } from "@/data/app-projects";
+import { localizeProject } from "@/data/project-text-th";
 import { ProjectStatusBadge } from "@/components/project-status-badge";
 import { projectDemoState } from "@/lib/project-badge";
 import { Link } from "@/i18n/routing";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ArrowUpRight, ExternalLink, Github, X, Globe } from "lucide-react";
 import { StickyNote } from "@/components/ui/notebook-elements";
 import { MixedTypographyTitle } from "@/components/ui/mixed-typography";
@@ -146,9 +147,10 @@ function FeaturedCardAction({ project }: { project: AppProject }) {
 export function FeaturedProjects() {
   const t = useTranslations("home");
   const tProjects = useTranslations("projects");
+  const locale = useLocale();
   const [preview, setPreview] = useState<AppProject | null>(null);
 
-  const featured = getHomeFeaturedProjects();
+  const featured = getHomeFeaturedProjects().map((project) => localizeProject(project, locale));
   const counts = getFeaturedCounts(featured);
 
   return (

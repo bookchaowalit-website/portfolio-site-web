@@ -4,7 +4,7 @@ import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Link } from "@/i18n/routing";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { MixedTypographyTitle, NotebookSectionHeader } from "@/components/ui/mixed-typography";
@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import inventory from "@/content/domain-inventory.json";
 import { categoryMeta, allProjects, publicDemoUrl, type ProjectCategory } from "@/data/app-projects";
+import { localizeProject } from "@/data/project-text-th";
 
 // Map atlas categories → portfolio project categories
 const atlasToProjectCategories: Record<string, ProjectCategory[]> = {
@@ -149,6 +150,7 @@ function computeLayout(
 // ── Component ──
 export function AtlasClient() {
   const t = useTranslations("atlas");
+  const locale = useLocale();
   const reducedMotion = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [selectedDomain, setSelectedDomain] = useState<string | null>(null);
@@ -774,7 +776,7 @@ export function AtlasClient() {
                                 </a>
                               )}
                             </div>
-                            <p className="text-xs text-muted-foreground line-clamp-2 mb-2">{project.description}</p>
+                            <p className="text-xs text-muted-foreground line-clamp-2 mb-2">{localizeProject(project, locale).description}</p>
                             <div className="flex flex-wrap gap-1">
                               {project.tech.slice(0, 3).map(tech => (
                                 <Badge key={tech} variant="outline" className="text-[10px] px-1.5 py-0">{tech}</Badge>

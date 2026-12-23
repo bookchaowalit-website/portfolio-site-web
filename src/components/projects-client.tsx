@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import NextLink from "next/link";
 import { Link } from "@/i18n/routing";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   allProjects,
   getOpenDemoCount,
@@ -16,6 +16,7 @@ import {
   type ProblemLane,
   type ProjectDomain,
 } from "@/data/app-projects";
+import { localizeProject, projectSearchText } from "@/data/project-text-th";
 import { getActiveProjectDomains, getProjectsForDomain, getProjectDomains, projectDomainMeta } from "@/data/project-domains";
 import { ProjectStatusBadge } from "@/components/project-status-badge";
 import { projectDemoState, unavailableCopy } from "@/lib/project-badge";
@@ -68,7 +69,7 @@ function getPaginationItems(totalPages: number, currentPage: number): PageItem[]
 }
 
 function ProjectCard({
-  project,
+  project: source,
   stars,
   starsError,
   showScreenshot = false,
@@ -79,6 +80,7 @@ function ProjectCard({
   showScreenshot?: boolean;
 }) {
   const t = useTranslations("projects");
+  const project = localizeProject(source, useLocale());
   const [imgError, setImgError] = useState(false);
   const [screenshotError, setScreenshotError] = useState(false);
   const favicon = getFaviconUrl(project.url);
@@ -345,9 +347,7 @@ export function ProjectsClient({
       const q = search.toLowerCase();
       list = list.filter(
         (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q) ||
-          p.tech.some((t) => t.toLowerCase().includes(q))
+          projectSearchText(p).includes(q)
       );
     }
     return list;

@@ -1,3 +1,4 @@
+import { localizeProject } from "@/data/project-text-th";
 import { setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
 import { Suspense } from 'react';
@@ -117,7 +118,7 @@ export default async function Projects({ params, searchParams }: Props) {
         position: idx + 1,
         name: project.name,
         url: `${baseUrl}/${locale}/projects/${project.slug}`,
-        description: project.description
+        description: localizeProject(project, locale).description
       }))
     }
   };
