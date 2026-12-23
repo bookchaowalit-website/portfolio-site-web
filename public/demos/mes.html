@@ -149,7 +149,7 @@ const dayN=off=>off===0?'วันนี้':off===1?'พรุ่งนี้':
 function setS(m,s,why=''){const g=m.seg.at(-1);if(g){if(g.a===S.t)m.seg.pop();else g.b=S.t}m.s=s;m.why=why;m.since=S.t;m.seg.push({s,a:S.t,b:null,why,o:m.o})}
 function begin(m,o,op,mat){
  closeLot(m);m.o=o.id;o.s='run';o.m=m.id;m.until=S.t+15;m.auto=0;m.left=0;
- const n=String(++S.ln).padStart(3,'0'),l={id:'L'+S.dc+'-'+n,o:o.id,p:o.p,m:m.id,op,mat,d:0,a:S.t,b:null,g:0,r:0,qc:'wait'};
+ const n=String(++S.ln).padStart(3,'0'),l={id:'L'+S.dc+'-'+n,o:o.id,p:o.p,m:m.id,op,mat,d:0,a:S.t,b:null,g:0,r:0,qc:S.hold?.includes(mat)?'hold':'wait'};
  S.l.unshift(l);m.l=l.id;setS(m,'setup','เปลี่ยนงาน');m.drift=0}
 function closeLot(m){const l=lot(m.l);if(l&&l.b==null)l.b=S.t;m.l=null}
 function finish(m){const o=ord(m.o);o.s='done';o.end=S.t;closeLot(m);m.o=null;setS(m,'idle','รองานถัดไป')}
@@ -201,10 +201,13 @@ function nextShift(){
 const dur=(m,s)=>m.seg.reduce((a,g)=>a+(!s||g.s===s?(g.b??S.t)-g.a:0),0);
 function oee(ms){let run=0,pl=0,it=0,ig=0;for(const m of ms){run+=dur(m,'run');pl+=dur(m);it+=m.it;ig+=m.ig}const A=pl?run/pl:0,Pf=run?it/(run*60):0,Q=it?ig/it:0;return{A,P:Pf,Q,O:A*Pf*Q}}
 const tot=(m,k)=>Object.values(m.hr).reduce((a,h)=>a+h[k],0);
-const mins=(o,m)=>{const p=P[o.p];return(o.q-o.g)/(60/p.cy*p.cav*m.pf*(1-m.rr))},ANY={pf:1,rr:0};
-const turn=o=>{const f=S.m.map(free);for(const w of S.o.filter(w=>w.s==='wait').sort((a,b)=>a.due-b.due)){const i=f.indexOf(Math.min(...f));if(w===o)return f[i];f[i]+=15+mins(w,ANY)}return Math.min(...f)};
-const free=m=>{if(m.s==='down'&&!m.auto)return Infinity;if(!m.o)return 0;const e=eta(ord(m.o),true);return e.d*(END-START)+e.t-S.t};
-function eta(o,now){let m=S.m.find(m=>m.o===o.id);if(!m||m.s==='down'){if(!now)return null;m=m||{...ANY,left:15+turn(o)}}let left=mins(o,m)+(m.s==='setup'?m.until-S.t:(m.left||0)+(m.auto?Math.max(0,m.auto-S.t):0)),d=0,t=S.t;if(left===Infinity)return{d:left,t:END};while(t+left>END){left+=15-(END-t);t=START;d++}return{d,t:t+left}}
+const mins=(o,m)=>{const p=P[o.p];return(o.q-o.g)/(60/p.cy*p.cav*m.pf*(1-m.rr))},ANY={pf:1,rr:0},DAY=END-START;
+// minutes counted from today's shift start; work that crosses a night is set up again for 15 minutes
+const span=(a,set,work)=>{while(a<Infinity){const e=(Math.floor(a/DAY)+1)*DAY;if(a+set+work<=e)return a+set+work;work-=Math.max(0,e-a-set);set=15;a=e}return a};
+const runEnd=m=>span(S.t-START+(m.s==='down'&&m.auto?Math.max(0,m.auto-S.t):0),m.s==='setup'?m.until-S.t:m.s==='down'?m.left||0:0,mins(ord(m.o),m));
+const free=m=>m.s==='down'&&!m.auto?Infinity:m.o?runEnd(m):S.t-START;
+const turn=o=>{const f=S.m.map(free);for(const w of S.o.filter(w=>w.s==='wait').sort((a,b)=>a.due-b.due)){const i=f.indexOf(Math.min(...f));f[i]=span(f[i],15,mins(w,ANY));if(w===o)return f[i]}return Infinity};
+function eta(o,now){const m=S.m.find(m=>m.o===o.id);if(!now&&(!m||m.s==='down'))return null;const x=m?runEnd(m):turn(o);if(x===Infinity)return{d:x,t:END};const d=Math.max(0,Math.ceil(x/DAY)-1);return{d,t:START+x-d*DAY}}
 const DUE=1020,past=o=>o.due<0||(o.due===0&&S.t>DUE),late=o=>{if(o.s==='done')return false;const m=S.m.find(m=>m.o===o.id);if(m?.s==='down'&&!m.auto)return true;const e=eta(o,true);return past(o)||e.d>o.due||(e.d===o.due&&e.t>DUE)};
 const lim=p=>({c:P[p].x,u:+(P[p].x+3*sd(p)).toFixed(3),l:+(P[p].x-3*sd(p)).toFixed(3)});
 const outs=(p,v)=>v>lim(p).u||v<lim(p).l;
@@ -291,12 +294,12 @@ function render(){
 const me=(()=>{try{return sessionStorage.mes||(sessionStorage.mes=Math.random().toString(36).slice(2))}catch{return'x'}})();
 let lead=true;const save=()=>{lead=true;S.w=Date.now();S.by=me;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const n=JSON.parse(e.newValue);if(n?.v===1){const c=x=>JSON.stringify({...x,w:0,by:0});if(c(n)===c(S)){S=n;lead=!n.w;return}S=n;lead=!n.w;undo=null;$('toast').hidden=true;const f=form;if(f)closeD();render();if(f)toast('ข้อมูลเปลี่ยนจากอีกหน้าต่าง เปิดฟอร์มใหม่อีกครั้ง')}}catch{}});
-let uf;function act(msg,fn){undo=JSON.stringify(S);uf=null;fn();save();render();toast(msg,true)}
+let uf,us;function act(msg,fn){undo=JSON.stringify(S);uf=us=null;fn();save();render();toast(msg,true)}
 let tt;function toast(msg,u){clearTimeout(tt);$('toast').innerHTML=`<span>${esc(msg)}</span>${u?'<button data-a="undo">เลิกทำ</button>':''}`;$('toast').hidden=false;tt=setTimeout(()=>{$('toast').hidden=true;undo=null},7000);if(!u)undo=null}
 
 const opt=(L,v)=>L.map(([k,t])=>`<option value="${esc(k)}" ${k==v?'selected':''}>${esc(t)}</option>`).join('');
 const fld=(id,l,h)=>`<label for="${id}">${l}</label>${h}`,num=(id,v,a='')=>`<input id="${id}" type="number" inputmode="decimal" required value="${v}" ${a}>`;
-const matOpts=p=>opt(MATS[P[p].mat].map(x=>[x,x+' ('+P[p].mat+')']));
+const matOpts=p=>opt(MATS[P[p].mat].map(x=>[x,x+' ('+P[p].mat+')'+(S.hold?.includes(x)?' กักไว้':'')]));
 function ask(k,x={}){
  const F={
  stop:()=>['หยุดเครื่อง'+S.m[x.i].n,fld('f-why','สาเหตุ',`<select id="f-why">${opt(WHY.map(w=>[w,w]))}</select>`),'หยุดเครื่อง'],
@@ -319,10 +322,10 @@ $('frm').addEventListener('submit',e=>{e.preventDefault();if(!form)return;const{
  stop:()=>act(m.n+' หยุดแล้ว',()=>{m.auto=0;if(m.s==='setup')m.left=m.until-S.t;setS(m,'down',v('f-why'))}),
  rej:()=>{if(!m.l)return toast('งานนี้จบไปแล้ว บันทึกไม่ได้');const l=lot(m.l),n=Math.min(l.g,Math.round(+v('f-n')));if(n<1)return toast('ล็อตนี้ยังไม่มีชิ้นงานให้บันทึกของเสีย');
   act(`บันทึกของเสีย ${nf(n)} ชิ้น`,()=>{const o=ord(m.o),p=P[o.p];let h=Math.floor(S.t/60),left=n;l.g-=n;l.r+=n;o.g-=n;m.ig-=n*p.cy/p.cav;for(;left&&h>=8;h--){const H=m.hr[h];if(!H)continue;const d=Math.min(left,H.g);H.g-=d;H.r+=d;left-=d}reject(m,n,v('f-why'))})},
- give:()=>{const o=ord(v('f-o')),M=S.m[+v('f-m')];if(!o||M.o||o.s!=='wait')return toast('เครื่องหรืองานนี้ถูกใช้ไปแล้ว');const op=v('f-op'),mt=v('f-mat');act(`${o.id} ลง ${M.n} แล้ว กำลังตั้งเครื่อง 15 นาที`,()=>{sel=M.id-1;begin(M,o,op,mt)})},
+ give:()=>{const o=ord(v('f-o')),M=S.m[+v('f-m')];if(!o||M.o||o.s!=='wait')return toast('เครื่องหรืองานนี้ถูกใช้ไปแล้ว');const op=v('f-op'),mt=v('f-mat');act(`${o.id} ลง ${M.n} แล้ว กำลังตั้งเครื่อง 15 นาที`,()=>{us=sel;sel=M.id-1;begin(M,o,op,mt)})},
  order:()=>{const d={p:v('f-p'),c:v('f-c').trim(),q:Math.round(+v('f-q')),due:+v('f-d')};if(!d.c)return toast('ใส่ชื่อลูกค้าก่อน');if(x.o){if(ord(x.o)?.s!=='wait')return toast('ใบนี้เริ่มผลิตหรือถูกลบไปแล้ว');act('แก้ไข '+x.o+' แล้ว',()=>Object.assign(ord(x.o),d))}else act('เปิดใบสั่งผลิตแล้ว',()=>{S.o.push({id:'WO-'+(++S.on),g:0,s:'wait',m:null,...d});uf=[ochip,$('oq').value];ochip='all';$('oq').value=''})},
  measure:()=>{const M=S.m[qm],p=qp();if(!M.l)return toast('งานนี้จบไปแล้ว บันทึกไม่ได้');const y=+v('f-v');act('บันทึกค่าวัดแล้ว',()=>{M.spc.push({t:S.t,p,l:M.l,v:y})})},
- reset:()=>act('เริ่มข้อมูลใหม่แล้ว',()=>{uf=[ochip,$('oq').value,sel];const{run,fast}=S;seed();Object.assign(S,{run,fast});sel=4})};
+ reset:()=>act('เริ่มข้อมูลใหม่แล้ว',()=>{us=sel;const{run,fast}=S;seed();Object.assign(S,{run,fast});sel=4})};
  go[k]();closeD()});
 
 const A={
@@ -332,8 +335,8 @@ const A={
  new:()=>ask('order'),edit:d=>ask('order',{o:d.o}),del:()=>{const id=form.x.o;closeD();if(ord(id)?.s!=='wait')return toast('ใบนี้เริ่มผลิตหรือถูกลบไปแล้ว');act('ลบ '+id+' แล้ว',()=>S.o=S.o.filter(o=>o.id!==id))},
  measure:()=>ask('measure'),reset:()=>ask('reset'),close:closeD,
  spc:d=>{qm=+d.i;$('qm').value=qm;location.hash='quality'},chip:d=>{ochip=d.k;render()},hsel:d=>{hm0=d.k==='all'?'all':+d.k;render()},lot:d=>{lotSel=d.o;render();$('tq').scrollIntoView({block:'start'})},
- qc:d=>act(`${d.o} ${QC[d.k][1]}`,()=>lot(d.o).qc=d.k),holdall:d=>act('กักทุกล็อตที่ใช้ '+d.k+' แล้ว',()=>S.l.forEach(l=>{if(l.mat===d.k)l.qc='hold'})),
- undo:()=>{if(undo){const{run,fast}=S;S=Object.assign(JSON.parse(undo),{run,fast});if(uf){[ochip,$('oq').value]=uf;sel=uf[2]??sel}undo=null;save();render();toast('เลิกทำแล้ว')}}};
+ qc:d=>act(`${d.o} ${QC[d.k][1]}`,()=>lot(d.o).qc=d.k),holdall:d=>act('กักทุกล็อตที่ใช้ '+d.k+' แล้ว',()=>{S.hold=[...new Set([...S.hold||[],d.k])];S.l.forEach(l=>{if(l.mat===d.k)l.qc='hold'})}),
+ undo:()=>{if(undo){const{run,fast}=S;S=Object.assign(JSON.parse(undo),{run,fast});if(uf)[ochip,$('oq').value]=uf;sel=us??sel;undo=null;save();render();toast('เลิกทำแล้ว')}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset)});
 $('pause').onclick=()=>{if(S.t>=END){act('เริ่มกะวันถัดไป งานที่ค้างยกมาทำต่อ',nextShift);return}S.run=!S.run;save();render()};
 $('fast').onclick=()=>{S.fast=!S.fast;save();render()};
