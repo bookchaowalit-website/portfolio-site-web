@@ -95,12 +95,12 @@ const coveredByBar = (els: Element[]) => {
   });
 };
 for (const path of ['/en', '/th']) {
-  for (const [width, height] of [[1024, 900], [1440, 900], [1440, 800]] as const) {
+  for (const [width, height] of [[375, 812], [390, 844], [768, 1024], [1024, 900], [1440, 900], [1440, 800]] as const) {
     test(`hero buttons are not covered by the bar on load at ${width}x${height} (${path})`, async ({ browser }) => {
       const context = await browser.newContext({ viewport: { width, height } });
       const page = await context.newPage();
       await page.goto(path, { waitUntil: 'networkidle' });
-      for (const r of await page.locator(heroButtons).evaluateAll(coveredByBar)) expect(r.overlap).toBe(false);
+      for (const r of await page.locator(heroButtons).evaluateAll(coveredByBar)) expect(r).toEqual({ overlap: false, clickable: true });
       await context.close();
     });
   }
