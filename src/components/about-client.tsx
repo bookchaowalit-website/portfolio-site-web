@@ -8,6 +8,10 @@ import { StickyNote } from "@/components/ui/notebook-elements";
 import { motion, useReducedMotion } from "framer-motion";
 import { Bot, BarChart3, Globe, Wrench, Lightbulb, Compass } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Fragment } from "react";
+
+// Newest first; the text is in messages/*.json (about.exp1Role ...).
+const EXPERIENCE = ["exp1", "exp2", "exp3", "exp4", "exp5"] as const;
 
 export function AboutClient() {
   const reducedMotion = useReducedMotion();
@@ -167,37 +171,16 @@ export function AboutClient() {
         <div className="py-8">
           <NotebookSectionHeader title={t('experienceTitle')} subtitle={t('experienceSubtitle')} className="mb-6" />
           <div className="space-y-6">
-            <div>
-              <h3 className="font-semibold font-[family-name:var(--font-doodle)]">{t('exp1Role')}</h3>
-              <p className="text-sm text-muted-foreground">{t('exp1Company')} • {t('exp1Period')}</p>
-              <p className="text-sm mt-2">
-                {t('exp1Desc')}
-              </p>
-            </div>
-            <Separator />
-            <div>
-              <h3 className="font-semibold font-[family-name:var(--font-doodle)]">{t('exp2Role')}</h3>
-              <p className="text-sm text-muted-foreground">{t('exp2Company')} • {t('exp2Period')}</p>
-              <p className="text-sm mt-2">
-                {t('exp2Desc')}
-              </p>
-            </div>
-            <Separator />
-            <div>
-              <h3 className="font-semibold font-[family-name:var(--font-doodle)]">{t('exp3Role')}</h3>
-              <p className="text-sm text-muted-foreground">{t('exp3Company')} • {t('exp3Period')}</p>
-              <p className="text-sm mt-2">
-                {t('exp3Desc')}
-              </p>
-            </div>
-            <Separator />
-            <div>
-              <h3 className="font-semibold font-[family-name:var(--font-doodle)]">{t('exp4Role')}</h3>
-              <p className="text-sm text-muted-foreground">{t('exp4Company')} • {t('exp4Period')}</p>
-              <p className="text-sm mt-2">
-                {t('exp4Desc')}
-              </p>
-            </div>
+            {EXPERIENCE.map((id, index) => (
+              <Fragment key={id}>
+                {index > 0 && <Separator />}
+                <div>
+                  <h3 className="font-semibold font-[family-name:var(--font-doodle)]">{t(`${id}Role`)}</h3>
+                  <p className="text-sm text-muted-foreground">{t(`${id}Company`)} • {t(`${id}Period`)}</p>
+                  <p className="text-sm mt-2">{t(`${id}Desc`)}</p>
+                </div>
+              </Fragment>
+            ))}
           </div>
         </div>
 
@@ -207,7 +190,7 @@ export function AboutClient() {
           <div className="space-y-4">
             <div>
               <h3 className="font-semibold font-[family-name:var(--font-doodle)]">{t('edu1Title')}</h3>
-              <p className="text-sm text-muted-foreground">{t('edu1School')}</p>
+              <p className="text-sm text-muted-foreground">{t('edu1School')} • {t('edu1Period')}</p>
             </div>
             <Separator />
             <div>
