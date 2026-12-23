@@ -204,7 +204,7 @@ const tot=(m,k)=>Object.values(m.hr).reduce((a,h)=>a+h[k],0);
 const mins=(o,m)=>{const p=P[o.p];return(o.q-o.g)/(60/p.cy*p.cav*m.pf*(1-m.rr))},ANY={pf:1,rr:0},DAY=END-START;
 // minutes counted from today's shift start; work that crosses a night is set up again for 15 minutes
 const span=(a,set,work)=>{if(a>0&&a%DAY===0)set=15;while(a<Infinity){const e=(Math.floor(a/DAY)+1)*DAY;if(a+set+work<=e)return a+set+work;work-=Math.max(0,e-a-set);set=15;a=e}return a};
-const runEnd=m=>span(S.t-START+(m.s==='down'&&m.auto?Math.max(0,m.auto-S.t):0),m.s==='setup'?m.until-S.t:m.s==='down'?m.left||0:0,mins(ord(m.o),m));
+const runEnd=m=>span(S.t-START+(m.s==='down'&&m.auto?Math.max(0,m.auto-S.t):0),m.s==='setup'?m.until-S.t:m.s==='down'?m.auto>END?15:m.left||0:0,mins(ord(m.o),m));
 const free=m=>m.s==='down'&&!m.auto?Infinity:m.o?runEnd(m):S.t-START;
 const turn=o=>{const f=S.m.map(free);for(const w of S.o.filter(w=>w.s==='wait').sort((a,b)=>a.due-b.due)){const i=f.indexOf(Math.min(...f));f[i]=span(f[i],15,mins(w,ANY));if(w===o)return f[i]}return Infinity};
 function eta(o,now){const m=S.m.find(m=>m.o===o.id);if(!now&&(!m||m.s==='down'))return null;const x=m?runEnd(m):turn(o);if(x===Infinity)return{d:x,t:END};const d=Math.max(0,Math.ceil(x/DAY)-1);return{d,t:START+x-d*DAY}}
@@ -323,10 +323,10 @@ $('frm').addEventListener('submit',e=>{e.preventDefault();if(!form)return;const{
  stop:()=>act(m.n+' หยุดแล้ว',()=>{m.auto=0;if(m.s==='setup')m.left=m.until-S.t;setS(m,'down',v('f-why'))}),
  rej:()=>{if(!m.l)return toast('งานนี้จบไปแล้ว บันทึกไม่ได้');const l=lot(m.l),n=Math.min(l.g,Math.round(+v('f-n')));if(n<1)return toast('ล็อตนี้ยังไม่มีชิ้นงานให้บันทึกของเสีย');
   act(`บันทึกของเสีย ${nf(n)} ชิ้น`,()=>{const o=ord(m.o),p=P[o.p];let h=Math.floor(S.t/60),left=n;l.g-=n;l.r+=n;o.g-=n;m.ig-=n*p.cy/p.cav;for(;left&&h>=8;h--){const H=m.hr[h];if(!H)continue;const d=Math.min(left,H.g);H.g-=d;H.r+=d;left-=d}reject(m,n,v('f-why'))})},
- give:()=>{const o=ord(v('f-o')),M=S.m[+v('f-m')];if(!o||M.o||o.s!=='wait')return toast('เครื่องหรืองานนี้ถูกใช้ไปแล้ว');const op=v('f-op'),mt=v('f-mat');act(`${o.id} ลง ${M.n} แล้ว กำลังตั้งเครื่อง 15 นาที`,()=>{us=sel;sel=M.id-1;begin(M,o,op,mt)})},
+ give:()=>{const o=ord(v('f-o')),M=S.m[+v('f-m')];if(!o||M.o||o.s!=='wait')return toast('เครื่องหรืองานนี้ถูกใช้ไปแล้ว');const op=v('f-op'),mt=v('f-mat');act(`${o.id} ลง ${M.n} แล้ว กำลังตั้งเครื่อง 15 นาที`,()=>{us=[sel,M.id-1];sel=M.id-1;begin(M,o,op,mt)})},
  order:()=>{const d={p:v('f-p'),c:v('f-c').trim(),q:Math.round(+v('f-q')),due:+v('f-d')};if(!d.c)return toast('ใส่ชื่อลูกค้าก่อน');if(x.o){if(ord(x.o)?.s!=='wait')return toast('ใบนี้เริ่มผลิตหรือถูกลบไปแล้ว');act('แก้ไข '+x.o+' แล้ว',()=>Object.assign(ord(x.o),d))}else act('เปิดใบสั่งผลิตแล้ว',()=>{S.o.push({id:'WO-'+(++S.on),g:0,s:'wait',m:null,...d});uf=[ochip,$('oq').value];ochip='all';$('oq').value=''})},
  measure:()=>{const M=S.m[qm],p=qp();if(!M.l)return toast('งานนี้จบไปแล้ว บันทึกไม่ได้');if(!lot(M.l).g)return toast('ล็อตนี้ยังไม่มีชิ้นงานให้วัด');const y=+v('f-v');act('บันทึกค่าวัดแล้ว',()=>{M.spc.push({t:S.t,p,l:M.l,v:y})})},
- reset:()=>act('เริ่มข้อมูลใหม่แล้ว',()=>{us=sel;const{run,fast}=S;seed();Object.assign(S,{run,fast});sel=4})};
+ reset:()=>act('เริ่มข้อมูลใหม่แล้ว',()=>{us=[sel,4];const{run,fast}=S;seed();Object.assign(S,{run,fast});sel=4})};
  go[k]();closeD()});
 
 const A={
@@ -337,15 +337,15 @@ const A={
  measure:()=>ask('measure'),reset:()=>ask('reset'),close:closeD,
  spc:d=>{qm=+d.i;$('qm').value=qm;location.hash='quality'},chip:d=>{ochip=d.k;render()},hsel:d=>{hm0=d.k==='all'?'all':+d.k;render()},lot:d=>{lotSel=d.o;render();$('tq').scrollIntoView({block:'start'})},
  qc:d=>act(`${d.o} ${QC[d.k][1]}`,()=>lot(d.o).qc=d.k),freeall:d=>act('เลิกกัก '+d.k+' แล้ว',()=>{S.hold=S.hold.filter(x=>x!==d.k)}),holdall:d=>act('กักทุกล็อตที่ใช้ '+d.k+' แล้ว',()=>{S.hold=[...new Set([...S.hold||[],d.k])]}),
- undo:()=>{if(undo){const{run,fast}=S;S=Object.assign(JSON.parse(undo),{run,fast});if(uf)[ochip,$('oq').value]=uf;sel=us??sel;undo=null;save();render();toast('เลิกทำแล้ว')}}};
+ undo:()=>{if(undo){const{run,fast}=S;S=Object.assign(JSON.parse(undo),{run,fast});if(uf)[ochip,$('oq').value]=uf;if(us&&sel===us[1])sel=us[0];undo=null;save();render();toast('เลิกทำแล้ว')}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset)});
 $('pause').onclick=()=>{if(S.t>=END){act('เริ่มกะวันถัดไป งานที่ค้างยกมาทำต่อ',nextShift);return}S.run=!S.run;save();render()};
 $('fast').onclick=()=>{S.fast=!S.fast;save();render()};
 $('oq').oninput=rOrders;$('tq').oninput=()=>{lotSel=null;rTrace()};$('qm').onchange=e=>{qm=+e.target.value;rQuality()};
-addEventListener('pointerdown',()=>held=true,true);for(const x of['pointerdown','keydown'])addEventListener(x,()=>{if(!lead){sync();save()}},true);for(const x of['pointerup','pointercancel','blur'])addEventListener(x,()=>setTimeout(()=>held=false,60),true);
+addEventListener('pointerdown',()=>held=true,true);for(const x of['pointerdown','keydown'])addEventListener(x,e=>{if(!lead){sync(e);save()}},true);for(const x of['pointerup','pointercancel','blur'])addEventListener(x,()=>setTimeout(()=>held=false,60),true);
 document.addEventListener('pointerover',e=>{const t=e.target.closest?.('[data-tip]');$('tip').hidden=!t;if(t){$('tip').textContent=t.dataset.tip;const w=$('tip').offsetWidth;$('tip').style.left=Math.max(8,Math.min(innerWidth-w-8,e.clientX+12))+'px';$('tip').style.top=Math.max(8,e.clientY-46)+'px'}});
 function route(){const h=location.hash.slice(1);view=Object.hasOwn(R,h)?h:'floor';for(const k in R)$('v-'+k).hidden=k!==view;$('nav').className=view==='floor'?'floor':'';for(const a of $('nav').children)a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('tip').hidden=true;const c=$('nav').querySelector('[aria-current]');$('nav').scrollLeft=c.offsetLeft-$('nav').offsetLeft-60;render()}
-addEventListener('hashchange',()=>{route();scrollTo(0,0)});const sync=()=>{try{const n=JSON.parse(localStorage.getItem(KEY));if(n?.v===1&&n.by!==me&&n.w>S.w){S=n;undo=null}}catch{}};for(const x of['click','submit'])addEventListener(x,sync,true);
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});const sync=e=>{try{const n=JSON.parse(localStorage.getItem(KEY));if(n?.v===1&&n.by!==me&&n.w>S.w){S=n;undo=null;if(form){e.preventDefault();e.stopImmediatePropagation();closeD();save();render();toast('ข้อมูลเปลี่ยนจากอีกหน้าต่าง เปิดฟอร์มใหม่อีกครั้ง')}}}catch{}};for(const x of['click','submit'])addEventListener(x,sync,true);
 const rest=()=>{if(lead){save();S.w=0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}};addEventListener('pagehide',rest);document.addEventListener('visibilitychange',()=>{if(document.hidden)rest()});
 let n=0;setInterval(()=>{n++;if(!lead||!S.run||S.t>=END||document.hidden||held||undo||$('dlg').open)return;if(!S.fast&&n%8)return;minute(true);save();render()},250);
 function boot(){
