@@ -52,6 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entry('/projects/domains', { changeFrequency: 'monthly', priority: 0.8 }),
     ...entry('/projects/design-system', { changeFrequency: 'monthly', priority: 0.7 }),
     ...entry('/blog', { changeFrequency: 'weekly', priority: 0.8 }),
+    ...entry('/services', { priority: 0.8 }),
     ...entry('/contact', { priority: 0.7 }),
     ...entry('/atlas', { changeFrequency: 'weekly', priority: 0.8 }),
     ...(publishedTestimonials.length > 0 ? entry('/testimonials', { changeFrequency: 'weekly', priority: 0.8 }) : []),
