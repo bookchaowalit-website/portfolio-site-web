@@ -15,8 +15,8 @@ import {
 
 describe("portfolio catalog integrity", () => {
   it("keeps the current catalog count and status breakdown explicit", () => {
-    assert.equal(allProjects.length, 128);
-    assert.deepEqual(getProjectStatusCounts(), { live: 117, wip: 0, archived: 11 });
+    assert.equal(allProjects.length, 129);
+    assert.deepEqual(getProjectStatusCounts(), { live: 118, wip: 0, archived: 11 });
   });
 
   it("keeps project records addressable and case-study complete", () => {
