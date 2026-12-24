@@ -48,7 +48,7 @@ nav.floor a[aria-current]{background:#ffffff24;color:#fff}
 .mach svg{display:block;width:100%;height:auto;margin-bottom:8px}
 .mach .h{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-weight:600}
 .lamp{fill:#ffffff2b}.s-run .l3{fill:#46d6c6}.s-setup .l2{fill:#8fabff}.s-idle .l2{fill:#dfe7e8}.s-down .l1{fill:#ff7a3c}
-.s-down{background:#c2410c!important}.s-down .mute{color:#fff}
+.s-down{background:#c2410c!important}.s-down .mute{color:#fff}.stack td:first-child{white-space:nowrap}
 .s-run .plat{animation:press 2.4s ease-in-out infinite}
 @keyframes press{0%,35%,100%{transform:translateX(0)}60%,80%{transform:translateX(-13px)}}
 @media(prefers-reduced-motion:reduce){.plat{animation:none!important}}
@@ -273,7 +273,7 @@ function draw(){
  const D=S.m[qm].spc.filter(x=>x.p===p),L=lim(p),dv=D.map(d=>Math.abs(d.v-L.c)),R=Math.max(4*sd(p),...dv.map(v=>v*1.12)),r=w<500?66:112;
  const X=t=>10+(t-START)/(END-START)*(w-r-20),Y=v=>18+(L.c+R-v)/(2*R)*(h-50);
  s.innerHTML=[['u','เส้นบน'],['c','ค่ากลาง'],['l','เส้นล่าง']].map(([k,n])=>`<path d="M10 ${Y(L[k])}H${w-r}" stroke="var(--${k==='c'?'line':'mute'})" ${k==='c'?'':'stroke-dasharray="6 5"'} stroke-width="1.5"/><text x="${w-r+6}" y="${Y(L[k])+5}" font-size="13" fill="var(--mute)">${w<500?'':n+' '}${L[k].toFixed(3)}</text>`).join('')
- +[480,660,840,1020,1200].map(t=>`<text x="${X(t)}" y="${h-6}" font-size="13" text-anchor="${t===480?'start':'middle'}" fill="var(--mute)">${hm(t)}</text>`).join('')
+ +(w<330?[480,840,1200]:[480,660,840,1020,1200]).map(t=>`<text x="${X(t)}" y="${h-6}" font-size="13" text-anchor="${t===480?'start':'middle'}" fill="var(--mute)">${hm(t)}</text>`).join('')
  +`<path d="${D.map((d,i)=>(i?'L':'M')+X(d.t)+' '+Y(d.v)).join('')}" fill="none" stroke="var(--run)" stroke-width="2"/>`
  +D.map(d=>{const o=outs(p,d.v),x=X(d.t),y=Y(d.v);return(o?`<path d="M${x-6} ${y-6}h12v12h-12z" fill="var(--down)" stroke="var(--bg)" stroke-width="2"/>`:`<circle cx="${x}" cy="${y}" r="5" fill="var(--run)" stroke="var(--bg)" stroke-width="2"/>`)+`<circle cx="${x}" cy="${y}" r="15" fill="transparent" data-tip="${hm(d.t)} ค่า ${d.v} มม.${o?' หลุดเส้นควบคุม':''}"/>`}).join('');
 }
