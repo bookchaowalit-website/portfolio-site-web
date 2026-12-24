@@ -183,7 +183,7 @@ export function shellGuaranteeRows(): GuaranteeRow[] {
       key: "forcedColors",
       label: { en: "Forced colors (Windows high contrast)", th: "Forced colors (โหมดคอนทราสต์สูงของ Windows)" },
       cells: {
-        app: { state: "partial", note: { en: "Rules in 43 of 50 copies", th: "มีในสำเนา 43 จาก 50 เว็บ" } },
+        app: { state: "partial", note: { en: "Rules in 42 of 49 copies", th: "มีในสำเนา 42 จาก 49 เว็บ" } },
         dashboard: yes("Rules in all 12 copies", "มีครบทั้ง 12 เว็บ"),
         reader: yes("Rules in all 32 copies", "มีครบทั้ง 32 เว็บ"),
         workbench: no("Not in the stylesheet yet", "ยังไม่มีในสไตล์ชีต"),

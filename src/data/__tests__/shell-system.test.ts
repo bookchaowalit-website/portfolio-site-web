@@ -57,9 +57,9 @@ describe("shell system data", () => {
     const keys = rows.map((row) => row.key);
     assert.deepEqual(keys, ["floor", "forcedColors", "thai", "undo"]);
     const cell = (key: string, id: ShellId) => rows.find((row) => row.key === key)?.cells[id];
-    // Verified on origin/main: forced-colors rules are in 43 of 50 App shell copies and not in the Workbench.
+    // Verified on origin/main: forced-colors rules are in 42 of 49 App shell copies and not in the Workbench.
     assert.equal(cell("forcedColors", "app")?.state, "partial");
-    assert.match(cell("forcedColors", "app")?.note.en ?? "", /43 of 50/);
+    assert.match(cell("forcedColors", "app")?.note.en ?? "", /42 of 49/);
     assert.equal(cell("forcedColors", "workbench")?.state, "no");
     assert.equal(cell("thai", "reader")?.state, "yes");
     assert.equal(cell("thai", "app")?.state, "no");
