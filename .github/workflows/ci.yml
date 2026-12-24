@@ -25,6 +25,30 @@ jobs:
       require-tests: true
       build-command: npm run build
 
+  quality:
+    # Portfolio catalog data tests (canonical owners, source links, live-link flags) as their own
+    # named check, so a catalog regression is visible on the PR at a glance.
+    name: Quality / portfolio data tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Portfolio data tests
+        run: npm run test:portfolio
+
   security:
     uses: bookchaowalit/platform-ci-workflows/.github/workflows/security.yml@493a7f5c322219e61245cf17f1fa34de2c35a22b # v1.6.6
 
@@ -179,7 +203,7 @@ jobs:
     # result as a commit status on the head commit, which the PR's checks list does show.
     name: CI (autopilot PR)
     if: always() && github.event_name == 'workflow_dispatch'
-    needs: [web, security, a11y-e2e, lighthouse, design-floor]
+    needs: [web, quality, security, a11y-e2e, lighthouse, design-floor]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
