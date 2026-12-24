@@ -157,10 +157,9 @@ function resume(m){m.auto=0;m.drift=0;if(m.o&&m.left>0){m.until=S.t+m.left;m.lef
 function minute(live){
  S.t++;const h=Math.floor((S.t-1)/60);
  for(const m of S.m){
-  if((m.s==='setup'&&S.t>=m.until)||(m.auto&&S.t>=m.auto)){resume(m);continue}
-  if(!m.o)continue;
+  const up=(m.s==='setup'&&S.t>=m.until)||(m.auto&&S.t>=m.auto);if(!m.o){if(up)resume(m);continue}
   const o=ord(m.o),p=P[o.p],l=lot(m.l),H=m.hr[h]??={g:0,r:0,i:0};
-  H.i+=60/p.cy*p.cav*.85;
+  H.i+=60/p.cy*p.cav*.85;if(up){resume(m);continue}
   if(m.s!=='run')continue;
   m.acc+=60/p.cy*m.pf*(.96+rnd()*.06);const k=Math.floor(m.acc);m.acc-=k;const n=k*p.cav;
   m.ra+=n*m.rr*(.4+rnd()*1.2);const r=Math.min(n,Math.floor(m.ra));m.ra-=r;
@@ -208,7 +207,7 @@ const runEnd=m=>span(S.t-START+(m.s==='down'&&m.auto?Math.max(0,m.auto-S.t):0),m
 const free=m=>m.s==='down'&&!m.auto?Infinity:m.o?runEnd(m):S.t-START;
 const turn=o=>{const f=S.m.map(free);for(const w of S.o.filter(w=>w.s==='wait').sort((a,b)=>a.due-b.due)){const i=f.indexOf(Math.min(...f));f[i]=span(f[i],15,mins(w,S.m[i]));if(w===o)return f[i]}return Infinity};
 function eta(o,now){const m=S.m.find(m=>m.o===o.id);if(!now&&(!m||m.s==='down'))return null;const x=m?runEnd(m):turn(o);if(x===Infinity)return{d:x,t:END};const d=Math.max(0,Math.ceil(x/DAY)-1);return{d,t:START+x-d*DAY}}
-const DUE=1020,past=o=>o.due<0||(o.due===0&&S.t>DUE),late=o=>{if(o.s==='done')return false;const m=S.m.find(m=>m.o===o.id);if(m?.s==='down'&&!m.auto)return true;const e=eta(o,true);return past(o)||e.d>o.due||(e.d===o.due&&e.t>DUE)};
+const DUE=1020,past=o=>o.due<0||(o.due===0&&S.t>DUE),late=o=>{if(o.s==='done')return false;const m=S.m.find(m=>m.o===o.id);const off=m?.s==='down'&&!m.auto;if(off&&o.due<2)return true;const r=off&&runEnd(m),e=off?{d:Math.ceil(r/DAY)-1,t:START+(r%DAY||DAY)}:eta(o,true);return past(o)||e.d>o.due||(e.d===o.due&&e.t>DUE)};
 const lim=p=>({c:P[p].x,u:+(P[p].x+3*sd(p)).toFixed(3),l:+(P[p].x-3*sd(p)).toFixed(3)});
 const outs=(p,v)=>v>lim(p).u||v<lim(p).l;
 
@@ -304,7 +303,7 @@ const matOpts=p=>opt(MATS[P[p].mat].map(x=>[x,x+' ('+P[p].mat+')'+(S.hold?.inclu
 function ask(k,x={}){
  const F={
  stop:()=>['หยุดเครื่อง'+S.m[x.i].n,fld('f-why','สาเหตุ',`<select id="f-why">${opt(WHY.map(w=>[w,w]))}</select>`),'หยุดเครื่อง'],
- rej:()=>['บันทึกของเสีย '+S.m[x.i].n,fld('f-n','จำนวนชิ้น',num('f-n',10,`min="1" step="1" max="${Math.max(1,lot(S.m[x.i].l).g)}"`))+fld('f-why','อาการ',`<select id="f-why">${opt(DEF.map(w=>[w,w]))}</select>`),'บันทึกของเสีย'],
+ rej:()=>['บันทึกของเสีย '+S.m[x.i].n,fld('f-n','จำนวนชิ้น',num('f-n',Math.min(10,Math.max(1,lot(S.m[x.i].l).g)),`min="1" step="1" max="${Math.max(1,lot(S.m[x.i].l).g)}"`))+fld('f-why','อาการ',`<select id="f-why">${opt(DEF.map(w=>[w,w]))}</select>`),'บันทึกของเสีย'],
  give:()=>{const W=S.o.filter(o=>o.s==='wait').sort((a,b)=>a.due-b.due),I=S.m.filter(m=>!m.o);
   if(!W.length||!I.length)return['จ่ายงานไม่ได้ตอนนี้',`<p style="margin-top:12px">${I.length?'ไม่มีใบสั่งผลิตที่รออยู่ เปิดใบใหม่ก่อน':'ทุกเครื่องมีงานอยู่ รอให้งานเสร็จก่อน'}</p>`,''];
   const o=x.o||W[0].id;return['จ่ายงานลงเครื่อง',fld('f-o','ใบสั่งผลิต',`<select id="f-o">${opt(W.map(o=>[o.id,`${o.id} ${P[o.p].n} ส่ง${dayN(o.due)}`]),o)}</select>`)+fld('f-m','เครื่องที่ว่าง',`<select id="f-m">${opt(I.map(m=>[m.id-1,m.n]),x.i)}</select>`)+fld('f-op','ผู้คุมเครื่อง',`<select id="f-op">${opt(OPS.map(o=>[o,o]))}</select>`)+fld('f-mat','ล็อตวัตถุดิบ',`<select id="f-mat">${matOpts(ord(o).p)}</select>`),'จ่ายงาน']},
@@ -346,7 +345,7 @@ addEventListener('pointerdown',()=>held=true,true);for(const x of['pointerdown',
 document.addEventListener('pointerover',e=>{const t=e.target.closest?.('[data-tip]');$('tip').hidden=!t;if(t){$('tip').textContent=t.dataset.tip;const w=$('tip').offsetWidth;$('tip').style.left=Math.max(8,Math.min(innerWidth-w-8,e.clientX+12))+'px';$('tip').style.top=Math.max(8,e.clientY-46)+'px'}});
 function route(){const h=location.hash.slice(1);view=Object.hasOwn(R,h)?h:'floor';for(const k in R)$('v-'+k).hidden=k!==view;$('nav').className=view==='floor'?'floor':'';for(const a of $('nav').children)a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('tip').hidden=true;const c=$('nav').querySelector('[aria-current]');$('nav').scrollLeft=c.offsetLeft-$('nav').offsetLeft-60;render()}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});let wt;const watch=()=>{clearTimeout(wt);if(!lead)wt=setTimeout(()=>lead=true,1e4)};
-const sync=e=>{try{const n=JSON.parse(localStorage.getItem(KEY));if(n?.v===1&&n.by!==me&&n.w>S.w){S=n;undo=null;if(form){e.preventDefault();e.stopImmediatePropagation();closeD();save();render();toast('ข้อมูลเปลี่ยนจากอีกหน้าต่าง เปิดฟอร์มใหม่อีกครั้ง')}}}catch{}};for(const x of['click','submit'])addEventListener(x,sync,true);
+const sync=e=>{try{const n=JSON.parse(localStorage.getItem(KEY));if(n?.v===1&&n.by!==me&&(n.w!==S.w||n.by!==S.by)){S=n;undo=null;if(form){e.preventDefault();e.stopImmediatePropagation();closeD();save();render();toast('ข้อมูลเปลี่ยนจากอีกหน้าต่าง เปิดฟอร์มใหม่อีกครั้ง')}}}catch{}};for(const x of['click','submit'])addEventListener(x,sync,true);
 const rest=()=>{if(lead){save();S.w=0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}};addEventListener('pagehide',()=>{if(undo)S.u=0;rest()});document.addEventListener('visibilitychange',()=>{if(document.hidden)rest()});
 let n=0;setInterval(()=>{n++;if(lead&&n%16===0&&!document.hidden&&(undo||$('dlg').open))save();if(!lead||Date.now()<S.u||!S.run||S.t>=END||document.hidden||held||undo||$('dlg').open)return;if(!S.fast&&n%8)return;minute(true);save();render()},250);
 function boot(){
