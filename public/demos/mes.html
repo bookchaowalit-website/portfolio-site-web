@@ -256,7 +256,7 @@ function rOee(){
  <div class="sec"><h3>สถานะเครื่องตลอดกะ</h3><div class="gantt" style="margin-top:12px">${S.m.map(m=>`<span class="small">${m.n.slice(4)}</span>${tl(m)}`).join('')}<span></span>${axis()}</div>${key()}</div>
  <div class="sec"><div class="row sp"><h3>ของดีรายชั่วโมงเทียบเป้า</h3><div class="row chips"><button id="hall" data-a="hsel" data-k="all" aria-pressed="${hm0==='all'}">ทุกเครื่อง</button>${S.m.map((m,i)=>`<button id="h${i}" data-a="hsel" data-k="${i}" aria-pressed="${hm0===i}" aria-label="${m.n}">${m.n.slice(4)}</button>`).join('')}</div></div>
  <div class="cols" style="margin-top:18px">${H.map((h,i)=>`<div data-tip="${hm(480+i*60)} ของดี ${nf(h.g)} ชิ้น เป้า ${nf(h.i)}"><i style="height:${h.g/hx*100}%"></i>${h.i?`<u style="bottom:${h.i/hx*100}%"></u>`:''}</div>`).join('')}</div><div class="colx">${H.map((h,i)=>`<span>${i+8}</span>`).join('')}</div><p class="small mute">ชั่วโมงเริ่มต้น แท่งสูงสุด ${nf(Math.max(...H.map(h=>h.g)))} ชิ้น ขีดนอนคือเป้าที่ 85% ของกำลังผลิต ชั่วโมงปัจจุบันยังไม่ครบ</p></div>
- <details id="oeed" ${open?'open':''} class="sec"><summary>ดูเป็นตาราง</summary><div class="scroll"><table><thead><tr><th>เครื่อง</th><th class="n">พร้อมใช้</th><th class="n">ความเร็ว</th><th class="n">คุณภาพ</th><th class="n">OEE</th><th class="n">ของดี</th><th class="n">ของเสีย</th></tr></thead><tbody>${S.m.map(m=>{const r=oee([m]);return`<tr><td>${m.n}</td><td class="n">${pc(r.A)}</td><td class="n">${pc(r.P)}</td><td class="n">${pc(r.Q)}</td><td class="n">${pc(r.O)}</td><td class="n">${nf(tot(m,'g'))}</td><td class="n">${nf(tot(m,'r'))}</td></tr>`}).join('')}</tbody></table></div></details>`;
+ <details id="oeed" ${open?'open':''} class="sec"><summary id="oees">ดูเป็นตาราง</summary><div class="scroll"><table><thead><tr><th>เครื่อง</th><th class="n">พร้อมใช้</th><th class="n">ความเร็ว</th><th class="n">คุณภาพ</th><th class="n">OEE</th><th class="n">ของดี</th><th class="n">ของเสีย</th></tr></thead><tbody>${S.m.map(m=>{const r=oee([m]);return`<tr><td>${m.n}</td><td class="n">${pc(r.A)}</td><td class="n">${pc(r.P)}</td><td class="n">${pc(r.Q)}</td><td class="n">${pc(r.O)}</td><td class="n">${nf(tot(m,'g'))}</td><td class="n">${nf(tot(m,'r'))}</td></tr>`}).join('')}</tbody></table></div></details>`;
 }
 const qp=()=>{const m=S.m[qm];return m.o?ord(m.o).p:m.spc.at(-1)?.p};
 function rQuality(){
@@ -265,7 +265,7 @@ function rQuality(){
  draw();
  const T={};S.m.forEach(m=>Object.entries(m.def).forEach(([k,v])=>T[k]=(T[k]||0)+v));const L=Object.entries(T).sort((a,b)=>b[1]-a[1]),mx=L[0]?.[1]||1,all=L.reduce((a,b)=>a+b[1],0)||1;
  const open=$('spcd')?.open;
- $('qrest').innerHTML=`<p class="small mute">แต่ละจุดคือค่าเฉลี่ยของ 5 ชิ้น ระบบวัดให้ทุก 30 นาที และบันทึกเพิ่มเองได้ กราฟเริ่มใหม่ทุกกะ</p><details id="spcd" ${open?'open':''} style="margin-top:12px"><summary>ดูค่าวัดเป็นตาราง</summary><table><thead><tr><th>เวลา</th><th>ล็อต</th><th class="n">ค่า (มม.)</th></tr></thead><tbody>${D.map(d=>`<tr><td>${hm(d.t)}</td><td>${d.l}</td><td class="n">${d.v}</td></tr>`).join('')}</tbody></table></details>
+ $('qrest').innerHTML=`<p class="small mute">แต่ละจุดคือค่าเฉลี่ยของ 5 ชิ้น ระบบวัดให้ทุก 30 นาที และบันทึกเพิ่มเองได้ กราฟเริ่มใหม่ทุกกะ</p><details id="spcd" ${open?'open':''} style="margin-top:12px"><summary id="spcs">ดูค่าวัดเป็นตาราง</summary><table><thead><tr><th>เวลา</th><th>ล็อต</th><th class="n">ค่า (มม.)</th></tr></thead><tbody>${D.map(d=>`<tr><td>${hm(d.t)}</td><td>${d.l}</td><td class="n">${d.v}</td></tr>`).join('')}</tbody></table></details>
  <div class="two sec"><div><h3>ของเสียทั้งโรงงาน แยกตามอาการ</h3>${L.map(d=>`<div class="hb" data-tip="${d[0]} ${nf(d[1])} ชิ้น"><span>${d[0]}</span><span class="t"><i style="width:${d[1]/mx*100}%"></i></span><span class="v">${nf(d[1])}</span></div>`).join('')}</div><div><h3>เริ่มแก้ตรงไหนก่อน</h3><p style="margin-top:10px">${L.length>1?`${L[0][0]}และ${L[1][0]}รวมกันเป็น ${pc((L[0][1]+L[1][1])/all)} ของของเสียทั้งหมด แก้สองอาการนี้ก่อนได้ผลมากที่สุด`:''}</p></div></div>`;
 }
 function draw(){
@@ -295,8 +295,8 @@ function render(){
 const me=Math.random().toString(36).slice(2);
 let lead=true;const save=()=>{lead=true;S.w=Date.now();S.by=me;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const n=JSON.parse(localStorage.getItem(KEY));if(n?.by===me&&n.w)return;if(n?.v===1){const c=x=>JSON.stringify({...x,w:0,by:0});if(c(n)===c(S)){S=n;lead=!n.w;watch();return}S=n;lead=!n.w;watch();undo=null;$('toast').hidden=true;const f=form;if(f)closeD();render();if(f)toast('ข้อมูลเปลี่ยนจากอีกหน้าต่าง เปิดฟอร์มใหม่อีกครั้ง')}}catch{}});
-let uf,us;function act(msg,fn){undo=JSON.stringify(S);uf=us=null;fn();save();render();toast(msg,true)}
-let tt;function toast(msg,u){clearTimeout(tt);$('toast').innerHTML=`<span>${esc(msg)}</span>${u?'<button data-a="undo">เลิกทำ</button>':''}`;$('toast').hidden=false;tt=setTimeout(()=>{$('toast').hidden=true;undo=null},7000);if(!u)undo=null}
+let uf,us;function act(msg,fn){undo=JSON.stringify(S);uf=us=null;try{fn()}catch{S=JSON.parse(undo);undo=null;render();return toast('ข้อมูลเปลี่ยนไปแล้ว ลองใหม่อีกครั้ง')}S.u=Date.now()+7000;save();render();toast(msg,true)}
+let tt;function toast(msg,u){clearTimeout(tt);$('toast').innerHTML=`<span>${esc(msg)}</span>${undo?`<button data-a="undo">${u?'เลิกทำ':'เลิกทำรายการก่อน'}</button>`:''}`;$('toast').hidden=false;tt=setTimeout(()=>{$('toast').hidden=true;undo=null},7000);if(!u&&undo){S.u=Date.now()+7000;save()}}
 
 const opt=(L,v)=>L.map(([k,t])=>`<option value="${esc(k)}" ${k==v?'selected':''}>${esc(t)}</option>`).join('');
 const fld=(id,l,h)=>`<label for="${id}">${l}</label>${h}`,num=(id,v,a='')=>`<input id="${id}" type="number" inputmode="decimal" required value="${v}" ${a}>`;
@@ -308,7 +308,7 @@ function ask(k,x={}){
  give:()=>{const W=S.o.filter(o=>o.s==='wait').sort((a,b)=>a.due-b.due),I=S.m.filter(m=>!m.o);
   if(!W.length||!I.length)return['จ่ายงานไม่ได้ตอนนี้',`<p style="margin-top:12px">${I.length?'ไม่มีใบสั่งผลิตที่รออยู่ เปิดใบใหม่ก่อน':'ทุกเครื่องมีงานอยู่ รอให้งานเสร็จก่อน'}</p>`,''];
   const o=x.o||W[0].id;return['จ่ายงานลงเครื่อง',fld('f-o','ใบสั่งผลิต',`<select id="f-o">${opt(W.map(o=>[o.id,`${o.id} ${P[o.p].n} ส่ง${dayN(o.due)}`]),o)}</select>`)+fld('f-m','เครื่องที่ว่าง',`<select id="f-m">${opt(I.map(m=>[m.id-1,m.n]),x.i)}</select>`)+fld('f-op','ผู้คุมเครื่อง',`<select id="f-op">${opt(OPS.map(o=>[o,o]))}</select>`)+fld('f-mat','ล็อตวัตถุดิบ',`<select id="f-mat">${matOpts(ord(o).p)}</select>`),'จ่ายงาน']},
- order:()=>{const o=x.o&&ord(x.o);return[o?'แก้ไข '+o.id:'เปิดใบสั่งผลิต',fld('f-p','สินค้า',`<select id="f-p">${opt(Object.entries(P).map(([k,p])=>[k,p.n]),o?.p)}</select>`)+fld('f-c','ลูกค้า',`<input id="f-c" required maxlength="60" value="${esc(o?.c||'')}">`)+fld('f-q','จำนวนชิ้น',num('f-q',o?.q||10000,'min="1" step="1" max="9999999"'))+fld('f-d','กำหนดส่ง',`<select id="f-d">${opt([...new Set([o?.due??0,0,1,2,3,4,5,6,7,10,14])].sort((a,b)=>a-b).map(d=>[d,dayN(d)]),o?.due??3)}</select>`),o?'บันทึก':'เปิดใบสั่งผลิต',o]},
+ order:()=>{const o=x.o&&ord(x.o);return[o?'แก้ไข '+o.id:'เปิดใบสั่งผลิต',fld('f-p','สินค้า',`<select id="f-p">${opt(Object.entries(P).map(([k,p])=>[k,p.n]),o?.p)}</select>`)+fld('f-c','ลูกค้า',`<input id="f-c" required pattern=".*\\S.*" title="ใส่ชื่อลูกค้า" maxlength="60" value="${esc(o?.c||'')}">`)+fld('f-q','จำนวนชิ้น',num('f-q',o?.q||10000,'min="1" step="1" max="9999999"'))+fld('f-d','กำหนดส่ง',`<select id="f-d">${opt([...new Set([o?.due??0,0,1,2,3,4,5,6,7,10,14])].sort((a,b)=>a-b).map(d=>[d,dayN(d)]),o?.due??3)}</select>`),o?'บันทึก':'เปิดใบสั่งผลิต',o]},
  measure:()=>{const p=qp();return p&&S.m[qm].l?['บันทึกค่าวัด '+S.m[qm].n,fld('f-v',`${P[p].dim} (มม.) ค่าเฉลี่ย 5 ชิ้น`,num('f-v',P[p].x,'step="0.001" min="0"')),'บันทึกค่าวัด']:['บันทึกค่าวัดไม่ได้','<p style="margin-top:12px">เครื่องนี้ไม่มีงานอยู่ เลือกเครื่องอื่น</p>','']},
  reset:()=>['เริ่มข้อมูลใหม่','<p style="margin-top:12px">สิ่งที่คุณบันทึกไว้ในหน้านี้จะหายไป และกลับไปที่ข้อมูลตัวอย่างเวลา 14:20</p>','เริ่มข้อมูลใหม่']};
  const[t,b,ok,del]=F[k]();form={k,x};
@@ -337,7 +337,7 @@ const A={
  measure:()=>ask('measure'),reset:()=>ask('reset'),close:closeD,
  spc:d=>{qm=+d.i;$('qm').value=qm;location.hash='quality'},chip:d=>{ochip=d.k;render()},hsel:d=>{hm0=d.k==='all'?'all':+d.k;render()},lot:d=>{lotSel=d.o;render();$('tq').scrollIntoView({block:'start'})},
  qc:d=>act(`${d.o} ${QC[d.k][1]}`,()=>lot(d.o).qc=d.k),freeall:d=>act('เลิกกัก '+d.k+' แล้ว',()=>{S.hold=S.hold.filter(x=>x!==d.k)}),holdall:d=>act('กักทุกล็อตที่ใช้ '+d.k+' แล้ว',()=>{S.hold=[...new Set([...S.hold||[],d.k])]}),
- undo:()=>{if(undo){const{run,fast}=S;S=Object.assign(JSON.parse(undo),{run,fast});if(uf&&ochip==='all'&&!$('oq').value)[ochip,$('oq').value]=uf;if(us&&sel===us[1])sel=us[0];undo=null;save();render();toast('เลิกทำแล้ว')}}};
+ undo:()=>{if(undo){const{run,fast}=S;S=Object.assign(JSON.parse(undo),{run,fast,u:0});if(uf&&ochip==='all'&&!$('oq').value)[ochip,$('oq').value]=uf;if(us&&sel===us[1])sel=us[0];undo=null;save();render();toast('เลิกทำแล้ว')}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset)});
 $('pause').onclick=()=>{if(S.t>=END){act('เริ่มกะวันถัดไป งานที่ค้างยกมาทำต่อ',nextShift);return}S.run=!S.run;save();render()};
 $('fast').onclick=()=>{S.fast=!S.fast;save();render()};
@@ -347,8 +347,8 @@ document.addEventListener('pointerover',e=>{const t=e.target.closest?.('[data-ti
 function route(){const h=location.hash.slice(1);view=Object.hasOwn(R,h)?h:'floor';for(const k in R)$('v-'+k).hidden=k!==view;$('nav').className=view==='floor'?'floor':'';for(const a of $('nav').children)a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('tip').hidden=true;const c=$('nav').querySelector('[aria-current]');$('nav').scrollLeft=c.offsetLeft-$('nav').offsetLeft-60;render()}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});let wt;const watch=()=>{clearTimeout(wt);if(!lead)wt=setTimeout(()=>lead=true,1e4)};
 const sync=e=>{try{const n=JSON.parse(localStorage.getItem(KEY));if(n?.v===1&&n.by!==me&&n.w>S.w){S=n;undo=null;if(form){e.preventDefault();e.stopImmediatePropagation();closeD();save();render();toast('ข้อมูลเปลี่ยนจากอีกหน้าต่าง เปิดฟอร์มใหม่อีกครั้ง')}}}catch{}};for(const x of['click','submit'])addEventListener(x,sync,true);
-const rest=()=>{if(lead){save();S.w=0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}};addEventListener('pagehide',rest);document.addEventListener('visibilitychange',()=>{if(document.hidden)rest()});
-let n=0;setInterval(()=>{n++;if(lead&&n%16===0&&!document.hidden&&(undo||$('dlg').open))save();if(!lead||!S.run||S.t>=END||document.hidden||held||undo||$('dlg').open)return;if(!S.fast&&n%8)return;minute(true);save();render()},250);
+const rest=()=>{if(lead){save();S.w=0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}};addEventListener('pagehide',()=>{if(undo)S.u=0;rest()});document.addEventListener('visibilitychange',()=>{if(document.hidden)rest()});
+let n=0;setInterval(()=>{n++;if(lead&&n%16===0&&!document.hidden&&(undo||$('dlg').open))save();if(!lead||Date.now()<S.u||!S.run||S.t>=END||document.hidden||held||undo||$('dlg').open)return;if(!S.fast&&n%8)return;minute(true);save();render()},250);
 function boot(){
  try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
  if(S?.v!==1)seed();else lead=!S.by||S.by===me||Date.now()-S.w>9e3;
