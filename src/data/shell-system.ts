@@ -3,6 +3,7 @@
 //
 // Repo lists were counted on 2026-11-19 from each repository's origin/main with
 //   git ls-tree -r --name-only origin/main | grep -E '(app|dashboard|reader)-shell\.css$|workbench\.css$'
+// commerce-ticket-booking-web left the App shell on 2026-12-24.
 // (the sales page shell is agency-main-web's app/globals.css, commit d3a0a0b).
 // Guarantees were read from the same files and the shell rule docs
 // (APP-SHELL.md, DASHBOARD.md, READER.md, WORKBENCH.md). Refresh both together.
@@ -54,7 +55,7 @@ export const shellSystem: Shell[] = [
         "ai-translation-web", "marketing-giveaways-web", "devtools-design-web", "sustainability-carbon-calculator-web",
         "ai-speech-to-text-web", "marketing-testimonials-web", "marketing-redirect-manager-web", "devtools-mcpdocs-web",
         "marketing-deeplinks-web", "devtools-lab-web", "marketing-bookmarketing-web", "marketing-linktree-web",
-        "commerce-invoice-generator-web", "commerce-ticket-booking-web", "marketing-services-web", "productivity-todo-board-web",
+        "commerce-invoice-generator-web", "marketing-services-web", "productivity-todo-board-web",
         "productivity-reminders-web", "productivity-checklists-web", "productivity-notes-app-web", "productivity-journal-web",
         "productivity-goal-tracker-web", "productivity-habit-tracker-web", "productivity-kanban-board-web",
         "productivity-ops-center-web", "productivity-pomodoro-timer-web",

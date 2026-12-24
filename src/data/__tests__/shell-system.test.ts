@@ -33,7 +33,7 @@ describe("shell system data", () => {
       }
     }
     // Counted with `git ls-tree origin/main` on 2026-11-19 (see the data file).
-    assert.deepEqual(shellSystem.map(shellSiteCount), [50, 12, 32, 1, 1]);
+    assert.deepEqual(shellSystem.map(shellSiteCount), [49, 12, 32, 1, 1]);
   });
 
   it("links two or three live examples per shell where the shell has that many sites", () => {
