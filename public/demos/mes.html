@@ -48,7 +48,7 @@ nav.floor a[aria-current]{background:#ffffff24;color:#fff}
 .mach svg{display:block;width:100%;height:auto;margin-bottom:8px}
 .mach .h{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-weight:600}
 .lamp{fill:#ffffff2b}.s-run .l3{fill:#46d6c6}.s-setup .l2{fill:#8fabff}.s-idle .l2{fill:#dfe7e8}.s-down .l1{fill:#ff7a3c}
-.s-down{background:#c2410c!important}.s-down .mute{color:#ffe3d6}
+.s-down{background:#c2410c!important}.s-down .mute{color:#fff}
 .s-run .plat{animation:press 2.4s ease-in-out infinite}
 @keyframes press{0%,35%,100%{transform:translateX(0)}60%,80%{transform:translateX(-13px)}}
 @media(prefers-reduced-motion:reduce){.plat{animation:none!important}}
@@ -265,7 +265,7 @@ function rQuality(){
  draw();
  const T={};S.m.forEach(m=>Object.entries(m.def).forEach(([k,v])=>T[k]=(T[k]||0)+v));const L=Object.entries(T).sort((a,b)=>b[1]-a[1]),mx=L[0]?.[1]||1,all=L.reduce((a,b)=>a+b[1],0)||1;
  const open=$('spcd')?.open;
- $('qrest').innerHTML=`<p class="small mute">แต่ละจุดคือค่าเฉลี่ยของ 5 ชิ้น ระบบวัดให้ทุก 30 นาที และบันทึกเพิ่มเองได้</p><details id="spcd" ${open?'open':''} style="margin-top:12px"><summary>ดูค่าวัดเป็นตาราง</summary><table><thead><tr><th>เวลา</th><th>ล็อต</th><th class="n">ค่า (มม.)</th></tr></thead><tbody>${D.map(d=>`<tr><td>${hm(d.t)}</td><td>${d.l}</td><td class="n">${d.v}</td></tr>`).join('')}</tbody></table></details>
+ $('qrest').innerHTML=`<p class="small mute">แต่ละจุดคือค่าเฉลี่ยของ 5 ชิ้น ระบบวัดให้ทุก 30 นาที และบันทึกเพิ่มเองได้ กราฟเริ่มใหม่ทุกกะ</p><details id="spcd" ${open?'open':''} style="margin-top:12px"><summary>ดูค่าวัดเป็นตาราง</summary><table><thead><tr><th>เวลา</th><th>ล็อต</th><th class="n">ค่า (มม.)</th></tr></thead><tbody>${D.map(d=>`<tr><td>${hm(d.t)}</td><td>${d.l}</td><td class="n">${d.v}</td></tr>`).join('')}</tbody></table></details>
  <div class="two sec"><div><h3>ของเสียทั้งโรงงาน แยกตามอาการ</h3>${L.map(d=>`<div class="hb" data-tip="${d[0]} ${nf(d[1])} ชิ้น"><span>${d[0]}</span><span class="t"><i style="width:${d[1]/mx*100}%"></i></span><span class="v">${nf(d[1])}</span></div>`).join('')}</div><div><h3>เริ่มแก้ตรงไหนก่อน</h3><p style="margin-top:10px">${L.length>1?`${L[0][0]}และ${L[1][0]}รวมกันเป็น ${pc((L[0][1]+L[1][1])/all)} ของของเสียทั้งหมด แก้สองอาการนี้ก่อนได้ผลมากที่สุด`:''}</p></div></div>`;
 }
 function draw(){
@@ -351,6 +351,8 @@ let n=0;setInterval(()=>{n++;if(!lead||!S.run||S.t>=END||document.hidden||held||
 function boot(){
  try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
  if(S?.v!==1)seed();else lead=!S.by||S.by===me||Date.now()-S.w>9e3;
+ // the window that saved last may be gone after a crash
+ if(!lead){const w=S.w;setTimeout(()=>{if(S.w===w)lead=true},1e4)}
  $('qm').innerHTML=opt(S.m.map((m,i)=>[i,m.n]),qm);
  route();const ro=new ResizeObserver(()=>{if(view==='quality')draw()});ro.observe($('spc'));
 }
