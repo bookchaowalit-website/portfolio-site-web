@@ -39,13 +39,13 @@ const copy = {
   method: { en: "How this was counted", th: "นับอย่างไร" },
   methodBody: {
     en: [
-      "Counts come from each repository's origin/main on 19 November 2026.",
+      "Counts come from each repository's origin/main on 19 November 2026, less one site that left the App shell on 24 December.",
       "A repository counts when it holds the shell's stylesheet: app-shell.css, dashboard-shell.css, reader-shell.css or workbench.css. The sales page shell is the agency site's globals.css.",
       "Guarantees are read from those stylesheets and from each shell's rule doc.",
       "A shell move is not a user study, so no visitor numbers are claimed. A live site can lag its main branch until its next deploy.",
     ],
     th: [
-      "ตัวเลขนับจาก origin/main ของแต่ละ repository วันที่ 19 พฤศจิกายน 2026",
+      "ตัวเลขนับจาก origin/main ของแต่ละ repository วันที่ 19 พฤศจิกายน 2026 และหักหนึ่งเว็บที่เลิกใช้ App shell เมื่อ 24 ธันวาคม",
       "นับ repository ที่มีสไตล์ชีตของ shell คือ app-shell.css, dashboard-shell.css, reader-shell.css หรือ workbench.css ส่วน shell หน้าขายคือ globals.css ของเว็บเอเจนซี",
       "สิ่งที่รับประกันอ่านจากสไตล์ชีตเหล่านั้นและเอกสารกฎของแต่ละ shell",
       "การย้าย shell ไม่ใช่การทดสอบกับผู้ใช้ หน้านี้จึงไม่อ้างตัวเลขผู้เข้าชม และเว็บที่ออนไลน์อาจยังไม่ตรงกับ main จนกว่าจะ deploy รอบถัดไป",
