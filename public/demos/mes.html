@@ -201,12 +201,12 @@ function nextShift(){
 const dur=(m,s)=>m.seg.reduce((a,g)=>a+(!s||g.s===s?(g.b??S.t)-g.a:0),0);
 function oee(ms){let run=0,pl=0,it=0,ig=0;for(const m of ms){run+=dur(m,'run');pl+=dur(m);it+=m.it;ig+=m.ig}const A=pl?run/pl:0,Pf=run?it/(run*60):0,Q=it?ig/it:0;return{A,P:Pf,Q,O:A*Pf*Q}}
 const tot=(m,k)=>Object.values(m.hr).reduce((a,h)=>a+h[k],0);
-const mins=(o,m)=>{const p=P[o.p];return(o.q-o.g)/(60/p.cy*p.cav*m.pf*(1-m.rr))},ANY={pf:1,rr:0},DAY=END-START;
+const mins=(o,m)=>{const p=P[o.p];return(o.q-o.g)/(60/p.cy*p.cav*m.pf*(1-m.rr))},DAY=END-START;
 // minutes counted from today's shift start; work that crosses a night is set up again for 15 minutes
 const span=(a,set,work)=>{if(a>0&&a%DAY===0)set=15;while(a<Infinity){const e=(Math.floor(a/DAY)+1)*DAY;if(a+set+work<=e)return a+set+work;work-=Math.max(0,e-a-set);set=15;a=e}return a};
 const runEnd=m=>span(S.t-START+(m.s==='down'&&m.auto?Math.max(0,m.auto-S.t):0),m.s==='setup'?m.until-S.t:m.s==='down'?m.auto>END?15:m.left||0:0,mins(ord(m.o),m));
 const free=m=>m.s==='down'&&!m.auto?Infinity:m.o?runEnd(m):S.t-START;
-const turn=o=>{const f=S.m.map(free);for(const w of S.o.filter(w=>w.s==='wait').sort((a,b)=>a.due-b.due)){const i=f.indexOf(Math.min(...f));f[i]=span(f[i],15,mins(w,ANY));if(w===o)return f[i]}return Infinity};
+const turn=o=>{const f=S.m.map(free);for(const w of S.o.filter(w=>w.s==='wait').sort((a,b)=>a.due-b.due)){const i=f.indexOf(Math.min(...f));f[i]=span(f[i],15,mins(w,S.m[i]));if(w===o)return f[i]}return Infinity};
 function eta(o,now){const m=S.m.find(m=>m.o===o.id);if(!now&&(!m||m.s==='down'))return null;const x=m?runEnd(m):turn(o);if(x===Infinity)return{d:x,t:END};const d=Math.max(0,Math.ceil(x/DAY)-1);return{d,t:START+x-d*DAY}}
 const DUE=1020,past=o=>o.due<0||(o.due===0&&S.t>DUE),late=o=>{if(o.s==='done')return false;const m=S.m.find(m=>m.o===o.id);if(m?.s==='down'&&!m.auto)return true;const e=eta(o,true);return past(o)||e.d>o.due||(e.d===o.due&&e.t>DUE)};
 const lim=p=>({c:P[p].x,u:+(P[p].x+3*sd(p)).toFixed(3),l:+(P[p].x-3*sd(p)).toFixed(3)});
@@ -294,7 +294,7 @@ function render(){
  R[view]();if(f&&document.activeElement?.id!==f)$(f)?.focus({preventScroll:true})}
 const me=Math.random().toString(36).slice(2);
 let lead=true;const save=()=>{lead=true;S.w=Date.now();S.by=me;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const n=JSON.parse(localStorage.getItem(KEY));if(n?.by===me&&n.w)return;if(n?.v===1){const c=x=>JSON.stringify({...x,w:0,by:0});if(c(n)===c(S)){S=n;lead=!n.w;return}S=n;lead=!n.w;undo=null;$('toast').hidden=true;const f=form;if(f)closeD();render();if(f)toast('ข้อมูลเปลี่ยนจากอีกหน้าต่าง เปิดฟอร์มใหม่อีกครั้ง')}}catch{}});
+addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const n=JSON.parse(localStorage.getItem(KEY));if(n?.by===me&&n.w)return;if(n?.v===1){const c=x=>JSON.stringify({...x,w:0,by:0});if(c(n)===c(S)){S=n;lead=!n.w;watch();return}S=n;lead=!n.w;watch();undo=null;$('toast').hidden=true;const f=form;if(f)closeD();render();if(f)toast('ข้อมูลเปลี่ยนจากอีกหน้าต่าง เปิดฟอร์มใหม่อีกครั้ง')}}catch{}});
 let uf,us;function act(msg,fn){undo=JSON.stringify(S);uf=us=null;fn();save();render();toast(msg,true)}
 let tt;function toast(msg,u){clearTimeout(tt);$('toast').innerHTML=`<span>${esc(msg)}</span>${u?'<button data-a="undo">เลิกทำ</button>':''}`;$('toast').hidden=false;tt=setTimeout(()=>{$('toast').hidden=true;undo=null},7000);if(!u)undo=null}
 
@@ -337,7 +337,7 @@ const A={
  measure:()=>ask('measure'),reset:()=>ask('reset'),close:closeD,
  spc:d=>{qm=+d.i;$('qm').value=qm;location.hash='quality'},chip:d=>{ochip=d.k;render()},hsel:d=>{hm0=d.k==='all'?'all':+d.k;render()},lot:d=>{lotSel=d.o;render();$('tq').scrollIntoView({block:'start'})},
  qc:d=>act(`${d.o} ${QC[d.k][1]}`,()=>lot(d.o).qc=d.k),freeall:d=>act('เลิกกัก '+d.k+' แล้ว',()=>{S.hold=S.hold.filter(x=>x!==d.k)}),holdall:d=>act('กักทุกล็อตที่ใช้ '+d.k+' แล้ว',()=>{S.hold=[...new Set([...S.hold||[],d.k])]}),
- undo:()=>{if(undo){const{run,fast}=S;S=Object.assign(JSON.parse(undo),{run,fast});if(uf)[ochip,$('oq').value]=uf;if(us&&sel===us[1])sel=us[0];undo=null;save();render();toast('เลิกทำแล้ว')}}};
+ undo:()=>{if(undo){const{run,fast}=S;S=Object.assign(JSON.parse(undo),{run,fast});if(uf&&ochip==='all'&&!$('oq').value)[ochip,$('oq').value]=uf;if(us&&sel===us[1])sel=us[0];undo=null;save();render();toast('เลิกทำแล้ว')}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset)});
 $('pause').onclick=()=>{if(S.t>=END){act('เริ่มกะวันถัดไป งานที่ค้างยกมาทำต่อ',nextShift);return}S.run=!S.run;save();render()};
 $('fast').onclick=()=>{S.fast=!S.fast;save();render()};
@@ -345,14 +345,15 @@ $('oq').oninput=rOrders;$('tq').oninput=()=>{lotSel=null;rTrace()};$('qm').oncha
 addEventListener('pointerdown',()=>held=true,true);for(const x of['pointerdown','keydown'])addEventListener(x,e=>{if(!lead){sync(e);save()}},true);for(const x of['pointerup','pointercancel','blur'])addEventListener(x,()=>setTimeout(()=>held=false,60),true);
 document.addEventListener('pointerover',e=>{const t=e.target.closest?.('[data-tip]');$('tip').hidden=!t;if(t){$('tip').textContent=t.dataset.tip;const w=$('tip').offsetWidth;$('tip').style.left=Math.max(8,Math.min(innerWidth-w-8,e.clientX+12))+'px';$('tip').style.top=Math.max(8,e.clientY-46)+'px'}});
 function route(){const h=location.hash.slice(1);view=Object.hasOwn(R,h)?h:'floor';for(const k in R)$('v-'+k).hidden=k!==view;$('nav').className=view==='floor'?'floor':'';for(const a of $('nav').children)a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('tip').hidden=true;const c=$('nav').querySelector('[aria-current]');$('nav').scrollLeft=c.offsetLeft-$('nav').offsetLeft-60;render()}
-addEventListener('hashchange',()=>{route();scrollTo(0,0)});const sync=e=>{try{const n=JSON.parse(localStorage.getItem(KEY));if(n?.v===1&&n.by!==me&&n.w>S.w){S=n;undo=null;if(form){e.preventDefault();e.stopImmediatePropagation();closeD();save();render();toast('ข้อมูลเปลี่ยนจากอีกหน้าต่าง เปิดฟอร์มใหม่อีกครั้ง')}}}catch{}};for(const x of['click','submit'])addEventListener(x,sync,true);
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});let wt;const watch=()=>{clearTimeout(wt);if(!lead)wt=setTimeout(()=>lead=true,1e4)};
+const sync=e=>{try{const n=JSON.parse(localStorage.getItem(KEY));if(n?.v===1&&n.by!==me&&n.w>S.w){S=n;undo=null;if(form){e.preventDefault();e.stopImmediatePropagation();closeD();save();render();toast('ข้อมูลเปลี่ยนจากอีกหน้าต่าง เปิดฟอร์มใหม่อีกครั้ง')}}}catch{}};for(const x of['click','submit'])addEventListener(x,sync,true);
 const rest=()=>{if(lead){save();S.w=0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}};addEventListener('pagehide',rest);document.addEventListener('visibilitychange',()=>{if(document.hidden)rest()});
-let n=0;setInterval(()=>{n++;if(!lead||!S.run||S.t>=END||document.hidden||held||undo||$('dlg').open)return;if(!S.fast&&n%8)return;minute(true);save();render()},250);
+let n=0;setInterval(()=>{n++;if(lead&&n%16===0&&!document.hidden&&(undo||$('dlg').open))save();if(!lead||!S.run||S.t>=END||document.hidden||held||undo||$('dlg').open)return;if(!S.fast&&n%8)return;minute(true);save();render()},250);
 function boot(){
  try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
  if(S?.v!==1)seed();else lead=!S.by||S.by===me||Date.now()-S.w>9e3;
  // the window that saved last may be gone after a crash
- if(!lead){const w=S.w;setTimeout(()=>{if(S.w===w)lead=true},1e4)}
+ watch();
  $('qm').innerHTML=opt(S.m.map((m,i)=>[i,m.n]),qm);
  route();const ro=new ResizeObserver(()=>{if(view==='quality')draw()});ro.observe($('spc'));
 }
