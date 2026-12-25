@@ -98,6 +98,15 @@ export function Footer() {
                   {tNav("contact")}
                 </Link>
               </motion.div>
+              <motion.div whileHover={hoverSecondary}>
+                <a
+                  href="https://agency.bookchaowalit.com"
+                  className="inline-block py-1 text-muted-foreground hover:text-primary font-[family-name:var(--font-doodle)] text-lg transition-colors duration-200"
+                  style={{ transform: `rotate(-0.5deg)` }}
+                >
+                  {t("hireMyStudio")}
+                </a>
+              </motion.div>
             </motion.nav>
 
             {/* Social Media Links */}
