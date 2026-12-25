@@ -24,6 +24,7 @@ changed="$(git diff --name-only --no-renames "$base" HEAD)" || build "the change
 while IFS= read -r file; do
   case "$file" in
     docs/* | specs/* | e2e/* | stories/* | .storybook/* | .github/* | .autopilot/* | .impeccable/*) ;;
+    src/pages/*) build "$file changed" ;; # every file there is a page
     src/*/__tests__/*) ;;
     */*) build "$file changed" ;;
     *.md) ;; # in the root folder only: content/ and src/ are pages

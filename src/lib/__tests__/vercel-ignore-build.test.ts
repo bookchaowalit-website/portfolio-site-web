@@ -50,7 +50,7 @@ test("skips when only files the site does not use changed", (t) => {
 });
 
 test("builds when one site file is among the changes, also in an earlier commit of the push", (t) => {
-  for (const file of ["src/app/page.tsx", "content/blog/en/a.md", "src/app/a.mdx", "messages/th.json", "package.json", "vercel.json", "public/a.md", "new-folder/a.txt"]) {
+  for (const file of ["src/app/page.tsx", "content/blog/en/a.md", "src/app/a.mdx", "src/pages/api/__tests__/a.ts", "messages/th.json", "package.json", "vercel.json", "public/a.md", "new-folder/a.txt"]) {
     const { commit, run, first } = repo(t);
     commit(file);
     commit("README.md");

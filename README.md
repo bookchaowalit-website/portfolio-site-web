@@ -660,10 +660,13 @@ The site uses Tailwind CSS v4 with CSS custom properties defined in `src/app/glo
 ### Previews and skipped builds
 
 Vercel bills every build, so `vercel.json` deploys only `main` and branches named `preview/...`. Pull requests are
-built and pictured by CI instead. To get a preview link for the branch you are on:
+built and pictured by CI instead. To get a preview link for the branch you are on (the empty commit is needed:
+Vercel does not build a commit again that is already on another branch):
 
 ```bash
-git push origin HEAD:preview/<name>
+git switch -c preview/<name>
+git commit --allow-empty -m "preview"
+git push -u origin HEAD
 ```
 
 Before each build `scripts/vercel-ignore-build.sh` also checks what changed: a push with only docs, specs, tests,
