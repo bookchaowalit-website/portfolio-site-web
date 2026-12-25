@@ -53,7 +53,8 @@
      "level": 4,
      "works": [
       "requirements-docs"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "software-engineering/architecture",
@@ -65,7 +66,8 @@
       "cellkit",
       "campaign-platform",
       "booktrading"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "software-engineering/maintenance",
@@ -73,13 +75,15 @@
      "level": 4,
      "works": [
       "migration-workbench"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "software-engineering/delivery",
      "name": "Delivery process",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     }
    ]
   },
@@ -100,7 +104,8 @@
       "devtools-suite",
       "ai-chat-playground",
       "agency-site"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "web-development/backend",
@@ -111,7 +116,8 @@
       "polyglot-benchmark",
       "campaign-platform",
       "booktrading"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "web-development/fullstack-saas",
@@ -121,7 +127,8 @@
       "juristic-office",
       "identity",
       "social-studio"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "web-development/content-seo",
@@ -130,13 +137,15 @@
      "works": [
       "portfolio-site",
       "seo-ranking-data"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "web-development/browser-extensions",
      "name": "Browser extensions",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     }
    ]
   },
@@ -154,7 +163,8 @@
      "works": [
       "portfolio-mobile",
       "goal-tracker-mobile"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "app-development/native-ios-macos",
@@ -162,7 +172,8 @@
      "level": 4,
      "works": [
       "journal-ios"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "app-development/native-android",
@@ -170,13 +181,15 @@
      "level": 4,
      "works": [
       "pomodoro-android"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "app-development/desktop",
      "name": "Desktop applications",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "app-development/progressive-web-apps",
@@ -185,7 +198,8 @@
      "works": [
       "yaekchin-erp",
       "stall-sales"
-     ]
+     ],
+     "partial_works": []
     }
    ]
   },
@@ -204,7 +218,8 @@
       "thai-business-api",
       "job-market-data",
       "ai-gateway"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "api-integration/gateways",
@@ -213,7 +228,8 @@
      "works": [
       "api-gateway",
       "ai-gateway"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "api-integration/webhooks-events",
@@ -223,7 +239,8 @@
       "payment",
       "event-hub",
       "billbuddy"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "api-integration/third-party",
@@ -234,13 +251,15 @@
       "social-studio",
       "payment",
       "billbuddy"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "api-integration/graphql-grpc",
      "name": "GraphQL and gRPC",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     }
    ]
   },
@@ -259,7 +278,8 @@
       "yaekchin-erp",
       "juristic-office",
       "project-profit"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "enterprise-erp/inventory-pos",
@@ -268,7 +288,8 @@
      "works": [
       "yaekchin-erp",
       "stall-sales"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "enterprise-erp/hr-time",
@@ -276,19 +297,24 @@
      "level": 5,
      "works": [
       "yaekchin-erp"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "enterprise-erp/crm-sales",
      "name": "CRM and sales",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "enterprise-erp/manufacturing-mes",
      "name": "Manufacturing and MES",
      "level": 2,
-     "works": []
+     "works": [],
+     "partial_works": [
+      "mes-shop-floor"
+     ]
     },
     {
      "id": "enterprise-erp/workflow-bpm",
@@ -296,7 +322,8 @@
      "level": 5,
      "works": [
       "juristic-office"
-     ]
+     ],
+     "partial_works": []
     }
    ]
   },
@@ -314,7 +341,8 @@
      "works": [
       "cloud-benchmark",
       "ci-workflows"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "cloud-platform/infrastructure-as-code",
@@ -322,13 +350,18 @@
      "level": 4,
      "works": [
       "infra-kit"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "cloud-platform/containers-orchestration",
      "name": "Containers and orchestration",
      "level": 2,
-     "works": []
+     "works": [],
+     "partial_works": [
+      "infra-kit",
+      "homelab-stack"
+     ]
     },
     {
      "id": "cloud-platform/observability",
@@ -337,7 +370,8 @@
      "works": [
       "uptime-monitor",
       "homelab-stack"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "cloud-platform/reliability-backup",
@@ -346,7 +380,8 @@
      "works": [
       "infra-kit",
       "db-backup"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "cloud-platform/serverless-edge",
@@ -356,7 +391,8 @@
       "uptime-monitor",
       "stall-sales",
       "jobs-worker"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "cloud-platform/virtualization-homelab",
@@ -364,7 +400,8 @@
      "level": 5,
      "works": [
       "infra-kit"
-     ]
+     ],
+     "partial_works": []
     }
    ]
   },
@@ -379,13 +416,15 @@
      "id": "networking-telecom/protocols",
      "name": "Protocol implementation",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "networking-telecom/routing-switching",
      "name": "Routing and switching",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "networking-telecom/vpn-overlay",
@@ -393,7 +432,8 @@
      "level": 5,
      "works": [
       "infra-kit"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "networking-telecom/network-operations",
@@ -402,13 +442,15 @@
      "works": [
       "posture-monitor",
       "infra-kit"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "networking-telecom/telecom-wireless",
      "name": "Telecom and wireless",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     }
    ]
   },
@@ -426,7 +468,8 @@
      "works": [
       "requirements-docs",
       "cellkit"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "database-storage/operations-backup",
@@ -434,13 +477,15 @@
      "level": 5,
      "works": [
       "db-backup"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "database-storage/engine-internals",
      "name": "Storage engine internals",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "database-storage/vector-search",
@@ -448,7 +493,8 @@
      "level": 4,
      "works": [
       "doc-assistant"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "database-storage/object-storage",
@@ -456,7 +502,8 @@
      "level": 5,
      "works": [
       "db-backup"
-     ]
+     ],
+     "partial_works": []
     }
    ]
   },
@@ -465,7 +512,7 @@
    "name": "Data Engineering, Science and Analytics",
    "name_th": "วิศวกรรมข้อมูล วิทยาการข้อมูล และการวิเคราะห์",
    "level": 5,
-   "proven": 4,
+   "proven": 5,
    "subdomains": [
     {
      "id": "data-analytics/pipelines-lake",
@@ -473,7 +520,8 @@
      "level": 5,
      "works": [
       "data-lake"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "data-analytics/collection-scraping",
@@ -483,7 +531,8 @@
       "job-market-data",
       "data-lake",
       "seo-ranking-data"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "data-analytics/analytics-bi",
@@ -493,19 +542,28 @@
       "data-lake",
       "project-profit",
       "migration-workbench"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "data-analytics/data-science",
      "name": "Data science",
-     "level": 2,
-     "works": []
+     "level": 4,
+     "works": [
+      "tender-study"
+     ],
+     "partial_works": [
+      "booktrading"
+     ]
     },
     {
      "id": "data-analytics/streaming",
      "name": "Stream processing",
      "level": 2,
-     "works": []
+     "works": [],
+     "partial_works": [
+      "event-hub"
+     ]
     },
     {
      "id": "data-analytics/governance-catalog",
@@ -514,7 +572,8 @@
      "works": [
       "ops-cli",
       "lake-core"
-     ]
+     ],
+     "partial_works": []
     }
    ]
   },
@@ -531,13 +590,15 @@
      "level": 4,
      "works": [
       "mlops-pipeline"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "ai-machine-learning/deep-learning",
      "name": "Deep learning",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "ai-machine-learning/nlp-llm-rag",
@@ -547,13 +608,17 @@
       "meeting-minutes",
       "grounded-assistant",
       "doc-assistant"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "ai-machine-learning/computer-vision",
      "name": "Computer vision",
      "level": 2,
-     "works": []
+     "works": [],
+     "partial_works": [
+      "local-media-ai"
+     ]
     },
     {
      "id": "ai-machine-learning/speech-audio",
@@ -562,7 +627,8 @@
      "works": [
       "meeting-minutes",
       "local-media-ai"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "ai-machine-learning/generative-media",
@@ -570,19 +636,24 @@
      "level": 5,
      "works": [
       "local-media-ai"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "ai-machine-learning/recommendation",
      "name": "Recommendation and ranking",
      "level": 2,
-     "works": []
+     "works": [],
+     "partial_works": [
+      "recommendation-desk"
+     ]
     },
     {
      "id": "ai-machine-learning/reinforcement-learning",
      "name": "Reinforcement learning",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     }
    ]
   },
@@ -597,7 +668,8 @@
      "id": "ai-agents-mlops/agent-systems",
      "name": "Agent systems",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "ai-agents-mlops/mcp-tooling",
@@ -605,7 +677,8 @@
      "level": 4,
      "works": [
       "mcp-server"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "ai-agents-mlops/ai-automation",
@@ -613,7 +686,8 @@
      "level": 4,
      "works": [
       "billbuddy"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "ai-agents-mlops/llm-gateway-cost",
@@ -621,7 +695,8 @@
      "level": 5,
      "works": [
       "ai-gateway"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "ai-agents-mlops/mlops-lifecycle",
@@ -629,7 +704,8 @@
      "level": 4,
      "works": [
       "mlops-pipeline"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "ai-agents-mlops/evaluation",
@@ -638,6 +714,9 @@
      "works": [
       "grounded-assistant",
       "agent-skills"
+     ],
+     "partial_works": [
+      "ai-chat-playground"
      ]
     }
    ]
@@ -655,7 +734,8 @@
      "level": 5,
      "works": [
       "security-service"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "cybersecurity-privacy/identity-access",
@@ -664,7 +744,8 @@
      "works": [
       "identity",
       "api-gateway"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "cybersecurity-privacy/supply-chain",
@@ -673,7 +754,8 @@
      "works": [
       "vuln-digest",
       "ci-workflows"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "cybersecurity-privacy/detection-response",
@@ -682,19 +764,24 @@
      "works": [
       "security-signals",
       "posture-monitor"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "cybersecurity-privacy/offensive-lab",
      "name": "Offensive testing in a lab",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "cybersecurity-privacy/cryptography",
      "name": "Applied cryptography",
      "level": 2,
-     "works": []
+     "works": [],
+     "partial_works": [
+      "identity"
+     ]
     },
     {
      "id": "cybersecurity-privacy/privacy-compliance",
@@ -703,7 +790,8 @@
      "works": [
       "security-service",
       "juristic-office"
-     ]
+     ],
+     "partial_works": []
     }
    ]
   },
@@ -720,7 +808,8 @@
      "level": 4,
      "works": [
       "portfolio-site"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "quality-engineering/e2e-visual",
@@ -729,7 +818,8 @@
      "works": [
       "portfolio-site",
       "ci-workflows"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "quality-engineering/performance-testing",
@@ -737,6 +827,9 @@
      "level": 5,
      "works": [
       "polyglot-benchmark"
+     ],
+     "partial_works": [
+      "cloud-benchmark"
      ]
     },
     {
@@ -745,7 +838,8 @@
      "level": 4,
      "works": [
       "ci-workflows"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "quality-engineering/property-fuzz-mutation",
@@ -753,7 +847,8 @@
      "level": 4,
      "works": [
       "ledger-core"
-     ]
+     ],
+     "partial_works": []
     }
    ]
   },
@@ -768,25 +863,29 @@
      "id": "systems-programming/memory-allocators",
      "name": "Memory management",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "systems-programming/processes-shell",
      "name": "Processes and shells",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "systems-programming/kernel-os",
      "name": "Kernels and operating systems",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "systems-programming/filesystems",
      "name": "File systems",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "systems-programming/rust-native",
@@ -794,7 +893,8 @@
      "level": 4,
      "works": [
       "ledger-core"
-     ]
+     ],
+     "partial_works": []
     }
    ]
   },
@@ -809,7 +909,8 @@
      "id": "distributed-hpc/consensus",
      "name": "Consensus and replication",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "distributed-hpc/queues-workflows",
@@ -818,25 +919,29 @@
      "works": [
       "jobs-worker",
       "payment"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "distributed-hpc/parallel-computing",
      "name": "Parallel computing",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "distributed-hpc/gpu-computing",
      "name": "GPU computing",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "distributed-hpc/cluster-hpc",
      "name": "Cluster computing",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     }
    ]
   },
@@ -853,7 +958,8 @@
      "level": 4,
      "works": [
       "booklang"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "compilers/interpreters",
@@ -861,19 +967,22 @@
      "level": 4,
      "works": [
       "booklang"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "compilers/codegen-optimisation",
      "name": "Code generation and optimisation",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "compilers/type-systems",
      "name": "Type systems",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     }
    ]
   },
@@ -890,13 +999,15 @@
      "level": 4,
      "works": [
       "usage-display"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "embedded-iot/rtos",
      "name": "Real-time systems",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "embedded-iot/iot-messaging",
@@ -904,19 +1015,22 @@
      "level": 4,
      "works": [
       "event-hub"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "embedded-iot/smart-home-building",
      "name": "Smart home and building",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "embedded-iot/edge-ai",
      "name": "Edge AI",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     }
    ]
   },
@@ -931,13 +1045,15 @@
      "id": "digital-hardware/rtl-design",
      "name": "RTL design and simulation",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "digital-hardware/pcb-design",
      "name": "PCB design",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     }
    ]
   },
@@ -952,31 +1068,36 @@
      "id": "robotics-simulation/motion-planning",
      "name": "Motion planning",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "robotics-simulation/control-estimation",
      "name": "Control and estimation",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "robotics-simulation/discrete-event-simulation",
      "name": "Discrete-event simulation",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "robotics-simulation/digital-twin",
      "name": "Digital twin",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "robotics-simulation/robot-software",
      "name": "Robot software",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     }
    ]
   },
@@ -993,25 +1114,31 @@
      "level": 5,
      "works": [
       "arcade"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "game-development/engine-games",
      "name": "Games on an engine",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "game-development/engine-programming",
      "name": "Engine programming",
      "level": 2,
-     "works": []
+     "works": [],
+     "partial_works": [
+      "arcade"
+     ]
     },
     {
      "id": "game-development/game-assets",
      "name": "Game assets and pipeline",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     }
    ]
   },
@@ -1026,13 +1153,15 @@
      "id": "graphics-rendering/shaders",
      "name": "Shader programming",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "graphics-rendering/ray-tracing",
      "name": "Ray and path tracing",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "graphics-rendering/realtime-3d",
@@ -1040,6 +1169,9 @@
      "level": 5,
      "works": [
       "vr-starter"
+     ],
+     "partial_works": [
+      "local-media-ai"
      ]
     },
     {
@@ -1048,13 +1180,15 @@
      "level": 4,
      "works": [
       "scene-in-parts"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "graphics-rendering/cad-fabrication",
      "name": "CAD and fabrication",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     }
    ]
   },
@@ -1071,19 +1205,22 @@
      "level": 4,
      "works": [
       "vr-starter"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "xr/ar",
      "name": "Augmented reality",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "xr/spatial-capture",
      "name": "Spatial capture",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     }
    ]
   },
@@ -1100,19 +1237,22 @@
      "level": 4,
      "works": [
       "provenchain"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "blockchain-web3/protocol-internals",
      "name": "Chain internals",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "blockchain-web3/dapps",
      "name": "Decentralised apps",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "blockchain-web3/provenance",
@@ -1120,7 +1260,8 @@
      "level": 4,
      "works": [
       "provenchain"
-     ]
+     ],
+     "partial_works": []
     }
    ]
   },
@@ -1135,25 +1276,31 @@
      "id": "scientific-quantum/numerical-methods",
      "name": "Numerical methods",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "scientific-quantum/quantum-algorithms",
      "name": "Quantum algorithms",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "scientific-quantum/computational-science",
      "name": "Computational science",
      "level": 2,
-     "works": []
+     "works": [],
+     "partial_works": [
+      "devtools-suite"
+     ]
     },
     {
      "id": "scientific-quantum/optimisation",
      "name": "Optimisation",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     }
    ]
   },
@@ -1168,31 +1315,36 @@
      "id": "gis-geospatial/spatial-database",
      "name": "Spatial databases",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "gis-geospatial/location-analysis",
      "name": "Location analysis",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "gis-geospatial/web-mapping",
      "name": "Web mapping",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "gis-geospatial/remote-sensing",
      "name": "Remote sensing",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "gis-geospatial/environmental-feeds",
      "name": "Environmental feeds",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     }
    ]
   },
@@ -1207,13 +1359,15 @@
      "id": "uiux-design-engineering/design-systems",
      "name": "Design systems",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "uiux-design-engineering/ux-research-review",
      "name": "UX review and research",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "uiux-design-engineering/prototyping",
@@ -1221,7 +1375,8 @@
      "level": 4,
      "works": [
       "agency-site"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "uiux-design-engineering/motion-interaction",
@@ -1230,7 +1385,8 @@
      "works": [
       "ui-flow-diagram",
       "serum-demo"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "uiux-design-engineering/data-visualisation",
@@ -1238,7 +1394,8 @@
      "level": 4,
      "works": [
       "awesome-atlas"
-     ]
+     ],
+     "partial_works": []
     }
    ]
   },
@@ -1256,7 +1413,8 @@
      "works": [
       "local-media-ai",
       "audio-mastering"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "multimedia-processing/video-pipelines",
@@ -1265,7 +1423,8 @@
      "works": [
       "local-media-ai",
       "content-production"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "multimedia-processing/image-print",
@@ -1273,7 +1432,8 @@
      "level": 5,
      "works": [
       "local-media-ai"
-     ]
+     ],
+     "partial_works": []
     }
    ]
   },
@@ -1290,7 +1450,8 @@
      "level": 5,
      "works": [
       "ops-cli"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "developer-tools/sdk-libraries",
@@ -1300,7 +1461,8 @@
       "ui-flow-diagram",
       "lake-core",
       "cellkit"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "developer-tools/developer-portal",
@@ -1308,7 +1470,8 @@
      "level": 4,
      "works": [
       "developer-portal"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "developer-tools/online-dev-tools",
@@ -1316,7 +1479,8 @@
      "level": 5,
      "works": [
       "devtools-suite"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "developer-tools/ai-coding-harness",
@@ -1325,7 +1489,8 @@
      "works": [
       "mcp-server",
       "agent-skills"
-     ]
+     ],
+     "partial_works": []
     }
    ]
   },
@@ -1343,25 +1508,29 @@
      "works": [
       "tech-discovery",
       "awesome-atlas"
-     ]
+     ],
+     "partial_works": []
     },
     {
      "id": "emerging-technology/on-device-ai",
      "name": "On-device and browser AI",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "emerging-technology/privacy-tech",
      "name": "Privacy-enhancing technology",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     },
     {
      "id": "emerging-technology/bio-climate-tech",
      "name": "Bio and climate technology",
      "level": 0,
-     "works": []
+     "works": [],
+     "partial_works": []
     }
    ]
   }
@@ -1748,7 +1917,7 @@
     "Python",
     "Shell"
    ],
-   "test_cases": 694,
+   "test_cases": 695,
    "ci": "success",
    "last_commit": "2026-12-25",
    "demo": null,
@@ -1943,8 +2112,7 @@
     "Recovery point is one day unless the provider's own history is used."
    ],
    "stack": [
-    "Shell",
-    "Python"
+    "Shell"
    ],
    "test_cases": 72,
    "ci": "success",
@@ -1975,7 +2143,7 @@
     "Shell",
     "HCL"
    ],
-   "test_cases": 786,
+   "test_cases": 787,
    "ci": "success",
    "last_commit": "2026-12-25",
    "demo": null,
@@ -2023,8 +2191,8 @@
     "GitHub Actions only."
    ],
    "stack": [
-    "Python",
     "JavaScript",
+    "Python",
     "Shell"
    ],
    "test_cases": 18,
@@ -2150,9 +2318,33 @@
     "SQL",
     "TypeScript"
    ],
-   "test_cases": 1528,
+   "test_cases": 1552,
    "ci": "success",
-   "last_commit": "2026-12-24",
+   "last_commit": "2026-12-25",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/data-lake-pipelines"
+  },
+  {
+   "id": "tender-study",
+   "name": "How far below the reference price are IT tenders agreed?",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "data-analytics/data-science"
+   ],
+   "problem": "Before writing a bid, a small firm wants to know how low the price will go.",
+   "solution": "A study of 754 public tenders with a baseline, a model and error ranges, tested the way a bidder would have stood.",
+   "limits": [
+    "Only agreed prices are public, so it cannot say how likely a bid is to win.",
+    "Neither grouping nor the model beat the plain history."
+   ],
+   "stack": [
+    "Python"
+   ],
+   "test_cases": 24,
+   "ci": "success",
+   "last_commit": "2026-12-25",
    "demo": null,
    "case_study": null,
    "source": "https://github.com/bookchaowalit/data-lake-pipelines"
@@ -2324,8 +2516,8 @@
     "Not deployed as a service."
    ],
    "stack": [
-    "Python",
-    "TypeScript"
+    "TypeScript",
+    "Python"
    ],
    "test_cases": 77,
    "ci": "success",
@@ -2378,9 +2570,9 @@
     "TypeScript",
     "Go"
    ],
-   "test_cases": 1180,
+   "test_cases": 1300,
    "ci": "success",
-   "last_commit": "2026-12-24",
+   "last_commit": "2026-12-25",
    "demo": null,
    "case_study": "https://bookchaowalit.com/en/projects/booktrading",
    "source": "https://github.com/bookchaowalit-ai/finance-booktrading"
@@ -2610,7 +2802,7 @@
    ],
    "test_cases": 170,
    "ci": "success",
-   "last_commit": "2026-12-24",
+   "last_commit": "2026-12-25",
    "demo": "https://game-collection.bookchaowalit.com",
    "case_study": "https://bookchaowalit.com/en/projects/game-collection",
    "source": "https://github.com/bookchaowalit-game/games-game-collection-web"
@@ -2682,7 +2874,7 @@
     "Python",
     "JavaScript"
    ],
-   "test_cases": 335,
+   "test_cases": 342,
    "ci": "success",
    "last_commit": "2026-12-25",
    "demo": "https://bookchaowalit.com",
@@ -2725,8 +2917,7 @@
    "problem": "Goals are set and forgotten.",
    "solution": "Local-first goals with milestones.",
    "limits": [
-    "Not in the stores.",
-    "CI on main is red as of the last measurement."
+    "Not in the stores."
    ],
    "stack": [
     "Dart",
@@ -2826,10 +3017,10 @@
    ],
    "stack": [
     "Python",
-    "JavaScript",
-    "Shell"
+    "Shell",
+    "SQL"
    ],
-   "test_cases": 1526,
+   "test_cases": 1622,
    "ci": "success",
    "last_commit": "2026-12-25",
    "demo": null,
