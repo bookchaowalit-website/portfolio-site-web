@@ -1,4 +1,5 @@
 import { offlineDemoSlugs } from "./offline-demos.ts";
+import { productEntries } from "./products.ts";
 
 export type ProjectCategory =
   | "business"
@@ -179,6 +180,9 @@ const sub = (slug: string) => `https://${slug}.bookchaowalit.com`;
 type ProjectEntry = Omit<AppProject, "githubUrl" | "sourceUnavailable">;
 
 const projectEntries: ProjectEntry[] = [
+  // ── Own products, from the product registry (products.json) ──
+  ...productEntries,
+
   // ── Business & Finance (29) ─────────────────────────────
   { slug: "real-estate-analyzer", name: "Yield Line — Property Decision Desk", category: "business", description: "A synthetic property ledger for comparing asking price, monthly rent, yield, and cash payback.", url: "https://real-estate.bookchaowalit.com", repo: "bookchaowalit-website/realestate-real-estate-analyzer-web", tech: ["Next.js", "TypeScript"], featured: true, status: "live", promise: "Compare a small set of properties before you commit to a purchase.", problem: "Property comparisons often mix asking price, rent, yield, and cash commitment without one clear decision surface.", evidenceLevel: "Prototype", featuredRank: 4, problemLane: "decisions", caseStudy: { challenge: "Property research needed a quieter way to compare the numbers that affect a purchase decision.", solution: "Built a rental-yield calculator over four synthetic listings: pick a listing, read its gross yield, and move a 10–80% down-payment slider to see initial cash, annual rent and payback.", result: "Rental-yield desk on the Dashboard shell that makes the tradeoff between yield, cash required and payback visible in one workspace.", tradeoff: "Records are synthetic study data, not current listings or investment advice." } },
   { slug: "smart-farming", name: "Field / Book — Seasonal Crop Planner", category: "business", description: "A fieldbook crop planner: pick one of three crops, read its window, soil and six-week visit plan.", url: "https://farming.bookchaowalit.com", repo: "bookchaowalit-website/sustainability-smart-farming-web", tech: ["Next.js", "TypeScript"], featured: true, status: "live", promise: "Turn one broad growing season into the next useful field visit.", problem: "Crop decisions become hard to act on when crop notes, growing windows, and the next task live in separate places.", evidenceLevel: "Prototype", featuredRank: 9, problemLane: "decisions", caseStudy: { challenge: "A seasonal plan should help a grower decide what to inspect and do next, not only display a crop encyclopedia.", solution: "Built a fieldbook with an index of three crops (bed, growing window, water) and a page per crop showing its soil and water notes and a six-week visit plan, one action per week, with previous/next links.", result: "Crop notes on the Reader shell: the demo turns a crop choice into a small, readable sequence of visits while keeping the illustrative nature explicit.", tradeoff: "Crop notes are illustrative and regional; they are not agronomic advice or sensor data." } },
