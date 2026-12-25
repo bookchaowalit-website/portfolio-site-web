@@ -1,4 +1,5 @@
 import type { AppProject, CaseStudy } from "./app-projects.ts";
+import { projectCardTextTh } from "./project-card-text-th.ts";
 
 export type ProjectText = Required<Pick<AppProject, "description" | "promise" | "problem">> & {
   caseStudy: Required<CaseStudy>;
@@ -6,8 +7,8 @@ export type ProjectText = Required<Pick<AppProject, "description" | "promise" | 
 
 /**
  * Thai text of the catalog Featured projects and the six demos reopened on 2026-12-23. It says the same as the English in
- * app-projects.ts: when a claim changes there, change it here too. Projects without
- * an entry show their English text.
+ * app-projects.ts: when a claim changes there, change it here too. The other projects have
+ * their card text in project-card-text-th.ts, and an English case study.
  */
 export const projectTextTh: Record<string, ProjectText> = {
   "solo-empire-cli": {
@@ -209,7 +210,9 @@ export function projectSearchText(project: AppProject): string {
 
 /** The project with its Thai text on Thai pages; unchanged for other locales or without an entry. */
 export function localizeProject<T extends Pick<AppProject, "slug">>(project: T, locale: string): T {
-  return locale === "th" && Object.hasOwn(projectTextTh, project.slug)
-    ? { ...project, ...projectTextTh[project.slug] }
-    : project;
+  if (locale !== "th") return project;
+  if (Object.hasOwn(projectTextTh, project.slug)) return { ...project, ...projectTextTh[project.slug] };
+  if (!Object.hasOwn(projectCardTextTh, project.slug)) return project;
+  const [description, promise, problem] = projectCardTextTh[project.slug];
+  return { ...project, description, promise, problem };
 }

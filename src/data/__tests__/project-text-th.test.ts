@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { allProjects, getCatalogFeaturedProjects } from "../app-projects.ts";
+import { projectCardTextTh } from "../project-card-text-th.ts";
 import { localizeProject, projectSearchText, projectTextTh } from "../project-text-th.ts";
 
 const thai = /[\u0E01-\u0E2E]/;
@@ -40,13 +41,27 @@ describe("Thai project text", () => {
     }
   });
 
+  it("gives every project a Thai description, promise and problem of its own", () => {
+    for (const project of allProjects) {
+      const shown = localizeProject(project, "th");
+      for (const key of ["description", "promise", "problem"] as const) {
+        assert.match(shown[key] ?? "", thai, `${project.slug} ${key}`);
+        assert.notEqual(shown[key], project[key], `${project.slug} ${key}`);
+      }
+    }
+  });
+
+  it("keeps one Thai text per project, in one of the two files", () => {
+    for (const slug of Object.keys(projectCardTextTh)) assert.ok(!Object.hasOwn(projectTextTh, slug), slug);
+  });
+
   it("names only projects that exist", () => {
     const slugs = new Set(allProjects.map((project) => project.slug));
-    for (const slug of Object.keys(projectTextTh)) assert.ok(slugs.has(slug), slug);
+    for (const slug of [...Object.keys(projectTextTh), ...Object.keys(projectCardTextTh)]) assert.ok(slugs.has(slug), slug);
   });
 
   it("finds a project by any text on its card, in Thai or English", () => {
-    for (const project of getCatalogFeaturedProjects()) {
+    for (const project of allProjects) {
       const text = projectSearchText(project);
       for (const shown of [project, localizeProject(project, "th")]) {
         for (const part of [shown.name, shown.description, shown.promise, shown.problem]) {
@@ -56,11 +71,10 @@ describe("Thai project text", () => {
     }
   });
 
-  it("leaves English pages and untranslated projects unchanged", () => {
+  it("leaves English pages and projects it does not know unchanged", () => {
     const featured = getCatalogFeaturedProjects()[0];
     assert.equal(localizeProject(featured, "en"), featured);
-    const other = allProjects.find((project) => !Object.hasOwn(projectTextTh, project.slug));
-    assert.ok(other);
+    const other = { ...featured, slug: "not-in-the-catalog" };
     assert.equal(localizeProject(other, "th"), other);
   });
 });

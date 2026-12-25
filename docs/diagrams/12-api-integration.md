@@ -9,7 +9,7 @@ Status: **done**
 | POST | `/api/contact` | Node (default) | JSON `name`, `email`, `subject`, `message`, `locale` | 200 / 400 `VALIDATION_ERROR` / 503 `CONTACT_SERVICE_UNAVAILABLE` / 500 | `contact-client.tsx` | Resend `emails.send`; PostHog capture (after) |
 | POST | `/api/newsletter` | Edge | JSON `email` | 200 / 400 / 500 | `blog-client-wrapper.tsx` | Resend `POST /audiences/{RESEND_AUDIENCE_ID}/contacts` |
 | GET | `/api/github` | Edge | — | `{repos[8], fetchedAt, username}` / 429 / 502 / 500 | MCP `get_github_repos` | GitHub `GET /users/{GITHUB_USERNAME}/repos` |
-| GET | `/api/github-stars` | Node | — | `[{slug, repo, stars}]`, `[]` on error | `projects-client.tsx`, `project-detail-client.tsx` | GitHub `GET /users/{owner}/repos` per owner, ≤ 3 pages |
+| GET | `/api/github-stars` | Node | — | `[{slug, repo, stars}]`, `[]` on error | `project-detail-client.tsx` | GitHub `GET /users/{owner}/repos` per owner, ≤ 3 pages |
 | GET | `/api/screenshot?url=` | Node, force-dynamic | demo URL in allowlist | 302 redirect / 400 | project cards `<img>` | Microlink `GET /?url=&screenshot=true` |
 | GET | `/api/search` | Node | — | blog post index JSON | `command-palette.tsx` | — |
 | GET | `/api/mcp` | Node | — | server info + tools | MCP clients | — |

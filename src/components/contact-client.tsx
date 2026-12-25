@@ -4,15 +4,26 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import { MixedTypographyTitle, NotebookSectionHeader } from "@/components/ui/mixed-typography";
-import { SketchyFrame, StickyNote } from "@/components/ui/notebook-elements";
-import { motion, useReducedMotion } from "framer-motion";
+import { SectionHeading, textLink } from "@/components/lazy/section-heading";
+import { getServices } from "@/data/services";
+import { Link } from "@/i18n/routing";
 import { useState, useMemo, useCallback } from "react";
 import { TURNSTILE_SITE_KEY, TurnstileWidget } from "@/components/turnstile-widget";
 import { useLocale, useTranslations } from "next-intl";
-import { Mail, Phone, MapPin, Github, Linkedin, Twitter, PenTool, BookOpen, Briefcase, Zap, Bot, BarChart3, Code, ShoppingBag, TrendingUp, CheckCircle2, XCircle, Rocket } from "lucide-react";
+import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
+
+/** 16px on every screen, and an edge that is easy to see. */
+const fieldClass = "border-foreground/60 text-base md:text-base";
+
+const profiles = [
+  { name: "GitHub", href: "https://github.com/bookchaowalit" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/chaowalit-greepoke-b687351a0/" },
+  { name: "Twitter", href: "https://twitter.com/bookchaowalit" },
+  { name: "Dev.to", href: "https://dev.to/bookchaowalit" },
+  { name: "Medium", href: "https://medium.com/@bookchaowalit" },
+  { name: "Upwork", href: "https://www.upwork.com/freelancers/~01bb8b7612ad1fd8bc" },
+  { name: "Fastwork", href: "https://fastwork.co/user/bookchaowalit" },
+];
 
 type ContactFormData = {
   name: string;
@@ -26,7 +37,7 @@ type ContactTouched = Partial<Record<keyof ContactFormData, boolean>>;
 export function ContactClient() {
   const t = useTranslations("contact");
   const locale = useLocale();
-  const reducedMotion = useReducedMotion();
+  const { services } = getServices(locale);
 
   const [formData, setFormData] = useState<ContactFormData>({
     name: "",
@@ -132,333 +143,193 @@ export function ContactClient() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-4xl">
-      <motion.div
-        className="text-center space-y-8 mb-12"
-        initial={reducedMotion ? false : { opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={reducedMotion ? { duration: 0 } : { duration: 0.8 }}
-      >
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={reducedMotion ? { duration: 0 } : { duration: 0.6, delay: 0.2 }}
-        >
-          <MixedTypographyTitle as="h1"
-            words={[
-              { text: t("connectWord1"), style: "cursive", size: "xl" },
-              { text: t("connectWord2"), style: "bubble", size: "xl" },
-              { text: <Rocket className="inline-block" />, style: "block", size: "lg" }
-            ]}
-            className="mb-6"
-          />
-        </motion.div>
+    <div className="w-full pb-12 pt-4">
+      <header className="max-w-2xl">
+        <h1 className="heading-depth-lg font-[family-name:var(--font-script)] text-4xl font-bold leading-tight md:text-5xl">
+          {t("title")}
+        </h1>
+        <p className="mt-3 text-lg leading-relaxed text-pretty">{t("intro")}</p>
+      </header>
 
-        <motion.div
-          className="max-w-lg mx-auto"
-          initial={reducedMotion ? false : { opacity: 0, scale: 0.9, rotate: -1 }}
-          animate={{ opacity: 1, scale: 1, rotate: 1 }}
-          transition={reducedMotion ? { duration: 0 } : { duration: 0.8, delay: 0.4, ease: "backOut" }}
-        >
-          <div className="bg-muted border border-border p-4">
-            <p className="text-foreground text-center leading-relaxed" dangerouslySetInnerHTML={{ __html: t.raw("introText") }} />
-          </div>
-        </motion.div>
-      </motion.div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Contact Form */}
-        <SketchyFrame variant="dashed" className="min-h-[600px]">
-          <div className="p-6 h-full">
-            <motion.div
-              initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={reducedMotion ? { duration: 0 } : { duration: 0.6, delay: 0.6 }}
-            >
-              <h2 className="text-xl font-[family-name:var(--font-script)] font-bold text-foreground mb-2">
-                {t("sendMessage")}
-              </h2>
-              <p className="text-sm text-muted-foreground font-[family-name:var(--font-doodle)] mb-6">
-                {t("formDescription")}
+      <div className="mt-8 grid grid-cols-1 items-start gap-12 lg:grid-cols-[5fr_4fr] lg:gap-14">
+        <section aria-labelledby="contact-form-title">
+          <SectionHeading>
+            <span id="contact-form-title">{t("sendMessage")}</span>
+          </SectionHeading>
+          <p className="mt-3 text-base text-muted-foreground">{t("formDescription")}</p>
+          <div className="mt-6">
+          {/* Status Message */}
+          {submitStatus.type && (
+            <div role="alert" aria-live="assertive" className={`mb-6 p-4 ${
+              submitStatus.type === 'success'
+                ? 'bg-muted border border-border text-foreground'
+                : 'bg-muted border border-border text-foreground'
+            }`}>
+              <p className="text-base font-medium">
+                {submitStatus.type === 'success' ? <CheckCircle2 className="w-4 h-4 inline mr-1" aria-hidden="true" /> : <XCircle className="w-4 h-4 inline mr-1" aria-hidden="true" />}
+                {submitStatus.message}
               </p>
-            </motion.div>
-            <div>
-            {/* Status Message */}
-            {submitStatus.type && (
-              <div role="alert" aria-live="assertive" className={`mb-6 p-4 ${
-                submitStatus.type === 'success'
-                  ? 'bg-muted border border-border text-foreground'
-                  : 'bg-muted border border-border text-foreground'
-              }`}>
-                <p className="text-sm font-medium">
-                  {submitStatus.type === 'success' ? <CheckCircle2 className="w-4 h-4 inline mr-1" aria-hidden="true" /> : <XCircle className="w-4 h-4 inline mr-1" aria-hidden="true" />}
-                  {submitStatus.message}
-                </p>
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="space-y-2">
-                <Label htmlFor="name">{t("name")}</Label>
-                <Input
-                  id="name"
-                  name="name"
-                  type="text"
-                  placeholder={t("namePlaceholder")}
-                  maxLength={120}
-                  value={formData.name}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  required
-                  disabled={isSubmitting}
-                  aria-invalid={!!errors.name}
-                  aria-describedby={errors.name ? 'name-error' : undefined}
-                />
-                {errors.name && <p id="name-error" className="text-xs text-destructive font-[family-name:var(--font-doodle)]" role="alert">{errors.name}</p>}
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="email">{t("email")}</Label>
-                <Input
-                  id="email"
-                  name="email"
-                  type="email"
-                  placeholder={t("emailPlaceholder")}
-                  maxLength={254}
-                  value={formData.email}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  required
-                  disabled={isSubmitting}
-                  aria-invalid={!!errors.email}
-                  aria-describedby={errors.email ? 'email-error' : undefined}
-                />
-                {errors.email && <p id="email-error" className="text-xs text-destructive font-[family-name:var(--font-doodle)]" role="alert">{errors.email}</p>}
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="subject">{t("subject")}</Label>
-                <Input
-                  id="subject"
-                  name="subject"
-                  type="text"
-                  placeholder={t("subjectPlaceholder")}
-                  maxLength={200}
-                  value={formData.subject}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  required
-                  disabled={isSubmitting}
-                  aria-invalid={!!errors.subject}
-                  aria-describedby={errors.subject ? 'subject-error' : undefined}
-                />
-                {errors.subject && <p id="subject-error" className="text-xs text-destructive font-[family-name:var(--font-doodle)]" role="alert">{errors.subject}</p>}
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="message">{t("message")}</Label>
-                <Textarea
-                  id="message"
-                  name="message"
-                  placeholder={t("messagePlaceholder")}
-                  className="min-h-32"
-                  maxLength={5000}
-                  value={formData.message}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  required
-                  disabled={isSubmitting}
-                  aria-invalid={!!errors.message}
-                  aria-describedby={errors.message ? 'message-error' : undefined}
-                />
-                {errors.message && <p id="message-error" className="text-xs text-destructive font-[family-name:var(--font-doodle)]" role="alert">{errors.message}</p>}
-              </div>
-
-              <TurnstileWidget onToken={setBotToken} resetKey={botReset} action="contact" compactWhenNarrow />
-
-              <Button type="submit" className="w-full" disabled={isSubmitting} aria-busy={isSubmitting}>
-                {isSubmitting ? (
-                  <>
-                    <div
-                      className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-primary-foreground/30 border-t-primary-foreground"
-                      aria-hidden="true"
-                    />
-                    {t("sending")}
-                  </>
-                ) : (
-                  t("sendButton")
-                )}
-              </Button>
-            </form>
             </div>
-          </div>
-        </SketchyFrame>
+          )}
 
-        {/* Contact Info */}
-        <div className="space-y-6">
-          <div className="py-8">
-            <NotebookSectionHeader title={t("contactInfo")} subtitle={t("howToReachMe")} className="mb-4" />
-            <div className="space-y-4">
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 bg-primary/10 flex items-center justify-center">
-                  <Mail className="w-4 h-4" />
-                </div>
-                <div>
-                  <p className="font-medium">{t("email")}</p>
-                  <a
-                    href="mailto:bookchaowalit.work@gmail.com"
-                    className="inline-block py-1 text-sm text-muted-foreground underline decoration-border underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    bookchaowalit.work@gmail.com
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 bg-primary/10 flex items-center justify-center">
-                  <Phone className="w-4 h-4" />
-                </div>
-                <div>
-                  <p className="font-medium">{t("phone")}</p>
-                  <a
-                    href="tel:+66654169146"
-                    className="inline-block py-1 text-sm text-muted-foreground underline decoration-border underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    +66 65-416-9146
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 bg-primary/10 flex items-center justify-center">
-                  <MapPin className="w-4 h-4" />
-                </div>
-                <div>
-                  <p className="font-medium">{t("location")}</p>
-                  <p className="text-sm text-muted-foreground">{t("locationDetails")}</p>
-                </div>
-              </div>
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="space-y-2">
+              <Label htmlFor="name">{t("name")}</Label>
+              <Input
+                id="name"
+                className={fieldClass}
+                name="name"
+                type="text"
+                placeholder={t("namePlaceholder")}
+                maxLength={120}
+                value={formData.name}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                required
+                disabled={isSubmitting}
+                aria-invalid={!!errors.name}
+                aria-describedby={errors.name ? 'name-error' : undefined}
+              />
+              {errors.name && <p id="name-error" className="text-sm text-destructive" role="alert">{errors.name}</p>}
             </div>
-          </div>
-
-          <div className="py-8">
-            <NotebookSectionHeader title={t("socialMediaFreelancePlatforms")} subtitle={t("connectHireDescription")} className="mb-4" />
-            <div className="grid grid-cols-2 gap-4">
-              <Button variant="outline" className="justify-start group" asChild>
-                <a href="https://github.com/bookchaowalit" target="_blank" rel="noopener noreferrer">
-                  <Github className="w-4 h-4 mr-2 group-hover:translate-x-0.5 transition-transform" />
-                  GitHub
-                </a>
-              </Button>
-
-              <Button variant="outline" className="justify-start group" asChild>
-                <a href="https://www.linkedin.com/in/chaowalit-greepoke-b687351a0/" target="_blank" rel="noopener noreferrer">
-                  <Linkedin className="w-4 h-4 mr-2 group-hover:translate-x-0.5 transition-transform" />
-                  LinkedIn
-                </a>
-              </Button>
-
-              <Button variant="outline" className="justify-start group" asChild>
-                <a href="https://twitter.com/bookchaowalit" target="_blank" rel="noopener noreferrer">
-                  <Twitter className="w-4 h-4 mr-2 group-hover:translate-x-0.5 transition-transform" />
-                  Twitter
-                </a>
-              </Button>
-
-              <Button variant="outline" className="justify-start group" asChild>
-                <a href="https://dev.to/bookchaowalit" target="_blank" rel="noopener noreferrer">
-                  <PenTool className="w-4 h-4 mr-2 group-hover:translate-x-0.5 transition-transform" />
-                  Dev.to
-                </a>
-              </Button>
-
-              <Button variant="outline" className="justify-start group" asChild>
-                <a href="https://medium.com/@bookchaowalit" target="_blank" rel="noopener noreferrer">
-                  <BookOpen className="w-4 h-4 mr-2 group-hover:translate-x-0.5 transition-transform" />
-                  Medium
-                </a>
-              </Button>
-
-              <Button variant="outline" className="justify-start group" asChild>
-                <a href="https://www.upwork.com/freelancers/~01bb8b7612ad1fd8bc" target="_blank" rel="noopener noreferrer">
-                  <Briefcase className="w-4 h-4 mr-2 group-hover:translate-x-0.5 transition-transform" />
-                  Upwork
-                </a>
-              </Button>
-
-              <Button variant="outline" className="justify-start group" asChild>
-                <a href="https://fastwork.co/user/bookchaowalit" target="_blank" rel="noopener noreferrer">
-                  <Zap className="w-4 h-4 mr-2 group-hover:translate-x-0.5 transition-transform" />
-                  Fastwork
-                </a>
-              </Button>
-            </div>
-          </div>
-
-          <StickyNote rotation={-1}>
-            <h3 className="font-bold font-[family-name:var(--font-doodle)] mb-2">{t("whatICanHelp")}</h3>
-            <div className="space-y-3">
-              <div className="flex items-start space-x-2">
-                <Badge variant="secondary"><Bot className="w-3 h-3" /></Badge>
-                <div>
-                  <p className="text-sm">{t("helpAi")}</p>
-                  <p className="text-xs text-muted-foreground">{t("helpAiDesc")}</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-2">
-                <Badge variant="secondary"><BarChart3 className="w-3 h-3" /></Badge>
-                <div>
-                  <p className="text-sm">{t("helpSeo")}</p>
-                  <p className="text-xs text-muted-foreground">{t("helpSeoDesc")}</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-2">
-                <Badge variant="secondary"><Code className="w-3 h-3" /></Badge>
-                <div>
-                  <p className="text-sm">{t("helpFullStack")}</p>
-                  <p className="text-xs text-muted-foreground">{t("helpFullStackDesc")}</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-2">
-                <Badge variant="secondary"><ShoppingBag className="w-3 h-3" /></Badge>
-                <div>
-                  <p className="text-sm">{t("helpShopify")}</p>
-                  <p className="text-xs text-muted-foreground">{t("helpShopifyDesc")}</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-2">
-                <Badge variant="secondary"><TrendingUp className="w-3 h-3" /></Badge>
-                <div>
-                  <p className="text-sm">{t("helpData")}</p>
-                  <p className="text-xs text-muted-foreground">{t("helpDataDesc")}</p>
-                </div>
-              </div>
-            </div>
-          </StickyNote>
-
-          <div className="py-8">
-            <NotebookSectionHeader title={t("responseTime")} subtitle={t("whenToExpectReply")} className="mb-4" />
-            <p className="text-sm text-muted-foreground">
-              {t("responseDescription")}
-            </p>
-
-            <Separator className="my-4" />
 
             <div className="space-y-2">
-              <div className="flex justify-between items-center">
-                <span className="text-sm">{t("generalInquiries")}</span>
-                <Badge variant="outline">{t("timeGeneral")}</Badge>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm">{t("projectDiscussions")}</span>
-                <Badge variant="outline">{t("timeProjects")}</Badge>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm">{t("urgentMatters")}</span>
-                <Badge variant="outline">{t("timeUrgent")}</Badge>
-              </div>
+              <Label htmlFor="email">{t("email")}</Label>
+              <Input
+                id="email"
+                className={fieldClass}
+                name="email"
+                type="email"
+                placeholder={t("emailPlaceholder")}
+                maxLength={254}
+                value={formData.email}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                required
+                disabled={isSubmitting}
+                aria-invalid={!!errors.email}
+                aria-describedby={errors.email ? 'email-error' : undefined}
+              />
+              {errors.email && <p id="email-error" className="text-sm text-destructive" role="alert">{errors.email}</p>}
             </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="subject">{t("subject")}</Label>
+              <Input
+                id="subject"
+                className={fieldClass}
+                name="subject"
+                type="text"
+                placeholder={t("subjectPlaceholder")}
+                maxLength={200}
+                value={formData.subject}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                required
+                disabled={isSubmitting}
+                aria-invalid={!!errors.subject}
+                aria-describedby={errors.subject ? 'subject-error' : undefined}
+              />
+              {errors.subject && <p id="subject-error" className="text-sm text-destructive" role="alert">{errors.subject}</p>}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="message">{t("message")}</Label>
+              <Textarea
+                id="message"
+                name="message"
+                placeholder={t("messagePlaceholder")}
+                className={`min-h-32 ${fieldClass}`}
+                maxLength={5000}
+                value={formData.message}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                required
+                disabled={isSubmitting}
+                aria-invalid={!!errors.message}
+                aria-describedby={errors.message ? 'message-error' : undefined}
+              />
+              {errors.message && <p id="message-error" className="text-sm text-destructive" role="alert">{errors.message}</p>}
+            </div>
+
+            <TurnstileWidget onToken={setBotToken} resetKey={botReset} action="contact" compactWhenNarrow />
+
+            <Button type="submit" className="h-12 w-full text-base" disabled={isSubmitting} aria-busy={isSubmitting}>
+              {isSubmitting ? (
+                <>
+                  <div
+                    className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-primary-foreground/30 border-t-primary-foreground"
+                    aria-hidden="true"
+                  />
+                  {t("sending")}
+                </>
+              ) : (
+                t("sendButton")
+              )}
+            </Button>
+          </form>
           </div>
+        </section>
+
+        <div className="space-y-10">
+          <section aria-labelledby="contact-info-title">
+            <SectionHeading>
+              <span id="contact-info-title">{t("contactInfo")}</span>
+            </SectionHeading>
+            <dl className="mt-3 text-base">
+              <div className="flex flex-col min-[360px]:flex-row min-[360px]:items-center min-[360px]:gap-x-3">
+                <dt className="w-16 shrink-0 text-sm text-muted-foreground">{t("email")}</dt>
+                <dd>
+                  <a href="mailto:bookchaowalit.work@gmail.com" className={textLink}>
+                    bookchaowalit.work@gmail.com
+                  </a>
+                </dd>
+              </div>
+              <div className="flex flex-col min-[360px]:flex-row min-[360px]:items-center min-[360px]:gap-x-3">
+                <dt className="w-16 shrink-0 text-sm text-muted-foreground">{t("phone")}</dt>
+                <dd>
+                  <a href="tel:+66654169146" className={textLink}>
+                    +66 65-416-9146
+                  </a>
+                </dd>
+              </div>
+              <div className="flex min-h-11 flex-col min-[360px]:flex-row min-[360px]:items-center min-[360px]:gap-x-3">
+                <dt className="w-16 shrink-0 text-sm text-muted-foreground">{t("location")}</dt>
+                <dd>{t("locationDetails")}</dd>
+              </div>
+            </dl>
+          </section>
+
+          {/* The names come from the services page, so this list never offers something that is not sold there. */}
+          <section aria-labelledby="contact-help-title">
+            <SectionHeading>
+              <span id="contact-help-title">{t("whatICanHelp")}</span>
+            </SectionHeading>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-base">
+              {services.map((service) => (
+                <li key={service.id}>{service.name}</li>
+              ))}
+            </ul>
+            <Link href="/services" className={`mt-2 ${textLink}`}>
+              {t("seeServices")}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </section>
+
+          <section aria-labelledby="contact-profiles-title">
+            <SectionHeading>
+              <span id="contact-profiles-title">{t("elsewhere")}</span>
+            </SectionHeading>
+            <ul className="mt-3 flex flex-wrap gap-x-6">
+              {profiles.map((profile) => (
+                <li key={profile.name}>
+                  <a href={profile.href} target="_blank" rel="noopener noreferrer" className={textLink}>
+                    {profile.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </div>
     </div>
