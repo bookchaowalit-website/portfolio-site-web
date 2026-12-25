@@ -633,7 +633,7 @@
     {
      "id": "ai-machine-learning/generative-media",
      "name": "Generative media",
-     "level": 5,
+     "level": 4,
      "works": [
       "local-media-ai"
      ],
@@ -1403,13 +1403,13 @@
    "id": "multimedia-processing",
    "name": "Audio, Video and Image Processing",
    "name_th": "ประมวลผลเสียง วิดีโอ และภาพ",
-   "level": 5,
+   "level": 4,
    "proven": 3,
    "subdomains": [
     {
      "id": "multimedia-processing/audio-dsp",
      "name": "Audio signal processing",
-     "level": 5,
+     "level": 4,
      "works": [
       "local-media-ai",
       "audio-mastering"
@@ -1419,7 +1419,7 @@
     {
      "id": "multimedia-processing/video-pipelines",
      "name": "Video pipelines",
-     "level": 5,
+     "level": 4,
      "works": [
       "local-media-ai",
       "content-production"
@@ -1429,7 +1429,7 @@
     {
      "id": "multimedia-processing/image-print",
      "name": "Image and print",
-     "level": 5,
+     "level": 4,
      "works": [
       "local-media-ai"
      ],
@@ -1898,8 +1898,8 @@
   {
    "id": "local-media-ai",
    "name": "Local AI media studio",
-   "level": 5,
-   "status": "Production",
+   "level": 4,
+   "status": "Verified Portfolio",
    "fields": [
     "ai-machine-learning/generative-media",
     "ai-machine-learning/speech-audio",
