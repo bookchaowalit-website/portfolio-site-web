@@ -3,6 +3,7 @@
     "home": "หน้าแรก",
     "about": "ประวัติส่วนตัว",
     "services": "บริการ",
+    "technology": "เทคโนโลยี",
     "projects": "ผลงาน",
     "mobile": "มือถือ",
     "portfolio": "ผลงานทั้งหมด",
@@ -359,6 +360,7 @@
     "featuredOfTotal": "· {featured} จาก {total} โครงการ",
     "otherProjectsCount": "โครงการอื่น {count} รายการ (ไม่นับผลงานแนะนำ)",
     "homeFeaturedCounts": "แสดงผลงานเด่น {featured} ชิ้น หน้ารวมมีอีก {other} รายการ รวมทั้งหมด {total} รายการ",
+    "technologyLink": "ดูผลงานตามเทคโนโลยี พร้อมระดับของแต่ละชิ้น",
     "designSystemLink": "เว็บเหล่านี้สร้างอย่างไร: shell กลางห้าแบบ"
   },
   "projectDetail": {

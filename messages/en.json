@@ -3,6 +3,7 @@
     "home": "Home",
     "about": "About",
     "services": "Services",
+    "technology": "Technology",
     "projects": "Projects",
     "mobile": "Mobile",
     "portfolio": "Portfolio",
@@ -359,6 +360,7 @@
     "featuredOfTotal": "· {featured} of {total} projects",
     "otherProjectsCount": "{count, plural, one {# other project} other {# other projects}} (featured not counted)",
     "homeFeaturedCounts": "Showing {featured} featured projects. The full list has {other} more, {total} in all.",
+    "technologyLink": "Work by technology, with the level of each piece",
     "designSystemLink": "How these sites are built: five shared shells"
   },
   "projectDetail": {

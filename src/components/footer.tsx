@@ -73,6 +73,15 @@ export function Footer() {
               </motion.div>
               <motion.div whileHover={hoverSecondary}>
                 <Link
+                  href="/technology"
+                  className="inline-block py-1 text-muted-foreground hover:text-primary font-[family-name:var(--font-doodle)] text-lg transition-colors duration-200"
+                  style={{ transform: `rotate(-0.5deg)` }}
+                >
+                  {tNav("technology")}
+                </Link>
+              </motion.div>
+              <motion.div whileHover={hoverSecondary}>
+                <Link
                   href="/blog"
                   className="inline-block py-1 text-muted-foreground hover:text-primary font-[family-name:var(--font-doodle)] text-lg transition-colors duration-200"
                   style={{ transform: `rotate(-1deg)` }}
