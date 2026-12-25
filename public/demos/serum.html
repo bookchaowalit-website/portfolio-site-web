@@ -28,6 +28,7 @@ header .intro{display:grid;gap:10px;padding:12px 0 24px}
 button{font:inherit;color:inherit;min-height:44px;padding:8px 18px;border:1px solid var(--mark);background:transparent;border-radius:4px;cursor:pointer}
 button:hover{background:color-mix(in srgb,var(--mark) 12%,transparent)}
 button[aria-pressed=true]{background:var(--mark);color:var(--on)}
+@media(forced-colors:active){button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-5px}}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
 .view{margin:0;height:min(68vh,650px);display:flex;justify-content:center;align-items:flex-start}
@@ -47,28 +48,28 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:4px;b
 <body>
 <div class="wrap">
 <header>
-  <div class="top"><a href="/projects" data-t="back"></a><button type="button" id="lang"></button></div>
-  <div class="intro"><h1 data-t="title"></h1><p data-t="lead"></p></div>
+  <div class="top"><a href="/projects" data-t="back">Back to projects</a><button type="button" id="lang" lang="th">ภาษาไทย</button></div>
+  <div class="intro"><h1 data-t="title">One 3D scene, swapped part by part</h1><p data-t="lead">Choose a bottle, a light and a frame. The list shows which parts changed and which stayed the same. The face oil is made up for this demo; it is not a real product or a client's.</p></div>
 </header>
 <main>
   <div class="stage">
-    <figure class="view"><img id="shot" src="/demos/serum/olive-day.webp" width="1600" height="900" alt=""></figure>
+    <figure class="view"><img id="shot" src="/demos/serum/olive-day.webp" width="1600" height="900" alt="3D render of a made-up olive leaf face oil on stone steps with an olive branch, in daylight, wide frame"></figure>
     <div>
-      <fieldset><legend data-t="product"></legend><div class="row">
-        <button type="button" data-k="product" data-v="olive"></button><button type="button" data-k="product" data-v="rose"></button></div></fieldset>
-      <fieldset><legend data-t="light"></legend><div class="row">
-        <button type="button" data-k="light" data-v="day"></button><button type="button" data-k="light" data-v="evening"></button></div></fieldset>
-      <fieldset><legend data-t="frame"></legend><div class="row">
-        <button type="button" data-k="frame" data-v="wide"></button><button type="button" data-k="frame" data-v="tall"></button></div></fieldset>
+      <fieldset><legend data-t="product">Product</legend><div class="row">
+        <button type="button" data-k="product" data-v="olive" aria-pressed="true">Olive leaf</button><button type="button" data-k="product" data-v="rose" aria-pressed="false">Wild rose</button></div></fieldset>
+      <fieldset><legend data-t="light">Light</legend><div class="row">
+        <button type="button" data-k="light" data-v="day" aria-pressed="true">Day</button><button type="button" data-k="light" data-v="evening" aria-pressed="false">Evening</button></div></fieldset>
+      <fieldset><legend data-t="frame">Frame</legend><div class="row">
+        <button type="button" data-k="frame" data-v="wide" aria-pressed="true">16:9</button><button type="button" data-k="frame" data-v="tall" aria-pressed="false">9:16</button></div></fieldset>
       <p id="count" role="status" style="margin:0 0 8px"></p>
       <ul class="parts" id="parts"></ul>
     </div>
   </div>
   <section class="sec">
-    <h2 data-t="clip"></h2><p class="mute" data-t="clipText"></p>
-    <video id="clip" controls muted loop playsinline preload="none" width="1280" height="720"></video>
+    <h2 data-t="clip">The same scene as a clip</h2><p class="mute" data-t="clipText">Two camera moves, six seconds, no sound. It follows the product chosen above.</p>
+    <video id="clip" controls muted loop playsinline preload="none" poster="/demos/serum/olive-poster.webp" src="/demos/serum/olive.mp4" width="1280" height="720"></video>
   </section>
-  <section class="made"><h2 data-t="how"></h2><p data-t="how1"></p><p data-t="how2"></p></section>
+  <section class="made"><h2 data-t="how">How it was made</h2><p data-t="how1">The bottle, label, stones and branch were modelled by a script in Blender, each saved as its own file. A plain text file says which parts, lights and camera each shot uses, and only the shots that use a changed part are rendered again.</p><p data-t="how2">The wide scene can go to an editor as Blender files, USD, layered EXR stills and a timeline, so an artist can keep working on it. Rendered on one RTX 3050 graphics card: 10 to 14 seconds a picture, 10 to 15 minutes for a 3-second shot.</p></section>
 </main>
 </div>
 <script>
@@ -94,7 +95,7 @@ how2:"ฉากแนวนอนส่งต่อเป็นไฟล์ Blen
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const s={product:"olive",light:"day",frame:"wide"};
 let lang=/^th/i.test(navigator.language)?"th":"en",clip="";
-const asked=new URLSearchParams(location.search).get("lang");if(asked in T)lang=asked;
+const asked=new URLSearchParams(location.search).get("lang");if(Object.hasOwn(T,asked))lang=asked;
 function draw(){
   const t=T[lang],r=document.documentElement;
   r.lang=lang;r.dataset.product=s.product;document.title=t.doc;

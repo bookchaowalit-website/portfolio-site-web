@@ -131,7 +131,7 @@ export function ProjectDetailClient({ project, relatedBlogPosts = [] }: { projec
             src={screenshotUrl}
             alt={`${project.name} live preview`}
             fill
-            className={`w-full h-full object-cover ${project.previewImage ? "object-center" : "object-top"}`}
+            className={`w-full h-full object-cover ${project.previewImage ? "object-[50%_30%]" : "object-top"}`}
             priority
             decoding="async"
             sizes="100vw"
