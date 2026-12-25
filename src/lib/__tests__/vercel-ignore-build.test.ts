@@ -66,13 +66,10 @@ test("builds when a site file moves into a folder the site does not use", (t) =>
   assert.equal(run({ VERCEL_GIT_PREVIOUS_SHA: first, VERCEL_GIT_COMMIT_REF: "main" }), BUILD);
 });
 
-test("compares the first deployment of a branch with main", (t) => {
-  const { git, commit, run } = repo(t);
-  git("switch", "-q", "-c", "work");
-  commit("docs/a.md");
-  assert.equal(run({ VERCEL_GIT_COMMIT_REF: "work" }), SKIP);
-  commit("src/app/page.tsx");
-  assert.equal(run({ VERCEL_GIT_COMMIT_REF: "work" }), BUILD);
+test("Vercel deploys main and the preview/ branches, no other", () => {
+  const { git, ignoreCommand } = JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf8"));
+  assert.deepEqual(git.deploymentEnabled, { "**": false, main: true, "preview/**": true });
+  assert.equal(ignoreCommand, "bash scripts/vercel-ignore-build.sh");
 });
 
 test("builds an empty commit, also on top of a skipped one", (t) => {
@@ -87,9 +84,8 @@ test("builds whenever it cannot be sure", (t) => {
   const { commit, run, first } = repo(t);
   const docs = commit("docs/a.md");
   const main = { VERCEL_GIT_COMMIT_REF: "main" };
-  assert.equal(run(main), BUILD, "main without an earlier deployment");
+  assert.equal(run(main), BUILD, "a branch without an earlier deployment");
   assert.equal(run({ ...main, VERCEL_GIT_PREVIOUS_SHA: "0".repeat(39) + "1" }), BUILD, "unknown commit");
   assert.equal(run({ ...main, VERCEL_GIT_PREVIOUS_SHA: docs }), BUILD, "the same commit again");
   assert.equal(run({ ...main, VERCEL_GIT_PREVIOUS_SHA: first, FORCE_BUILD: "1" }), BUILD, "FORCE_BUILD");
-  assert.equal(run({ VERCEL_GIT_COMMIT_REF: "work", VERCEL_GIT_REPO_SLUG: "missing" }), BUILD, "main cannot be read");
 });
