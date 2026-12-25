@@ -657,6 +657,12 @@ The site uses Tailwind CSS v4 with CSS custom properties defined in `src/app/glo
 3. Add environment variables in Project Settings → Environment Variables
 4. Deploy — auto-deploys on every push to `main`
 
+### Skipped builds
+
+`vercel.json` runs `scripts/vercel-ignore-build.sh` before each build. A push that changes only docs, specs, tests,
+stories or CI files is not built, because the site would come out the same; the live site stays on the last build.
+To build anyway, push an empty commit on top of a deployed one, or set `FORCE_BUILD=1` in the project's variables.
+
 ### Environment Variables on Vercel
 
 Add all variables from `.env.example` in the Vercel dashboard. Mark `GITHUB_TOKEN` and `RESEND_API_KEY` as sensitive.
