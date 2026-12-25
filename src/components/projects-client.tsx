@@ -448,7 +448,14 @@ export function ProjectsClient({
             )}
           </p>
           {activeDomain === "all" && (
-            <p>
+            <p className="flex flex-wrap justify-center gap-x-6">
+              <Link
+                href="/technology"
+                className="inline-flex min-h-11 items-center gap-1 text-sm font-medium underline underline-offset-4 hover:text-foreground/80"
+              >
+                {t("technologyLink")}
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
               <Link
                 href="/projects/design-system"
                 className="inline-flex min-h-11 items-center gap-1 text-sm font-medium underline underline-offset-4 hover:text-foreground/80"
