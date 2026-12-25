@@ -28,7 +28,7 @@ header .intro{display:grid;gap:10px;padding:12px 0 24px}
 button{font:inherit;color:inherit;min-height:44px;padding:8px 18px;border:1px solid var(--mark);background:transparent;border-radius:4px;cursor:pointer}
 button:hover{background:color-mix(in srgb,var(--mark) 12%,transparent)}
 button[aria-pressed=true]{background:var(--mark);color:var(--on)}
-@media(forced-colors:active){button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-5px}}
+@media(forced-colors:active){button[aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
 .view{margin:0;height:min(68vh,650px);display:flex;justify-content:center;align-items:flex-start}
@@ -95,7 +95,7 @@ how2:"ฉากแนวนอนส่งต่อเป็นไฟล์ Blen
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const s={product:"olive",light:"day",frame:"wide"};
 let lang=/^th/i.test(navigator.language)?"th":"en",clip="";
-const asked=new URLSearchParams(location.search).get("lang");if(Object.hasOwn(T,asked))lang=asked;
+const asked=new URLSearchParams(location.search).get("lang");if(asked==="en"||asked==="th")lang=asked;
 function draw(){
   const t=T[lang],r=document.documentElement;
   r.lang=lang;r.dataset.product=s.product;document.title=t.doc;
