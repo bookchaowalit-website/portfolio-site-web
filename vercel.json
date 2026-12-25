@@ -1,9 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "ignoreCommand": "bash scripts/vercel-ignore-build.sh",
   "git": {
     "deploymentEnabled": {
-      "autopilot/*": false,
-      "feat/storybook": false
+      "**": false,
+      "main": true,
+      "preview/**": true
     }
   }
 }
