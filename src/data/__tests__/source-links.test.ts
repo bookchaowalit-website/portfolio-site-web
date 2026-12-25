@@ -59,13 +59,14 @@ describe("card source links", () => {
 });
 
 describe("card demo links", () => {
-  const OWN_HOST = /(^|\.)bookchaowalit\.com$/;
+  // Our own Vercel projects without a bookchaowalit.com address; each one's README names it.
+  const OWN_HOST = /(^|\.)bookchaowalit\.com$|^(polyglot-benchmark-lab|cloud-benchmark-lab|devtools-vr-starter)\.vercel\.app$/;
 
   it("only links a demo on a host we own; anything else is marked unavailable", () => {
     for (const project of allProjects) {
       if (project.demoUnavailable) continue;
       const host = new URL(project.url).hostname;
-      assert.match(host, OWN_HOST, `${project.slug} links ${project.url}, which is not a bookchaowalit.com deployment`);
+      assert.match(host, OWN_HOST, `${project.slug} links ${project.url}, which is not a deployment of ours`);
     }
   });
 

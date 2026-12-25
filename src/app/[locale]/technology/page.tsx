@@ -13,6 +13,19 @@ const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://bookchaowalit.com";
 const linkClass =
   "inline-flex min-h-11 items-center gap-1.5 font-medium underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
+/** A name with its Thai words marked as Thai, so that the English page is read out right. */
+function Name({ text }: { text: string }) {
+  return text.split(/([\u0E00-\u0E7F]+)/).map((part, i) =>
+    i % 2 ? (
+      <span key={i} lang="th">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const { title: name, description } = getTechnology(locale, portfolio);
@@ -74,7 +87,7 @@ export default async function TechnologyPage({ params }: Props) {
                 <ArrowRight className="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden="true" />
                 <span className="flex flex-1 flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
                   <span>
-                    <span className="font-semibold">{field.name}</span>
+                    <span className="block font-semibold leading-relaxed">{field.name}</span>
                     {field.otherName && <span className="block text-sm text-muted-foreground">{field.otherName}</span>}
                   </span>
                   <span className="shrink-0 text-sm text-muted-foreground">
@@ -93,7 +106,7 @@ export default async function TechnologyPage({ params }: Props) {
                           href={`#${work.id}`}
                           className="py-1 underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
-                          {work.name}
+                          <Name text={work.name} />
                         </a>
                       ))}
                     </dd>
@@ -126,7 +139,9 @@ export default async function TechnologyPage({ params }: Props) {
             <ul className="mt-4 grid gap-px border border-border bg-border md:grid-cols-2 md:[&>li:last-child:nth-child(odd)]:col-span-2">
               {group.works.map((work) => (
                 <li key={work.id} id={work.id} className="flex scroll-mt-24 flex-col bg-background p-5 target:bg-secondary">
-                  <h4 className="font-semibold">{work.name}</h4>
+                  <h4 className="font-semibold leading-relaxed">
+                    <Name text={work.name} />
+                  </h4>
                   <p className="mt-1 text-sm">{work.solution}</p>
                   <p className="mt-2 text-sm text-muted-foreground">
                     {c.limit}: {work.limit}

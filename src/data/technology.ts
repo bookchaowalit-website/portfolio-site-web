@@ -1,3 +1,4 @@
+import { allProjects } from "./app-projects.ts";
 import { th } from "./technology-th.ts";
 
 /** One work of the technology portfolio, as the registry publishes it (technology-portfolio.json). */
@@ -17,6 +18,9 @@ export type Work = {
 type Subdomain = { id: string; name: string; level: number; works: string[] };
 type Field = { id: string; name: string; name_th: string; level: number; proven: number; subdomains: Subdomain[] };
 export type Portfolio = { measured_at: string; fields: Field[]; works: Work[] };
+
+/** A work without a case study link in the data uses the project of the same name, if there is one. */
+const slugs = new Set(allProjects.map((p) => p.slug));
 
 /** From this level a work is usable and has tests. */
 export const PROVEN = 3;
@@ -97,7 +101,7 @@ export function getTechnology(locale: string, data: Portfolio) {
       solution: thai ? (th[w.id]?.[0] ?? w.solution) : w.solution,
       limit: thai ? (th[w.id]?.[1] ?? w.limits[0]) : w.limits[0],
       demo: w.demo,
-      caseStudy: w.case_study?.split("/en/projects/")[1] ?? null,
+      caseStudy: w.case_study?.split("/en/projects/")[1] ?? (slugs.has(w.id) ? w.id : null),
       source: w.source,
     }));
   const names = new Map(works.map((w) => [w.id, w.name]));
