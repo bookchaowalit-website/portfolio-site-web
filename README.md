@@ -655,7 +655,7 @@ The site uses Tailwind CSS v4 with CSS custom properties defined in `src/app/glo
 1. Push code to GitHub
 2. Import repository on [Vercel](https://vercel.com)
 3. Add environment variables in Project Settings → Environment Variables
-4. Deploy — auto-deploys on every push to `main`
+4. Deploy — auto-deploys on every push to `main` that changes the site (see Skipped builds)
 
 ### Skipped builds
 
