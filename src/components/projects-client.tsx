@@ -85,7 +85,7 @@ function ProjectCard({
   const [screenshotError, setScreenshotError] = useState(false);
   const favicon = getFaviconUrl(project.url);
   const demoState = projectDemoState(project);
-  const screenshotUrl = `/api/screenshot?url=${encodeURIComponent(project.url)}`;
+  const screenshotUrl = project.previewImage ?? `/api/screenshot?url=${encodeURIComponent(project.url)}`;
 
   // Generate a unique gray tone from the project name for the placeholder
   const lightness = 0.80 + (project.name.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0) % 10) * 0.015;
