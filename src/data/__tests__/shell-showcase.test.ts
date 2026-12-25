@@ -144,10 +144,12 @@ describe("featured cards", () => {
       assert.equal(counts.total, allProjects.length);
     }
     assert.ok(getCatalogFeaturedProjects().length <= CATALOG_FEATURED_LIMIT);
-    // The home cards lead the /projects Featured block, so nothing featured is missing from the full list.
+    // The home cards that have a picture and an open demo lead the /projects Featured block, in the same order.
+    const lead = getHomeFeaturedProjects().filter((project) => project.previewImage && publicDemoUrl(project));
+    assert.ok(lead.length > 0);
     assert.deepEqual(
-      getCatalogFeaturedProjects().slice(0, HOME_FEATURED_LIMIT).map((project) => project.slug),
-      getHomeFeaturedProjects().map((project) => project.slug),
+      getCatalogFeaturedProjects().slice(0, lead.length).map((project) => project.slug),
+      lead.map((project) => project.slug),
     );
   });
 

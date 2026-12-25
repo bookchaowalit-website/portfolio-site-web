@@ -7,7 +7,7 @@ export const contentType = "image/png";
 const content: Record<string, { title: string; subtitle: string; tags: string[]; url: string }> = {
   en: {
     title: "Get in Touch",
-    subtitle: "AI & Full-Stack Development Projects — Quick response within 24-48 hours",
+    subtitle: "AI & Full-Stack Development Projects — Reply within 24-48 hours",
     tags: ["Hire Developer", "AI Projects", "Consulting", "Collaboration"],
     url: "bookchaowalit.com/en/contact",
   },

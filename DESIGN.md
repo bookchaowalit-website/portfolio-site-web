@@ -13,6 +13,20 @@
 
 ---
 
+## Projects and Contact pages
+
+Section headings and links from `components/lazy/section-heading.tsx`, body text 16px and up,
+14px only for labels, no tilted boxes.
+
+- **Projects, order**: works with a real picture and a demo first, then other demos, then work without a demo, then
+  offline, then retired (`lib/project-catalog.ts`). Pictures are stored in `public/images/projects/`, 1320 x 825.
+- **Projects, list**: one link per card (the name), one text, a label and the demo when it opens. 18 cards, then "Show
+  more"; the rest stays in the HTML as links.
+- **Numbers**: count only what helps to choose (how many demos open). Never show a row of totals or a zero.
+- **Contact**: one reply time, 24-48 hours Bangkok time, everywhere. The list of help comes from `data/services.ts`.
+
+---
+
 ## Color Tokens
 
 Base tokens use achromatic OKLCH values. Light and dark mode supported; semantic destructive status may retain red.

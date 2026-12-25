@@ -11,10 +11,11 @@ import {
   type ProjectDomain,
 } from "@/data/project-domains";
 import { problemLaneOrder, type ProblemLane } from "@/data/app-projects";
+import { parseProjectShow } from "@/lib/project-catalog";
 
 type Props = {
   params: Promise<{ locale: string; domain: string }>;
-  searchParams: Promise<{ page?: string | string[]; q?: string | string[]; focus?: string | string[] }>;
+  searchParams: Promise<{ page?: string | string[]; q?: string | string[]; focus?: string | string[]; show?: string | string[] }>;
 };
 
 function firstQueryValue(value: string | string[] | undefined): string | undefined {
@@ -98,6 +99,7 @@ export default async function ProjectDomainPage({ params, searchParams }: Props)
       <ProjectsClient
         initialDomain={canonicalDomain}
         initialLane={parseLane(query.focus)}
+        initialShow={parseProjectShow(firstQueryValue(query.show))}
         initialPage={parsePage(query.page)}
         initialSearch={firstQueryValue(query.q)}
       />
