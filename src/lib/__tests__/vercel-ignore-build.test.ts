@@ -75,6 +75,14 @@ test("compares the first deployment of a branch with main", (t) => {
   assert.equal(run({ VERCEL_GIT_COMMIT_REF: "work" }), BUILD);
 });
 
+test("builds an empty commit, also on top of a skipped one", (t) => {
+  const { commit, run, first } = repo(t);
+  commit("docs/a.md");
+  assert.equal(run({ VERCEL_GIT_PREVIOUS_SHA: first, VERCEL_GIT_COMMIT_REF: "main" }), SKIP);
+  commit();
+  assert.equal(run({ VERCEL_GIT_PREVIOUS_SHA: first, VERCEL_GIT_COMMIT_REF: "main" }), BUILD);
+});
+
 test("builds whenever it cannot be sure", (t) => {
   const { commit, run, first } = repo(t);
   const docs = commit("docs/a.md");

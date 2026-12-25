@@ -9,6 +9,7 @@ export GIT_TERMINAL_PROMPT=0
 build() { echo "Build: $1"; exit 1; }
 
 [ "${FORCE_BUILD:-}" = "1" ] && build "FORCE_BUILD is set"
+git diff --quiet HEAD^ HEAD 2>/dev/null && build "an empty commit asks for a new build"
 
 remote="https://github.com/${VERCEL_GIT_REPO_OWNER:-}/${VERCEL_GIT_REPO_SLUG:-}.git"
 base="${VERCEL_GIT_PREVIOUS_SHA:-}"
@@ -25,8 +26,7 @@ else
 fi
 
 changed="$(git diff --name-only --no-renames "$base" HEAD)" || build "the changes cannot be read"
-# The same files again is somebody asking for a new build (a redeploy, an empty commit).
-[ -n "$changed" ] || build "no file changed: a rebuild was asked for"
+[ -n "$changed" ] || build "a redeploy of the same files asks for a new build"
 
 while IFS= read -r file; do
   case "$file" in

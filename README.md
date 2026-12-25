@@ -661,7 +661,7 @@ The site uses Tailwind CSS v4 with CSS custom properties defined in `src/app/glo
 
 `vercel.json` runs `scripts/vercel-ignore-build.sh` before each build. A push that changes only docs, specs, tests,
 stories or CI files is not built, because the site would come out the same; the live site stays on the last build.
-To build anyway, push an empty commit on top of a deployed one, or set `FORCE_BUILD=1` in the project's variables.
+To build anyway, push an empty commit or set `FORCE_BUILD=1` in the project's variables.
 
 ### Environment Variables on Vercel
 
