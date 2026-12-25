@@ -17,9 +17,15 @@ const cards: Card[] = source.products;
 
 const words = ({ description, promise, problem, ...caseStudy }: Text): ProjectText => ({ description, promise, problem, caseStudy });
 
+/** "Suanklang (ส่วนกลาง)": the site shows one name in both languages, so the Thai one leads the Thai description. */
+const names = (card: Card) => {
+  const [, name, thai] = /^(.*?)\s*\((.*)\)$/.exec(card.name) ?? [undefined, card.name, ""];
+  return { name, thai };
+};
+
 export const productEntries: Omit<AppProject, "githubUrl" | "sourceUnavailable">[] = cards.map((card, index) => ({
   slug: card.slug,
-  name: card.name,
+  name: names(card).name,
   category: card.category as ProjectCategory,
   problemLane: card.problemLane as ProblemLane,
   evidenceLevel: card.evidenceLevel as EvidenceLevel,
@@ -34,4 +40,8 @@ export const productEntries: Omit<AppProject, "githubUrl" | "sourceUnavailable">
   ...words(card.en),
 }));
 
-export const productTextTh: Record<string, ProjectText> = Object.fromEntries(cards.map((card) => [card.slug, words(card.th)]));
+export const productTextTh: Record<string, ProjectText> = Object.fromEntries(cards.map((card) => {
+  const text = words(card.th);
+  const { thai } = names(card);
+  return [card.slug, thai ? { ...text, description: `${thai}: ${text.description}` } : text];
+}));
