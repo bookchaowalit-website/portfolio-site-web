@@ -82,7 +82,7 @@ export function ProjectDetailClient({ project, relatedBlogPosts = [] }: { projec
   const status = statusConfig[project.status];
   const domains = getProjectDomains(project).map((domain) => tProjects(projectDomainMeta[domain].labelKey));
   const primaryDomain = getProjectDomains(project)[0] ?? "book-dev";
-  const screenshotUrl = `/api/screenshot?url=${encodeURIComponent(project.url)}`;
+  const screenshotUrl = project.previewImage ?? `/api/screenshot?url=${encodeURIComponent(project.url)}`;
 
   // Prev/next navigation within the same workspace
   const domainProjects = allProjects.filter(
@@ -131,7 +131,7 @@ export function ProjectDetailClient({ project, relatedBlogPosts = [] }: { projec
             src={screenshotUrl}
             alt={`${project.name} live preview`}
             fill
-            className="w-full h-full object-cover object-top"
+            className={`w-full h-full object-cover ${project.previewImage ? "object-center" : "object-top"}`}
             priority
             decoding="async"
             sizes="100vw"
