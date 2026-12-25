@@ -25,6 +25,7 @@ export const routing = defineRouting({
     '/blog': '/blog',
     '/blog/[slug]': '/blog/[slug]',
     '/blog/tags/[tag]': '/blog/tags/[tag]',
+    '/services': '/services',
     '/contact': '/contact',
     '/atlas': '/atlas',
     '/privacy': '/privacy',

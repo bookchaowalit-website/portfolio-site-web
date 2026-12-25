@@ -39,6 +39,7 @@ export function Navigation() {
   const navItems: { name: string; href: RouteHref; key: string }[] = [
     { name: t('home'), href: "/", key: "home" },
     { name: t('projects'), href: "/projects", key: "projects" },
+    { name: t('services'), href: "/services", key: "services" },
     { name: t('about'), href: "/about", key: "about" },
     { name: t('blog'), href: "/blog", key: "blog" },
     { name: t('contact'), href: "/contact", key: "contact" },
@@ -98,8 +99,8 @@ export function Navigation() {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div id="mobile-navigation" className="lg:hidden border-t bg-background">
-            <div className="px-4 py-2 space-y-1">
+          <div id="mobile-navigation" className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t bg-background lg:hidden">
+            <div className="grid gap-1 px-4 py-2 min-[480px]:grid-cols-2">
               {navItems.map((item) => (
                 <Link
                   key={item.key}
