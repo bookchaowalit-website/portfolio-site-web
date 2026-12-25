@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import {
@@ -15,8 +16,8 @@ import {
 
 describe("portfolio catalog integrity", () => {
   it("keeps the current catalog count and status breakdown explicit", () => {
-    assert.equal(allProjects.length, 129);
-    assert.deepEqual(getProjectStatusCounts(), { live: 118, wip: 0, archived: 11 });
+    assert.equal(allProjects.length, 130);
+    assert.deepEqual(getProjectStatusCounts(), { live: 119, wip: 0, archived: 11 });
   });
 
   it("keeps project records addressable and case-study complete", () => {
@@ -24,6 +25,12 @@ describe("portfolio catalog integrity", () => {
     assert.equal(new Set(slugs).size, slugs.length, "project slugs must be unique");
     assert.ok(allProjects.every((project) => project.caseStudy), "every project needs a case study");
     assert.ok(allProjects.every((project) => project.evidenceLevel), "every project needs an evidence level");
+  });
+
+  it("names only preview pictures that are in public/", () => {
+    for (const project of allProjects) {
+      if (project.previewImage) assert.ok(existsSync(`public${project.previewImage}`), project.slug);
+    }
   });
 
   it("makes the current domain boundary honest", () => {

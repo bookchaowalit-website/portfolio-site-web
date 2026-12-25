@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One 3D scene, swapped part by part</title>
+<meta name="description" content="A product scene for a made-up face oil, built from separate files. Swap the bottle, the light or the frame and see which parts change.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:title" content="One 3D scene, swapped part by part">
+<meta property="og:description" content="Swap the bottle, the light or the frame of a 3D product scene and see which parts change.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://bookchaowalit.com/demos/serum/olive-day.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500&family=Sarabun:wght@400;600&display=swap">
+<style>
+:root{--bg:#e9e5d3;--ink:#2a3022;--mute:#575b49;--line:#b9b69e;--mark:#4f5f28;--on:#fff}
+:root[data-product=rose]{--bg:#f3dcd4;--ink:#3d1f20;--mute:#74504c;--line:#d3a99f;--mark:#9a3d37}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"Noto Sans Thai",Thonburi,sans-serif;transition:background-color .3s}
+h1,h2{font-family:Kanit,"Noto Sans Thai",sans-serif;font-weight:500;line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,44px)}h2{font-size:clamp(22px,2.6vw,30px)}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:3px}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0}
+.top a{display:inline-flex;align-items:center;min-height:44px}
+header .intro{display:grid;gap:10px;padding:12px 0 24px}
+.mute{color:var(--mute)}
+button{font:inherit;color:inherit;min-height:44px;padding:8px 18px;border:1px solid var(--mark);background:transparent;border-radius:4px;cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--mark) 12%,transparent)}
+button[aria-pressed=true]{background:var(--mark);color:var(--on)}
+@media(forced-colors:active){button[aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.view{margin:0;height:min(68vh,650px);display:flex;justify-content:center;align-items:flex-start}
+.view img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:4px}
+fieldset{border:0;margin:0 0 18px;padding:0}legend{padding:0;margin-bottom:6px;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.parts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.parts li{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.4}
+.parts .new{font-weight:600;color:var(--mark)}
+.sec{padding:56px 0 0}.sec p{margin:8px 0 18px}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:4px;background:var(--line)}
+.made{padding:56px 0 64px}.made p+p{margin-top:12px}.made h2{margin-bottom:12px}
+@media(max-width:900px){.stage{grid-template-columns:1fr;gap:20px}.view{height:auto}.view img{max-height:66vh}}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="top"><a href="/projects" data-t="back">Back to projects</a><button type="button" id="lang" lang="th">ภาษาไทย</button></div>
+  <div class="intro"><h1 data-t="title">One 3D scene, swapped part by part</h1><p data-t="lead">Choose a bottle, a light and a frame. The list shows which parts changed and which stayed the same. The face oil is made up for this demo; it is not a real product or a client's.</p></div>
+</header>
+<main>
+  <div class="stage">
+    <figure class="view"><img id="shot" src="/demos/serum/olive-day.webp" width="1600" height="900" alt="3D render of a made-up olive leaf face oil on stone steps with an olive branch, in daylight, wide frame"></figure>
+    <div>
+      <fieldset><legend data-t="product">Product</legend><div class="row">
+        <button type="button" data-k="product" data-v="olive" aria-pressed="true">Olive leaf</button><button type="button" data-k="product" data-v="rose" aria-pressed="false">Wild rose</button></div></fieldset>
+      <fieldset><legend data-t="light">Light</legend><div class="row">
+        <button type="button" data-k="light" data-v="day" aria-pressed="true">Day</button><button type="button" data-k="light" data-v="evening" aria-pressed="false">Evening</button></div></fieldset>
+      <fieldset><legend data-t="frame">Frame</legend><div class="row">
+        <button type="button" data-k="frame" data-v="wide" aria-pressed="true">16:9</button><button type="button" data-k="frame" data-v="tall" aria-pressed="false">9:16</button></div></fieldset>
+      <p id="count" role="status" style="margin:0 0 8px"></p>
+      <ul class="parts" id="parts"></ul>
+    </div>
+  </div>
+  <section class="sec">
+    <h2 data-t="clip">The same scene as a clip</h2><p class="mute" data-t="clipText">Two camera moves, six seconds, no sound. It follows the product chosen above.</p>
+    <video id="clip" controls muted loop playsinline preload="none" poster="/demos/serum/olive-poster.webp" src="/demos/serum/olive.mp4" width="1280" height="720"></video>
+  </section>
+  <section class="made"><h2 data-t="how">How it was made</h2><p data-t="how1">The bottle, label, stones and branch were modelled by a script in Blender, each saved as its own file. A plain text file says which parts, lights and camera each shot uses, and only the shots that use a changed part are rendered again.</p><p data-t="how2">The wide scene can go to an editor as Blender files, USD, layered EXR stills and a timeline, so an artist can keep working on it. Rendered on one RTX 3050 graphics card: 10 to 14 seconds a picture, 10 to 15 minutes for a 3-second shot.</p></section>
+</main>
+</div>
+<script>
+const T={
+en:{doc:"One 3D scene, swapped part by part",other:"ภาษาไทย",back:"Back to projects",title:"One 3D scene, swapped part by part",
+lead:"Choose a bottle, a light and a frame. The list shows which parts changed and which stayed the same. The face oil is made up for this demo; it is not a real product or a client's.",
+product:"Product",light:"Light",frame:"Frame",olive:"Olive leaf",rose:"Wild rose",day:"Day",evening:"Evening",wide:"16:9",tall:"9:16",
+same:"unchanged",swapped:"swapped",count:n=>n?`${n} of 7 parts changed from the first picture`:"The first picture: olive leaf, day, 16:9",
+parts:["Bottle and label","Backdrop","Stone set","Olive branch","Leaf shadow","Light","Camera"],
+alt:s=>`3D render of a made-up ${s.product==="olive"?"olive leaf":"wild rose"} face oil on stone steps with an olive branch, in ${s.light==="day"?"daylight":"evening light"}, ${s.frame==="wide"?"wide":"vertical"} frame`,
+clip:"The same scene as a clip",clipText:"Two camera moves, six seconds, no sound. It follows the product chosen above.",clipAlt:p=>`Six-second clip of the made-up ${p==="olive"?"olive leaf":"wild rose"} face oil: a slow push in, then a close move past the label`,
+how:"How it was made",how1:"The bottle, label, stones and branch were modelled by a script in Blender, each saved as its own file. A plain text file says which parts, lights and camera each shot uses, and only the shots that use a changed part are rendered again.",
+how2:"The wide scene can go to an editor as Blender files, USD, layered EXR stills and a timeline, so an artist can keep working on it. Rendered on one RTX 3050 graphics card: 10 to 14 seconds a picture, 10 to 15 minutes for a 3-second shot."},
+th:{doc:"ฉาก 3D ฉากเดียว สลับได้ทีละชิ้น",other:"English",back:"กลับไปหน้าผลงาน",title:"ฉาก 3D ฉากเดียว สลับได้ทีละชิ้น",
+lead:"เลือกขวด แสง และสัดส่วนภาพ แล้วดูในรายการว่าชิ้นไหนเปลี่ยน ชิ้นไหนใช้ของเดิม น้ำมันบำรุงผิวนี้เป็นสินค้าสมมติเพื่อสาธิต ไม่ใช่สินค้าจริงหรืองานลูกค้า",
+product:"สินค้า",light:"แสง",frame:"สัดส่วนภาพ",olive:"ใบมะกอก",rose:"กุหลาบป่า",day:"กลางวัน",evening:"ยามเย็น",wide:"16:9",tall:"9:16",
+same:"ใช้ของเดิม",swapped:"เปลี่ยน",count:n=>n?`เปลี่ยน ${n} จาก 7 ชิ้นเมื่อเทียบกับภาพแรก`:"ภาพแรก: ใบมะกอก กลางวัน 16:9",
+parts:["ขวดและฉลาก","ฉากหลัง","แท่นหิน","กิ่งมะกอก","เงาใบไม้","แสง","กล้อง"],
+alt:s=>`ภาพ 3D น้ำมันบำรุงผิวสมมติกลิ่น${s.product==="olive"?"ใบมะกอก":"กุหลาบป่า"}บนแท่นหิน มีกิ่งมะกอกวางด้านหน้า แสง${s.light==="day"?"กลางวัน":"ยามเย็น"} ภาพ${s.frame==="wide"?"แนวนอน":"แนวตั้ง"}`,
+clip:"ฉากเดียวกันเป็นคลิป",clipText:"กล้องเคลื่อน 2 แบบ ยาว 6 วินาที ไม่มีเสียง เปลี่ยนตามสินค้าที่เลือกด้านบน",clipAlt:p=>`คลิป 6 วินาทีของน้ำมันบำรุงผิวสมมติกลิ่น${p==="olive"?"ใบมะกอก":"กุหลาบป่า"} กล้องค่อย ๆ เข้าใกล้ แล้วเคลื่อนผ่านฉลาก`,
+how:"ทำขึ้นมาอย่างไร",how1:"ขวด ฉลาก แท่นหิน และกิ่งไม้ปั้นด้วยสคริปต์ใน Blender แล้วแยกเก็บเป็นไฟล์ของตัวเอง มีไฟล์ข้อความบอกว่าแต่ละช็อตใช้ชิ้นไหน แสงไหน และกล้องแบบไหน เมื่อเปลี่ยนชิ้นหนึ่ง ระบบเรนเดอร์ใหม่เฉพาะช็อตที่ใช้ชิ้นนั้น",
+how2:"ฉากแนวนอนส่งต่อเป็นไฟล์ Blender, USD, ภาพนิ่ง EXR แบบแยกชั้น และไทม์ไลน์ได้ ศิลปินจึงทำงานต่อได้ เรนเดอร์ด้วยการ์ดจอ RTX 3050 ใบเดียว ภาพละ 10 ถึง 14 วินาที ส่วนช็อต 3 วินาทีใช้ 10 ถึง 15 นาที"}};
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const s={product:"olive",light:"day",frame:"wide"};
+let lang=/^th/i.test(navigator.language)?"th":"en",clip="";
+const asked=new URLSearchParams(location.search).get("lang");if(asked==="en"||asked==="th")lang=asked;
+function draw(){
+  const t=T[lang],r=document.documentElement;
+  r.lang=lang;r.dataset.product=s.product;document.title=t.doc;
+  $$("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+  $("#lang").textContent=t.other;$("#lang").lang=lang==="en"?"th":"en";
+  $("header a").href=lang==="th"?"/th/projects":"/projects";
+  $$("[data-k]").forEach(b=>{b.textContent=t[b.dataset.v];b.setAttribute("aria-pressed",s[b.dataset.k]===b.dataset.v)});
+  const img=$("#shot"),tall=s.frame==="tall";
+  img.width=tall?900:1600;img.height=tall?1600:900;
+  img.src=`/demos/serum/${s.product}-${s.light}${tall?"-tall":""}.webp`;img.alt=t.alt(s);
+  const p=s.product!=="olive",changed=[p,p,false,false,false,s.light!=="day",tall];
+  $("#parts").replaceChildren(...changed.map((c,i)=>{
+    const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span");
+    a.textContent=t.parts[i];b.textContent=c?t.swapped:t.same;b.className=c?"new":"mute";li.append(a,b);return li}));
+  $("#count").textContent=t.count(changed.filter(Boolean).length);
+  const v=$("#clip");v.setAttribute("aria-label",t.clipAlt(s.product));
+  if(clip!==s.product){const on=clip&&!v.paused;clip=s.product;v.poster=`/demos/serum/${clip}-poster.webp`;v.src=`/demos/serum/${clip}.mp4`;if(on)v.play().catch(()=>{})}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b){s[b.dataset.k]=b.dataset.v;draw()}});
+$("#lang").addEventListener("click",()=>{lang=lang==="en"?"th":"en";draw()});
+draw();
+</script>
+</body>
+</html>
