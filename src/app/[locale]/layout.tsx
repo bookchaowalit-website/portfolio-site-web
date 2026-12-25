@@ -174,8 +174,7 @@ export default async function LocaleLayout({
           "https://www.facebook.com/profile.php?id=61590089473279",
           "https://www.tiktok.com/@bookchaowalit",
           "https://www.instagram.com/bookchaowalit_/",
-          "https://line.me/R/ti/p/@570ncdth",
-          "https://www.strava.com/athletes/bookchaowalit"
+          "https://line.me/R/ti/p/@570ncdth"
         ]
       },
       {
