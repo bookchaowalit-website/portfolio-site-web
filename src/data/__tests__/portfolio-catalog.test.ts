@@ -16,8 +16,8 @@ import {
 
 describe("portfolio catalog integrity", () => {
   it("keeps the current catalog count and status breakdown explicit", () => {
-    assert.equal(allProjects.length, 130);
-    assert.deepEqual(getProjectStatusCounts(), { live: 119, wip: 0, archived: 11 });
+    assert.equal(allProjects.length, 134);
+    assert.deepEqual(getProjectStatusCounts(), { live: 123, wip: 0, archived: 11 });
   });
 
   it("keeps project records addressable and case-study complete", () => {
@@ -48,7 +48,7 @@ describe("portfolio catalog integrity", () => {
   it("hides source links that are currently unavailable", () => {
     assert.deepEqual(
       allProjects.filter((project) => project.sourceUnavailable).map((project) => project.slug).sort(),
-      ["booknbook", "digital-products", "legal-templates", "linerichmenu", "philosophy-archive", "religion-compare"],
+      ["booknbook", "digital-products", "legal-templates", "linerichmenu", "philosophy-archive", "post-to-sale", "religion-compare", "suanklang", "yaekchin"],
     );
   });
 
