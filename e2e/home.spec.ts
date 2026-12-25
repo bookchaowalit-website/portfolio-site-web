@@ -35,7 +35,7 @@ test.describe('Homepage', () => {
   test('has all major sections', async ({ page }) => {
     await page.goto('/en');
     // Keep the homepage focused on identity, work, writing, and contact.
-    const sections = ['#hero', '#about', '#projects', '#blog', '#contact'];
+    const sections = ['#hero', '#projects', '#services', '#about', '#blog', '#contact'];
     for (const id of sections) {
       await expect(page.locator(id)).toBeVisible();
     }
@@ -43,6 +43,34 @@ test.describe('Homepage', () => {
     for (const removedSection of ['#atlas', '#business', '#testimonials', '#newsletter']) {
       await expect(page.locator(removedSection)).toHaveCount(0);
     }
+  });
+
+  test('work comes before everything else, with a picture and a demo for each', async ({ page }) => {
+    await page.goto('/en');
+    const cards = page.locator('#projects article');
+    await expect(cards).toHaveCount(3);
+    for (const card of await cards.all()) {
+      await expect(card.locator('img')).toHaveCount(1);
+      await expect(card.getByRole('link', { name: /live demo/i })).toHaveAttribute('href', /^https:/);
+    }
+    await expect(page.locator('#services li')).toHaveCount(4);
+  });
+
+  for (const [path, lang, home] of [['/en/no-such-page', 'en', '/en'], ['/th/no-such-page', 'th', '/th']]) {
+    test(`an unknown address answers 404 in its language with a way back (${path})`, async ({ page }) => {
+      const response = await page.goto(path);
+      expect(response?.status()).toBe(404);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.locator(`main a[href="${home}"]`).first()).toBeVisible();
+    });
+  }
+
+  test('the Thai page is in Thai from the first line to the last section', async ({ page }) => {
+    await page.goto('/th');
+    for (const id of ['#hero', '#projects', '#services', '#about', '#contact']) {
+      await expect(page.locator(id)).toContainText(/[ก-๙]{4,}/);
+    }
+    await expect(page.locator('#services')).toContainText('บาท');
   });
 
   test('skip-to-content link works', async ({ page }) => {
@@ -88,11 +116,11 @@ test.describe('Metadata in <head>', () => {
   }
 });
 
-// IMPROVEMENT-GOAL.md, UX: at 320 px the hero sticky note's entrance spring
-// overshot to ~1.13x and the page scrolled sideways for a moment.
-test.describe('No sideways scroll while the hero animates', () => {
+// IMPROVEMENT-GOAL.md, UX: at 320 px an entrance animation once made the page
+// scroll sideways for a moment (the hero has had none since 2026-12-25).
+test.describe('No sideways scroll while the page loads', () => {
   for (const path of ['/en', '/th']) {
-    test(`page never overflows horizontally at 320px while the hero animates (${path})`, async ({ browser }) => {
+    test(`page never overflows horizontally at 320px while it loads (${path})`, async ({ browser }) => {
       const context = await browser.newContext({ viewport: { width: 320, height: 700 } });
       const page = await context.newPage();
       // Record the worst overflow on every animation frame from the first paint.
@@ -109,13 +137,7 @@ test.describe('No sideways scroll while the hero animates', () => {
         requestAnimationFrame(tick);
       });
       await page.goto(path);
-      // The sticky note is the element that animates in; wait until it has
-      // settled at its final scale so the whole entrance was observed.
-      const note = page.locator('#hero .sticky-note').first();
-      await expect(note).toBeVisible();
-      await expect
-        .poll(() => note.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a), { timeout: 5000 })
-        .toBeLessThan(1.01);
+      await expect(page.locator('#hero h1')).toBeVisible();
       await page.waitForTimeout(500);
       const { max, frames } = await page.evaluate(() => {
         const w = window as unknown as { __maxOverflow: number; __frames: number };
@@ -228,7 +250,7 @@ test.describe('Featured card links name what they show', () => {
   for (const path of ['/en', '/th']) {
     test(`demo and source links on ${path}`, async ({ page }) => {
       await page.goto(path, { waitUntil: 'networkidle' });
-      const links = page.locator('#projects .sticky-note a[aria-label]');
+      const links = page.locator('#projects article a[aria-label]');
       await expect(links.first()).toBeVisible();
       const mismatches = await links.evaluateAll((els) =>
         els

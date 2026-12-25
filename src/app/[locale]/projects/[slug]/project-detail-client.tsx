@@ -114,47 +114,8 @@ export function ProjectDetailClient({ project, relatedBlogPosts = [] }: { projec
 
   return (
     <div className="min-h-screen">
-      {/* Screenshot hero — full bleed */}
-      <div className="relative w-full aspect-[21/9] min-h-48 bg-secondary overflow-hidden">
-        {project.demoUnavailable ? (
-          <div
-            className="relative flex h-full w-full flex-col items-center justify-center gap-2 bg-muted text-muted-foreground"
-            role="img"
-            aria-label={t(unavailable.detailPreview)}
-          >
-            <div className="absolute inset-6 border border-dashed border-border" aria-hidden="true" />
-            <ImageOff className="size-8 relative" aria-hidden="true" />
-            <span className="text-sm relative max-w-md px-10 text-center">{t(unavailable.detailPreview)}</span>
-          </div>
-        ) : !screenshotError ? (
-          <Image
-            src={screenshotUrl}
-            alt={`${project.name} live preview`}
-            fill
-            className={`w-full h-full object-cover ${project.previewImage ? "object-[50%_30%]" : "object-top"}`}
-            priority
-            decoding="async"
-            sizes="100vw"
-            unoptimized
-            onError={() => setScreenshotError(true)}
-          />
-        ) : (
-          <div
-            className="relative w-full h-full flex flex-col items-center justify-center gap-2 bg-muted text-muted-foreground"
-            role="img"
-            aria-label={t("screenshotUnavailable")}
-          >
-            <div className="absolute inset-6 border border-dashed border-border" aria-hidden="true" />
-            <ImageOff className="size-8 relative" aria-hidden="true" />
-            <span className="text-sm relative">{t("screenshotUnavailable")}</span>
-          </div>
-        )}
-        {/* Gradient fade into page background */}
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent" />
-      </div>
-
       {/* Content */}
-      <div className="container mx-auto px-4 max-w-3xl -mt-8 relative">
+      <div className="container mx-auto px-4 max-w-3xl pt-6 relative">
         {/* Back link */}
         <Link
           href="/projects"
@@ -222,7 +183,7 @@ export function ProjectDetailClient({ project, relatedBlogPosts = [] }: { projec
         <div className="h-px bg-border mb-10" />
 
         {/* Action buttons */}
-        <div className="flex flex-wrap gap-3 mb-16">
+        <div className="flex flex-wrap gap-3 mb-10">
           {project.demoUnavailable ? (
             <span
               className="inline-flex items-center gap-2 px-6 py-3 bg-muted text-muted-foreground text-sm font-medium cursor-not-allowed"
@@ -254,6 +215,43 @@ export function ProjectDetailClient({ project, relatedBlogPosts = [] }: { projec
               <Github className="size-4" />
               {t("viewSource")}
             </a>
+          )}
+        </div>
+
+        {/* Screenshot, after the title and the buttons (2026-12-25 review: full bleed, it filled the first screen before the name) */}
+        <div className="relative mb-12 aspect-[16/10] w-full overflow-hidden border border-border bg-secondary">
+          {project.demoUnavailable ? (
+            <div
+              className="relative flex h-full w-full flex-col items-center justify-center gap-2 bg-muted text-muted-foreground"
+              role="img"
+              aria-label={t(unavailable.detailPreview)}
+            >
+              <div className="absolute inset-6 border border-dashed border-border" aria-hidden="true" />
+              <ImageOff className="size-8 relative" aria-hidden="true" />
+              <span className="text-sm relative max-w-md px-10 text-center">{t(unavailable.detailPreview)}</span>
+            </div>
+          ) : !screenshotError ? (
+            <Image
+              src={screenshotUrl}
+              alt={`${project.name} live preview`}
+              fill
+              className="h-full w-full object-cover object-top"
+              priority
+              decoding="async"
+              sizes="(min-width: 768px) 736px, 100vw"
+              unoptimized
+              onError={() => setScreenshotError(true)}
+            />
+          ) : (
+            <div
+              className="relative w-full h-full flex flex-col items-center justify-center gap-2 bg-muted text-muted-foreground"
+              role="img"
+              aria-label={t("screenshotUnavailable")}
+            >
+              <div className="absolute inset-6 border border-dashed border-border" aria-hidden="true" />
+              <ImageOff className="size-8 relative" aria-hidden="true" />
+              <span className="text-sm relative">{t("screenshotUnavailable")}</span>
+            </div>
           )}
         </div>
 

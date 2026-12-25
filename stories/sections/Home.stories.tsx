@@ -4,6 +4,8 @@ import { AboutSection } from "@/components/lazy/about-section";
 import { FeaturedProjects } from "@/components/lazy/featured-projects";
 import { SkillsSection } from "@/components/lazy/skills-section";
 import { BusinessSection } from "@/components/lazy/business-section";
+import { ServicesSection } from "@/components/lazy/services-section";
+import { SectionHeading, textLink } from "@/components/lazy/section-heading";
 import { BlogSection } from "@/components/lazy/blog-section";
 import { ContactSection } from "@/components/lazy/contact-section";
 import { NewsletterCTA } from "@/components/lazy/newsletter-cta";
@@ -19,6 +21,11 @@ export const Hero: Story = { render: () => <HeroSection /> };
 export const HeroMobile: Story = { render: () => <HeroSection />, globals: { viewport: { value: "w375" } } };
 export const About: Story = { render: () => <AboutSection /> };
 export const Featured: Story = { name: "Featured projects", render: () => <FeaturedProjects /> };
+export const Services: Story = { render: () => <ServicesSection /> };
+export const Heading: Story = {
+  name: "Section heading",
+  render: () => <SectionHeading action={<a href="#all" className={textLink}>ดูผลงานทั้งหมด</a>}>ผลงานเด่น</SectionHeading>,
+};
 export const Skills: Story = { render: () => <SkillsSection /> };
 export const Business: Story = { render: () => <BusinessSection /> };
 export const BlogEmpty: Story = { name: "Blog (empty state)", render: () => <BlogSection blogPosts={[]} /> };

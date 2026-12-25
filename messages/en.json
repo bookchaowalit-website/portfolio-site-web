@@ -38,7 +38,7 @@
     "heroWord1": "Generalist",
     "heroWord2": "&",
     "heroWord3": "Solopreneur",
-    "heroValueProp": "I build full-stack products, integrate AI systems, and grow digital presence — from idea to deployment.",
+    "heroValueProp": "Developer in Bangkok. You know the price, the result and how to check it before I start.",
     "heroSubtitle": "Working across <strong>software engineering, data, AI, and digital growth</strong> — connecting different tools and technologies to create solutions that are <strong>practical and scalable</strong>",
     "viewWork": "View My Work",
     "getInTouch": "Get In Touch",
@@ -120,7 +120,7 @@
     "dataAnalysis": "Data & Analysis",
     "creativeDesign": "Creative Design",
     "strategicThinking": "Strategic Thinking",
-    "aboutDescription": "I'm a Generalist and Solopreneur who enjoys solving problems and building things end-to-end. I focus on analysis and growth strategies — turning data into insights and insights into action.",
+    "aboutDescription": "I'm Book. I take small projects from the first idea to something people can open and use, and I run all the tools shown here myself. My work sits between software, data and digital growth.",
     "learnMore": "Learn More About Me",
     "latestBlogTitle": "Latest Blog Posts",
     "readAllPosts": "Read All Posts",
@@ -131,7 +131,16 @@
     "blogTitleWord3": "Posts",
     "fullName": "Chaowalit Greepoke",
     "blogEmpty": "No posts to show here yet.",
-    "blogEmptyCta": "Go to the blog"
+    "blogEmptyCta": "Go to the blog",
+    "heroOffer": "I build websites, AI features and small tools, and find what holds your site back on Google.",
+    "seeServices": "Services and prices",
+    "servicesTitle": "Services",
+    "servicesDetails": "What is included",
+    "contactTitle": "Tell me the problem",
+    "contactText": "A few lines are enough: what you have now, the result you want and the date you need it. If I am not the right person, I will say so.",
+    "emailMe": "Send an email",
+    "heroPictureAlt": "3D render of a made-up rose face oil bottle in evening light",
+    "heroPictureCaption": "One 3D scene of mine. Open it and change the bottle or the light."
   },
   "about": {
     "title": "About Me",
@@ -359,7 +368,8 @@
     "featuredOfTotal": "· {featured} of {total} projects",
     "otherProjectsCount": "{count, plural, one {# other project} other {# other projects}} (featured not counted)",
     "homeFeaturedCounts": "Showing {featured} featured projects. The full list has {other} more, {total} in all.",
-    "designSystemLink": "How these sites are built: five shared shells"
+    "designSystemLink": "How these sites are built: five shared shells",
+    "screenshotOf": "Screenshot of {name}"
   },
   "projectDetail": {
     "backToProjects": "All projects",
@@ -1373,8 +1383,8 @@
     "sourceNote": "This portfolio is open source. Feel free to explore the codebase for learning or inspiration. Built with care in Bangkok, Thailand."
   },
   "notFound": {
-    "title": "page not found",
-    "description": "this page seems to have been torn out...",
+    "title": "Page not found",
+    "description": "The link may be mistyped, or the page has moved.",
     "goHome": "go home →",
     "exploreSitemap": "explore sitemap",
     "readBlog": "read blog",
