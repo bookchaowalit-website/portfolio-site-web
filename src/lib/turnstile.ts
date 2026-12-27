@@ -6,7 +6,7 @@ const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const OUR_DOMAIN = "bookchaowalit.com";
 const MAX_TOKEN = 2048; // Cloudflare tokens are at most 2048 characters
 
-export type TurnstileResult = { ok: true; skipped?: true } | { ok: false; reason: string };
+type TurnstileResult = { ok: true; skipped?: true } | { ok: false; reason: string };
 
 type Env = Record<string, string | undefined>;
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;

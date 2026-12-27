@@ -32,39 +32,6 @@ export type EvidenceLevel = "Live" | "Prototype" | "Internal System" | "Experime
 
 export type ProblemLane = "decisions" | "solo-ops" | "growth" | "knowledge" | "dev-ai" | "experience";
 
-export const laneMeta: Record<ProblemLane, { label: string; description: string; icon: string }> = {
-  decisions: {
-    label: "Better Decisions",
-    description: "Dashboards, comparisons, and calculators that turn scattered data into a decision you can trust",
-    icon: "bar-chart-3",
-  },
-  "solo-ops": {
-    label: "Solo Operations",
-    description: "Workflow, planning, and infrastructure tools for running a one-person operation at scale",
-    icon: "command",
-  },
-  growth: {
-    label: "Growth & Conversion",
-    description: "SEO, campaigns, and funnels that turn an audience into measurable growth",
-    icon: "trending-up",
-  },
-  knowledge: {
-    label: "Organized Knowledge",
-    description: "Knowledge bases, wikis, and learning paths that make information findable and usable",
-    icon: "library",
-  },
-  "dev-ai": {
-    label: "Dev & AI Tools",
-    description: "Developer utilities and AI playgrounds for building, testing, and debugging faster",
-    icon: "terminal",
-  },
-  experience: {
-    label: "Experience & Community",
-    description: "Galleries, creative tools, and community features built for discovery and connection",
-    icon: "sparkles",
-  },
-};
-
 export const problemLaneOrder: ProblemLane[] = [
   "decisions",
   "solo-ops",
