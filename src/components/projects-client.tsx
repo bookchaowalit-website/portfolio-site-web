@@ -16,7 +16,7 @@ import {
   type ProblemLane,
   type ProjectDomain,
 } from "@/data/app-projects";
-import { localizeProject, projectSearchText } from "@/data/project-text-th";
+import { localizeProject, textLang, projectSearchText } from "@/data/project-text-th";
 import { getActiveProjectDomains, getProjectsForDomain, getProjectDomains, projectDomainMeta } from "@/data/project-domains";
 import { ProjectStatusBadge } from "@/components/project-status-badge";
 import { projectDemoState, unavailableCopy } from "@/lib/project-badge";
@@ -80,7 +80,8 @@ function ProjectCard({
   showScreenshot?: boolean;
 }) {
   const t = useTranslations("projects");
-  const project = localizeProject(source, useLocale());
+  const locale = useLocale();
+  const project = localizeProject(source, locale);
   const [imgError, setImgError] = useState(false);
   const [screenshotError, setScreenshotError] = useState(false);
   const favicon = getFaviconUrl(project.url);
@@ -163,11 +164,11 @@ function ProjectCard({
         )}
       </div>
       {project.promise && (
-        <p className="text-xs font-medium text-foreground/90 leading-relaxed mb-1">
+        <p lang={textLang(project.promise, locale)} className="text-xs font-medium text-foreground/90 leading-relaxed mb-1">
           {project.promise}
         </p>
       )}
-      <p className="mb-4 text-xs leading-relaxed text-muted-foreground">
+      <p lang={textLang(project.problem ?? project.description, locale)} className="mb-4 text-xs leading-relaxed text-muted-foreground">
         {project.problem ?? project.description}
       </p>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-y-2 pt-3">
