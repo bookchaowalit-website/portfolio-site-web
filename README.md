@@ -655,7 +655,23 @@ The site uses Tailwind CSS v4 with CSS custom properties defined in `src/app/glo
 1. Push code to GitHub
 2. Import repository on [Vercel](https://vercel.com)
 3. Add environment variables in Project Settings → Environment Variables
-4. Deploy — auto-deploys on every push to `main`
+4. Deploy — auto-deploys on every push to `main` that changes the site (see Previews and skipped builds)
+
+### Previews and skipped builds
+
+Vercel bills every build, so `vercel.json` deploys only `main` and branches named `preview/...`. Pull requests are
+built and pictured by CI instead. To get a preview link for the branch you are on (the empty commit is needed:
+Vercel does not build a commit again that is already on another branch):
+
+```bash
+git switch -c preview/<name>
+git commit --allow-empty -m "preview"
+git push -u origin HEAD
+```
+
+Before each build `scripts/vercel-ignore-build.sh` also checks what changed: a push with only docs, specs, tests,
+stories or CI files is not built, and the live site stays on the last build. To build anyway, push an empty commit or
+set `FORCE_BUILD=1` in the project's variables.
 
 ### Environment Variables on Vercel
 
