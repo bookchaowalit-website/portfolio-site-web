@@ -27,7 +27,7 @@ E2E = Playwright (`e2e/`); ไม่มี integration test ที่ยิง A
 | Contact form labels | — | — | `e2e/pages.spec.ts` | ❌ |
 | **Contact API validation / 503 / Resend** | **gap** | **gap** | **gap** (labels only) | — |
 | **Newsletter API** | **gap** | **gap** | **gap** | — |
-| **MCP endpoint** | **gap** (`scripts/test-mcp.mjs` manual; `mcp:test` script points to missing `test-mithub.mjs`) | **gap** | — | — |
+| **MCP endpoint** | **gap** (`scripts/test-mcp.mjs` manual, `npm run mcp:test`) | **gap** | — | — |
 | **Screenshot allowlist** | indirect (`publicDemoUrl` tests) | **gap** | — | — |
 | Blog pages, RSS, sitemap | — | — | `e2e/pages.spec.ts` (blog loads) | ❌ |
 | Visual regression (5 pages × 3 viewports + dark) | — | — | `e2e/visual-regression.spec.ts` + snapshots | ❌ |
@@ -51,4 +51,4 @@ Sources: `package.json` scripts, `src/**/__tests__/*.test.ts`, `e2e/*.spec.ts`, 
 
 ## Open questions
 
-- `package.json` `mcp:test` → `scripts/test-mithub.mjs` และ `mcp:dev` → `scripts/test-github.mjs` ไม่มีไฟล์จริง (มี `scripts/test-mcp.mjs`, `scripts/check-github.mjs`) — script เสีย
+- ไม่มี

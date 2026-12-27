@@ -14,7 +14,7 @@
 #   flutter build apk   # mobile only
 ```
 
-Detected: Docker marker=no; npm scripts sample=['dev', 'dev:webpack', 'build', 'build:analyze', 'start', 'lint', 'check:github', 'mcp:test', 'mcp:dev', 'e2e']
+Detected: Docker marker=no; npm scripts sample=['dev', 'dev:webpack', 'build', 'build:analyze', 'start', 'lint', 'check:github', 'mcp:test', 'e2e']
 
 ## Configure (names only)
 

@@ -30,7 +30,7 @@ export async function handleGetGithubRepos(args: Record<string, unknown>): Promi
 
     // Call the GitHub API endpoint
     const githubApiUrl = `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/github`;
-    const response = await fetch(githubApiUrl);
+    const response = await fetch(githubApiUrl, { signal: AbortSignal.timeout(10_000) });
 
     if (!response.ok) {
       throw new Error(`GitHub API returned status ${response.status}`);
