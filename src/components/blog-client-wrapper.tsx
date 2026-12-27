@@ -61,7 +61,7 @@ export function BlogNewsletter() {
   const [botReset, setBotReset] = useState(0);
   const [error, setError] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!email.trim()) return;
     if (TURNSTILE_SITE_KEY && !botToken) {
