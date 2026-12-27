@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import inventory from "@/content/domain-inventory.json";
 import { categoryMeta, allProjects, publicDemoUrl, type ProjectCategory } from "@/data/app-projects";
-import { localizeProject } from "@/data/project-text-th";
+import { localizeProject, textLang } from "@/data/project-text-th";
 
 // Map atlas categories → portfolio project categories
 const atlasToProjectCategories: Record<string, ProjectCategory[]> = {
@@ -776,7 +776,7 @@ export function AtlasClient() {
                                 </a>
                               )}
                             </div>
-                            <p className="text-xs text-muted-foreground line-clamp-2 mb-2">{localizeProject(project, locale).description}</p>
+                            <p lang={textLang(localizeProject(project, locale).description, locale)} className="text-xs text-muted-foreground line-clamp-2 mb-2">{localizeProject(project, locale).description}</p>
                             <div className="flex flex-wrap gap-1">
                               {project.tech.slice(0, 3).map(tech => (
                                 <Badge key={tech} variant="outline" className="text-[10px] px-1.5 py-0">{tech}</Badge>

@@ -213,3 +213,8 @@ export function localizeProject<T extends Pick<AppProject, "slug">>(project: T, 
     ? { ...project, ...projectTextTh[project.slug] }
     : project;
 }
+
+/** `lang` for text shown on a page in `locale`: "en" when a Thai page shows a text without Thai letters. */
+export function textLang(text: string | undefined, locale: string): "en" | undefined {
+  return locale === "th" && text && !/[\u0E01-\u0E2E]/.test(text) ? "en" : undefined;
+}
