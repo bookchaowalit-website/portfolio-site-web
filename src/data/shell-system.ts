@@ -9,16 +9,16 @@
 // (APP-SHELL.md, DASHBOARD.md, READER.md, WORKBENCH.md). Refresh both together.
 
 export type ShellId = "app" | "dashboard" | "reader" | "workbench" | "sales";
-export type Localized = { en: string; th: string };
+type Localized = { en: string; th: string };
 
-export interface ShellExample {
+interface ShellExample {
   url: string;
   label: Localized;
   /** Card slug on /projects when the site has a card. */
   slug?: string;
 }
 
-export interface Shell {
+interface Shell {
   id: ShellId;
   name: string;
   purpose: Localized;
@@ -157,8 +157,8 @@ export const shellSiteCount = (shell: Shell) => shell.repos.length;
 export const totalShellSites = () => shellSystem.reduce((sum, shell) => sum + shellSiteCount(shell), 0);
 
 export type GuaranteeState = "yes" | "partial" | "no" | "na";
-export interface GuaranteeCell { state: GuaranteeState; note: Localized }
-export interface GuaranteeRow { key: "floor" | "forcedColors" | "thai" | "undo"; label: Localized; cells: Record<ShellId, GuaranteeCell> }
+interface GuaranteeCell { state: GuaranteeState; note: Localized }
+interface GuaranteeRow { key: "floor" | "forcedColors" | "thai" | "undo"; label: Localized; cells: Record<ShellId, GuaranteeCell> }
 
 const yes = (en: string, th: string): GuaranteeCell => ({ state: "yes", note: { en, th } });
 const no = (en: string, th: string): GuaranteeCell => ({ state: "no", note: { en, th } });

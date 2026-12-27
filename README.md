@@ -234,9 +234,7 @@ portfolio-site-web/
 │   │   │   ├── notebook-elements.tsx
 │   │   │   ├── scroll-reveal.tsx
 │   │   │   ├── separator.tsx
-│   │   │   ├── smooth-typing-text.tsx
-│   │   │   ├── textarea.tsx
-│   │   │   └── typing-text.tsx
+│   │   │   └── textarea.tsx
 │   │   ├── lazy/                      # Lazy-loaded below-the-fold sections
 │   │   │   ├── about-section.tsx
 │   │   │   ├── blog-section.tsx
@@ -257,7 +255,6 @@ portfolio-site-web/
 │   │   │   └── video-skills-client.tsx
 │   │   ├── about-client.tsx
 │   │   ├── blog-client-wrapper.tsx
-│   │   ├── business-client.tsx
 │   │   ├── contact-client.tsx
 │   │   ├── error-boundary.tsx         # React error boundary with reset
 │   │   ├── footer.tsx

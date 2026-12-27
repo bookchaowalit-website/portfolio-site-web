@@ -54,7 +54,7 @@ export function getAllBlogPosts(): BlogPost[] {
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 /** The slugs of the published posts (the `.mdx` files in content/blog). */
-export function getPublishedSlugs(): string[] {
+function getPublishedSlugs(): string[] {
   if (!fs.existsSync(blogDirectory)) {
     return []
   }
@@ -97,10 +97,6 @@ export function getBlogPost(slug: string): BlogPost | null {
   } catch {
     return null
   }
-}
-
-export function getFeaturedPosts(): BlogPost[] {
-  return getAllBlogPosts().filter(post => post.featured)
 }
 
 export function getPostsByTag(tag: string): BlogPost[] {

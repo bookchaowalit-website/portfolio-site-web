@@ -2,57 +2,27 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MixedTypographyTitle, NotebookSectionHeader, StudyGuideBox } from "@/components/ui/mixed-typography";
-import { StickyNote, HandDrawnHighlight } from "@/components/ui/notebook-elements";
-import { motion, useReducedMotion } from "framer-motion";
+import { NotebookSectionHeader, StudyGuideBox } from "@/components/ui/mixed-typography";
+import { HandDrawnHighlight } from "@/components/ui/notebook-elements";
+import { AboutHero } from "@/components/about/about-hero";
 import { useTranslations } from "next-intl";
 import { Dumbbell, Target, TrendingUp, Heart, Brain, Zap } from "lucide-react";
 
 export function FitnessJourneyClient() {
   const t = useTranslations("about_fitness");
-  const reducedMotion = useReducedMotion();
   
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
       {/* Hero Section */}
-      <motion.div 
-        className="text-center space-y-8 py-8"
-        initial={reducedMotion ? false : { opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={reducedMotion ? { duration: 0 } : { duration: 0.8 }}
-      >
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={reducedMotion ? { duration: 0 } : { duration: 0.6, delay: 0.2 }}
-        >
-          <MixedTypographyTitle as="h1" 
-            words={[
-              { text: t("titleWord1"), style: "block", size: "xl" },
-              { text: t("titleWord2"), style: "cursive", size: "xl" },
-              { text: <Dumbbell className="inline-block" />, style: "block", size: "lg" }
-            ]}
-            className="mb-6"
-          />
-        </motion.div>
-        
-        <motion.div
-          className="max-w-lg mx-auto"
-          initial={reducedMotion ? false : { opacity: 0, scale: 0.9, rotate: -1 }}
-          animate={{ opacity: 1, scale: 1, rotate: 1 }}
-          transition={reducedMotion ? { duration: 0 } : { duration: 0.8, delay: 0.4, ease: "backOut" }}
-        >
-          <StickyNote rotation={-1} className="text-center" color="pink">
-            <p className="text-sm text-foreground">
-              {t.rich("heroStickNote", {
-                yellow: (chunks) => <HandDrawnHighlight color="yellow">{chunks}</HandDrawnHighlight>,
-                pink: (chunks) => <HandDrawnHighlight color="pink">{chunks}</HandDrawnHighlight>,
-                green: (chunks) => <HandDrawnHighlight color="green">{chunks}</HandDrawnHighlight>
-              })}
-            </p>
-          </StickyNote>
-        </motion.div>
-      </motion.div>
+      <AboutHero
+        namespace="about_fitness"
+        words={[
+          { text: t("titleWord1"), style: "block", size: "xl" },
+          { text: t("titleWord2"), style: "cursive", size: "xl" },
+          { text: <Dumbbell className="inline-block" />, style: "block", size: "lg" }
+        ]}
+        noteColor="pink"
+      />
 
       <div className="space-y-12">
         {/* Philosophy Section */}

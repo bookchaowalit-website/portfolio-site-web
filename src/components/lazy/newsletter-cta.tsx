@@ -20,7 +20,7 @@ export function NewsletterCTA() {
   const [error, setError] = useState("");
   const t = useTranslations('newsletter');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!email.trim()) return;
     if (TURNSTILE_SITE_KEY && !botToken) {
