@@ -701,7 +701,6 @@ Add all variables from `.env.example` in the Vercel dashboard. Mark `GITHUB_TOKE
 | `npm run ci:local` | typecheck + lint + unit + build (no browser) |
 | `npm run check:github` | Test GitHub API integration |
 | `npm run mcp:test` | Test MCP server endpoint |
-| `npm run mcp:dev` | Test MCP in development mode |
 
 ### CI
 

@@ -22,6 +22,7 @@ async function listRepos(owner: string): Promise<{ full_name: string; stargazers
           }),
         },
         next: { revalidate: 3600 },
+        signal: AbortSignal.timeout(10_000), // no answer counts as no stars, like any other failure
       }
     );
     if (!res.ok) throw new Error(`GitHub ${res.status} for ${owner}`);
