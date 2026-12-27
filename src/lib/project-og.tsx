@@ -31,12 +31,6 @@ type ProjectOgLayout = {
   footerSize: number;
   logoSize: number;
   logoFontSize: number;
-  /**
-   * Known bug kept as is: the Twitter card renders the "+N more" label as several text
-   * nodes, which Satori rejects (no `display: flex`), so projects with more than five
-   * technologies get no Twitter image. Fixing it changes output, so it is left for a decision.
-   */
-  splitMoreLabel?: boolean;
 };
 
 export const projectOgLayout: ProjectOgLayout = {
@@ -73,7 +67,6 @@ export const projectTwitterLayout: ProjectOgLayout = {
   footerSize: 14,
   logoSize: 26,
   logoFontSize: 13,
-  splitMoreLabel: true,
 };
 
 /** Social card for one project page; the route files only choose the layout. */
@@ -131,7 +124,7 @@ export function renderProjectImage(slug: string, layout: ProjectOgLayout) {
               ))}
               {tech.length > 5 && (
                 <div style={{ fontSize: layout.techSize, padding: '6px 14px', color: '#666' }}>
-                  {layout.splitMoreLabel ? <>+{tech.length - 5} more</> : `+${tech.length - 5} more`}
+                  {`+${tech.length - 5} more`}
                 </div>
               )}
             </div>
