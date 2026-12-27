@@ -4,7 +4,7 @@ import { useState } from "react";
 import { TURNSTILE_SITE_KEY, TurnstileWidget } from "@/components/turnstile-widget";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { MixedTypographyTitle, NotebookSectionHeader } from "@/components/ui/mixed-typography";
+import { MixedTypographyTitle } from "@/components/ui/mixed-typography";
 import { SketchyFrame } from "@/components/ui/notebook-elements";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -47,27 +47,6 @@ export function BlogHero() {
           </p>
         </div>
       </motion.div>
-    </motion.div>
-  );
-}
-
-export function BlogSearchBar() {
-  const t = useTranslations("blog");
-  const reducedMotion = useReducedMotion();
-  return (
-    <motion.div
-      className="max-w-md mx-auto mb-12"
-      initial={reducedMotion ? false : { y: 20 }}
-      animate={{ y: 0 }}
-      transition={reducedMotion ? { duration: 0 } : { duration: 0.6, delay: 0.6 }}
-    >
-      <div className="bg-muted border border-border p-2 hover:border-primary/40 transition-colors">
-        <Input
-          type="text"
-          placeholder={t("searchPlaceholder")}
-          className="w-full border-0 focus:ring-0 font-[family-name:var(--font-doodle)] bg-transparent"
-        />
-      </div>
     </motion.div>
   );
 }
@@ -209,28 +188,5 @@ export function BlogNewsletter() {
         </div>
       </SketchyFrame>
     </motion.section>
-  );
-}
-
-export function NotebookSection({
-  title,
-  subtitle,
-  children,
-  className = ""
-}: {
-  title: string;
-  subtitle: string;
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <div className={`py-8 ${className}`}>
-      <NotebookSectionHeader
-        title={title}
-        subtitle={subtitle}
-        className="mb-8"
-      />
-      {children}
-    </div>
   );
 }
