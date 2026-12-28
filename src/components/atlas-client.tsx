@@ -42,7 +42,7 @@ function getPlatformIcon(url: string) {
     if (hostname.includes('dev.to')) return FileText;
     if (hostname.includes('medium.com')) return FileText;
     if (hostname.includes('upwork.com')) return Briefcase;
-    if (hostname.includes('fastwork.co')) return Briefcase;
+    if (hostname.includes('fastwork.')) return Briefcase;
     if (hostname.includes('bookchaowalit.com')) return Globe;
     return ExternalLink;
   } catch {

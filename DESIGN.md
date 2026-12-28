@@ -13,6 +13,21 @@
 
 ---
 
+## Home page
+
+The home page answers three questions in this order: who is this, what have they really made, what can I buy.
+
+- **Order**: hero, work, services and prices, about, writing, contact.
+- **Work is shown, not described**: a project gets a place on the home page only with a real picture of it and
+  something the visitor can open. The first one leads at twice the width; never a row of equal cards.
+- **The hand is an accent**: Kalam appears in section headings and one caption. No tilted cards, tape, typing text
+  or marquee here.
+- **Services** use the approved names and prices from the services page, and link to it.
+- **Sections are server components** and use `components/lazy/section-heading.tsx` for their heading and links.
+- **Size**: body text 16px and up; 14px only for labels.
+
+---
+
 ## Color Tokens
 
 Base tokens use achromatic OKLCH values. Light and dark mode supported; semantic destructive status may retain red.
@@ -255,7 +270,8 @@ src/
 │   ├── about/
 │   │   └── tech-journey-client.tsx
 │   ├── lazy/
-│   │   ├── skills-section.tsx
+│   │   ├── hero-section.tsx, services-section.tsx, about-section.tsx ...
+│   │   ├── section-heading.tsx  ← Heading and link style of the home page
 │   │   └── featured-projects.tsx
 │   ├── projects-client.tsx
 │   ├── blog-client-wrapper.tsx
