@@ -22,7 +22,7 @@ const profiles = [
   { name: "Dev.to", href: "https://dev.to/bookchaowalit" },
   { name: "Medium", href: "https://medium.com/@bookchaowalit" },
   { name: "Upwork", href: "https://www.upwork.com/freelancers/~01bb8b7612ad1fd8bc" },
-  { name: "Fastwork", href: "https://fastwork.co/user/bookchaowalit" },
+  { name: "Fastwork", href: "https://fastwork.com/user/bookchaowalit" },
 ];
 
 type ContactFormData = {

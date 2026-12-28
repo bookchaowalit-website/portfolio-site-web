@@ -31,7 +31,7 @@ export async function handleGetContactInfo(): Promise<McpToolResult> {
         devto: 'https://dev.to/bookchaowalit',
         medium: 'https://medium.com/@bookchaowalit',
         upwork: 'https://www.upwork.com/freelancers/~01bb8b7612ad1fd8bc',
-        fastwork: 'https://fastwork.co/user/bookchaowalit',
+        fastwork: 'https://fastwork.com/user/bookchaowalit',
       },
       services: [
         'AI Integration',

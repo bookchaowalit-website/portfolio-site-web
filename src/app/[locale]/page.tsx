@@ -1,39 +1,19 @@
 import { Metadata } from 'next';
-import dynamic from 'next/dynamic';
+import { setRequestLocale } from 'next-intl/server';
+// Imported directly, not with next/dynamic: a dynamic section arrives after the page as a grey
+// placeholder that a script then swaps, so the page jumped while it loaded.
+import { AboutSection } from '@/components/lazy/about-section';
+import { BlogSection } from '@/components/lazy/blog-section';
+import { ContactSection } from '@/components/lazy/contact-section';
+import { FeaturedProjects } from '@/components/lazy/featured-projects';
 import { HeroSection } from '@/components/lazy/hero-section';
+import { NewsletterCTA } from '@/components/lazy/newsletter-cta';
+import { ServicesSection } from '@/components/lazy/services-section';
 import { SectionNav } from '@/components/section-nav';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { getAllBlogPosts } from '@/lib/blog';
 import { JsonLd } from "@/components/json-ld";
 import { newsletterProvider } from "@/lib/newsletter";
-
-// Loading skeleton with notebook theme
-const SectionSkeleton = ({ height = 'h-64' }: { height?: string }) => (
-  <div className={`${height} animate-pulse bg-muted border border-border relative overflow-hidden`}>
-    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-background/50 to-transparent animate-shimmer" />
-  </div>
-);
-
-// Lazy load below-the-fold components
-const AboutSection = dynamic(() => import('@/components/lazy/about-section').then(mod => ({ default: mod.AboutSection })), {
-  loading: () => <SectionSkeleton height="h-80" />
-});
-
-const FeaturedProjects = dynamic(() => import('@/components/lazy/featured-projects').then(mod => ({ default: mod.FeaturedProjects })), {
-  loading: () => <SectionSkeleton height="h-[500px]" />
-});
-
-const BlogSection = dynamic(() => import('@/components/lazy/blog-section').then(mod => ({ default: mod.BlogSection })), {
-  loading: () => <SectionSkeleton height="h-64" />
-});
-
-const NewsletterCTA = dynamic(() => import('@/components/lazy/newsletter-cta').then(mod => ({ default: mod.NewsletterCTA })), {
-  loading: () => <SectionSkeleton height="h-64" />
-});
-
-const ContactSection = dynamic(() => import('@/components/lazy/contact-section').then(mod => ({ default: mod.ContactSection })), {
-  loading: () => <SectionSkeleton height="h-96" />
-});
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -43,13 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
 
   const seoTitles = {
-    en: "Chaowalit Greepoke - Generalist & Solopreneur | Problem Solver Bangkok",
-    th: "เชาวลิต กรีโภค - Generalist และ Solopreneur | นักแก้ปัญหา กรุงเทพฯ"
+    en: "Chaowalit Greepoke | Websites, AI features and SEO reviews, Bangkok",
+    th: "เชาวลิต กรีโภค | รับทำเว็บ แชตบอต และตรวจ SEO กรุงเทพฯ"
   };
 
   const seoDescriptions = {
-    en: "Generalist and Solopreneur from Bangkok, Thailand. Working across 45 knowledge domains — from digital products and business strategy to creative design and data — to build practical, scalable solutions. Turning cross-domain thinking into real-world results.",
-    th: "Generalist และ Solopreneur จากกรุงเทพฯ ประเทศไทย ทำงานครอบคลุม 45 สาขาความรู้ — ตั้งแต่ผลิตภัณฑ์ดิจิทัล กลยุทธ์ธุรกิจ การออกแบบสร้างสรรค์ และข้อมูล — เพื่อสร้างโซลูชันที่ใช้งานได้จริงและขยายตัวได้ เปลี่ยนการคิดข้ามสาขาให้เป็นผลลัพธ์จริง"
+    en: "Developer in Bangkok. Small, fixed-scope projects: websites, AI features and SEO reviews. See real work, prices and what is included before you ask.",
+    th: "นักพัฒนาในกรุงเทพฯ รับทำเว็บ แชตบอต และตรวจ SEO ดูผลงานจริง ราคา และสิ่งที่จะได้ก่อนตัดสินใจ"
   };
 
   return {
@@ -152,6 +132,7 @@ const faqData = {
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  setRequestLocale(locale); // the sections are server components: without it /th renders English text
   const blogPosts = getAllBlogPosts().slice(0, 3);
   const faqs = faqData[locale as keyof typeof faqData] || faqData.en;
 
@@ -177,13 +158,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <HeroSection />
       </div>
       <ErrorBoundary>
-        <div id="about">
-          <AboutSection />
+        <div id="projects">
+          <FeaturedProjects />
         </div>
       </ErrorBoundary>
       <ErrorBoundary>
-        <div id="projects">
-          <FeaturedProjects />
+        <div id="services">
+          <ServicesSection />
+        </div>
+      </ErrorBoundary>
+      <ErrorBoundary>
+        <div id="about">
+          <AboutSection />
         </div>
       </ErrorBoundary>
       <ErrorBoundary>

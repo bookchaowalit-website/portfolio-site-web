@@ -70,12 +70,12 @@ function ProjectCard({ project: source, picture = false }: { project: AppProject
       <h3 className="text-lg font-semibold leading-snug">
         <Link
           href={{ pathname: "/projects/[slug]", params: { slug: project.slug } }}
-          className="after:absolute after:inset-0 group-hover:underline focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
+          className="inline-block py-0.5 after:absolute after:inset-0 group-hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {project.name}
         </Link>
       </h3>
-      <p lang={textLang(summary, locale)} className="mt-1 text-base leading-normal text-muted-foreground text-pretty">
+      <p lang={textLang(summary, locale)} className="mt-1 text-base leading-relaxed text-muted-foreground text-pretty">
         {summary}
       </p>
       <div className="mt-auto flex min-h-11 flex-wrap items-center gap-x-4 pt-2">

@@ -1,9 +1,12 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
 import { LiveSystemsClient } from '@/components/live-systems-client';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
 import { JsonLd } from "@/components/json-ld";
+import { fetchAllProducts } from "@/lib/data-products";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -67,6 +70,12 @@ export default async function LiveSystemsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://bookchaowalit.com';
+  // Read while the page is built, so the samples are part of the page.
+  const samples = await fetchAllProducts({
+    useFixtures: true,
+    loadFixture: async (id) =>
+      JSON.parse(await readFile(join(process.cwd(), 'public/data/data-products', `${id}.json`), 'utf8')),
+  });
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -114,7 +123,7 @@ export default async function LiveSystemsPage({ params }: Props) {
         { name: locale === 'th' ? 'เดโม Data Product' : 'Data Product Demo' },
       ]} />
       <JsonLd data={jsonLd} />
-      <LiveSystemsClient />
+      <LiveSystemsClient samples={samples} />
     </div>
   );
 }
