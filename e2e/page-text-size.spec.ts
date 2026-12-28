@@ -146,3 +146,55 @@ for (const width of [768, 1280]) {
     await context.close();
   });
 }
+
+for (const theme of ['light', 'dark']) {
+  test(`the Atlas group names stand out from the page in the ${theme} theme`, async ({ page }) => {
+    await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+    await page.goto('/en/atlas');
+    await expect.poll(() => smallTexts(page)).toEqual([]);
+    const contrasts = () =>
+      page.evaluate(() => {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 1;
+        const pen = canvas.getContext('2d', { willReadFrequently: true })!;
+        const back = getComputedStyle(document.body).backgroundColor;
+        // How bright a colour is on the page, 0 to 1, as WCAG counts it.
+        const light = (color: string, alpha: number) => {
+          pen.globalAlpha = 1;
+          pen.fillStyle = back;
+          pen.fillRect(0, 0, 1, 1);
+          pen.globalAlpha = alpha;
+          pen.fillStyle = color;
+          pen.fillRect(0, 0, 1, 1);
+          const [r, g, b] = [...pen.getImageData(0, 0, 1, 1).data].map((v) =>
+            v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4
+          );
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const page = light(back, 1);
+        const titles = [...document.querySelectorAll('main svg text.font-semibold')];
+        const names = titles.map((t) => t.textContent);
+        const buttons = [...document.querySelectorAll('main button')].filter((b) => names.includes(b.textContent));
+        return [...titles, ...buttons].map((el) => {
+          const style = getComputedStyle(el);
+          const own = light(el instanceof SVGElement ? style.fill : style.color, Number(style.opacity));
+          return { name: el.textContent, ratio: (Math.max(own, page) + 0.05) / (Math.min(own, page) + 0.05) };
+        });
+      });
+    // Where a title crosses a circle, an edge in the page colour keeps them apart.
+    const edges = await page.locator('main svg text.font-semibold').evaluateAll((titles) =>
+      titles.map((title) => {
+        const { paintOrder, stroke, strokeWidth, fontSize } = getComputedStyle(title);
+        return paintOrder.startsWith('stroke') && stroke !== 'none' && parseFloat(strokeWidth) >= parseFloat(fontSize) / 4;
+      })
+    );
+    expect(edges).toEqual(Array(8).fill(true));
+    const all = await contrasts();
+    expect(all).toHaveLength(16);
+    expect(all.filter(({ ratio }) => ratio < 4.5)).toEqual([]);
+    // With one group chosen the other titles step back, but stay readable.
+    await page.getByRole('button', { name: 'Life & Health', exact: true }).click();
+    const titles = () => contrasts().then((list) => list.slice(0, 8).filter(({ ratio }) => ratio < 4.5));
+    await expect.poll(titles).toEqual([]);
+  });
+}

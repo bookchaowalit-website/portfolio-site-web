@@ -415,7 +415,7 @@ export function AtlasClient() {
               className="px-3 py-1 text-xs font-medium transition-all"
               style={{
                 backgroundColor: activeCategory === cat.id ? "var(--foreground)" : "transparent",
-                color: activeCategory === cat.id ? "var(--background)" : categoryColors[cat.id],
+                color: activeCategory === cat.id ? "var(--background)" : "var(--foreground)",
                 border: `1.5px solid ${activeCategory === cat.id ? "var(--foreground)" : categoryColors[cat.id]}`,
               }}
             >
@@ -445,29 +445,6 @@ export function AtlasClient() {
                 className={`w-full min-h-[300px] max-md:aspect-[380/700] md:min-h-[500px] ${isMobile === null || graphPx === null ? "max-md:invisible" : ""}`}
                 onClick={() => setSelectedDomain(null)}
               >
-                {/* Category labels. Names wait until the graph is measured, so they do not move. */}
-                <g visibility={graphPx === null ? "hidden" : undefined}>
-                {inventory.categories.map((cat) => {
-                  const at = titleAt.get(cat.id);
-                  if (!at) return null;
-                  const isActive = activeCategory === "all" || activeCategory === cat.id;
-                  return (
-                    <text
-                      key={cat.id}
-                      x={at.x}
-                      y={at.y}
-                      textAnchor="middle"
-                      fontSize={titleSize}
-                      className="font-semibold pointer-events-none select-none"
-                      fill={isActive ? categoryColors[cat.id] : "#999"}
-                      opacity={isActive ? 0.8 : 0.25}
-                    >
-                      {cat.label}
-                    </text>
-                  );
-                })}
-                </g>
-
                 {/* Same-category edges */}
                 <g>
                   {filteredEdges.map((edge, i) => {
@@ -561,6 +538,34 @@ export function AtlasClient() {
                     </g>
                   );
                 })}
+
+                {/* Category labels. Names wait until the graph is measured, so they do not move,
+                    and lie over all circles. */}
+                <g visibility={graphPx === null ? "hidden" : undefined}>
+                {inventory.categories.map((cat) => {
+                  const at = titleAt.get(cat.id);
+                  if (!at) return null;
+                  const isActive = activeCategory === "all" || activeCategory === cat.id;
+                  return (
+                    <text
+                      key={cat.id}
+                      x={at.x}
+                      y={at.y}
+                      textAnchor="middle"
+                      fontSize={titleSize}
+                      className="font-semibold pointer-events-none select-none"
+                      fill={isActive ? "var(--foreground)" : "var(--muted-foreground)"}
+                      // An edge in the page colour keeps the letters clear where they cross a circle.
+                      stroke="var(--background)"
+                      strokeWidth={titleSize / 3}
+                      strokeLinejoin="round"
+                      paintOrder="stroke"
+                    >
+                      {cat.label}
+                    </text>
+                  );
+                })}
+                </g>
 
                 {/* Names, over all circles */}
                 <g className="pointer-events-none" visibility={graphPx === null ? "hidden" : undefined}>
