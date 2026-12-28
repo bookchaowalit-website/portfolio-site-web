@@ -314,4 +314,4 @@ export function toHealthSummaries(results: ProductLoadResult[]): ProductHealthSu
   });
 }
 
-export { DATA_PRODUCT_CATALOG, FREE_ONLY_DEFAULTS, getProduct };
+export { DATA_PRODUCT_CATALOG, FREE_ONLY_DEFAULTS };

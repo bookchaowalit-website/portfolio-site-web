@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Noto_Sans_Thai, Kalam } from "next/font/google";
-import dynamic from "next/dynamic";
 import "../globals.css";
 import { Navigation } from "@/components/navigation";
+import { Footer } from "@/components/footer";
 import { PageTransition } from "@/components/page-transition";
 import { Analytics } from '@vercel/analytics/react';
 import { NextIntlClientProvider } from 'next-intl';
@@ -16,10 +16,6 @@ import { readConfig } from '@/lib/browser-analytics';
 import { AnalyticsProvider } from "@/components/analytics/analytics-provider";
 import { consentBootScript } from "@/lib/consent-boot";
 import { JsonLd } from "@/components/json-ld";
-
-const Footer = dynamic(() => import("@/components/footer").then(mod => ({ default: mod.Footer })), {
-  loading: () => null
-});
 
 // Consent banner + page views (PostHog, ADR-0005). Only rendered when
 // NEXT_PUBLIC_ANALYTICS_ENABLED is "true" and a PostHog key is set. Imported
@@ -169,7 +165,7 @@ export default async function LocaleLayout({
           "https://dev.to/bookchaowalit",
           "https://medium.com/@bookchaowalit",
           "https://www.upwork.com/freelancers/~01bb8b7612ad1fd8bc",
-          "https://fastwork.co/user/bookchaowalit",
+          "https://fastwork.com/user/bookchaowalit",
           "https://huggingface.co/bookchaowalit",
           "https://www.facebook.com/profile.php?id=61590089473279",
           "https://www.tiktok.com/@bookchaowalit",

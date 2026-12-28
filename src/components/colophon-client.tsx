@@ -104,7 +104,8 @@ export function ColophonClient() {
           <NotebookSectionHeader
             title={section.title}
             subtitle={t(`sectionSubtitle${si + 1}` as any)}
-            className="mt-8"
+            // "Internationalization" is one word, 9.3 times as wide as its font size: it must fit the column on a phone.
+            className="@container mt-8 [&_h2]:text-[min(2.25rem,10.5cqw)] [&_h2]:break-words"
           />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {section.items.map((item, i) => {

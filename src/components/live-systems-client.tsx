@@ -235,44 +235,37 @@ function isLocalHost(hostname: string): boolean {
   return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]";
 }
 
-export function LiveSystemsClient() {
+function sampleBanner(results: ProductLoadResult[]): string {
+  const fixtureCount = results.filter((r) => r.source === "fixture").length;
+  return `Sample data · ${fixtureCount}/7 products · free-only · no external writes`;
+}
+
+/** `samples` come with the page, so the cards are there from the start. */
+export function LiveSystemsClient({ samples }: { samples: ProductLoadResult[] }) {
   const locale = useLocale();
   const reducedMotion = useReducedMotion();
-  const [results, setResults] = useState<ProductLoadResult[] | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [banner, setBanner] = useState<string>("Loading sample data…");
+  const [results, setResults] = useState<ProductLoadResult[]>(samples);
+  const [banner, setBanner] = useState<string>(() => sampleBanner(samples));
 
   useEffect(() => {
-    let cancelled = false;
-    const params =
-      typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
-    const forceFixtures =
+    const params = new URLSearchParams(window.location.search);
+    const samplesOnly =
       !isLocalHost(window.location.hostname) ||
-      params?.get("fixtures") === "1" ||
-      params?.get("offline") === "1" ||
+      params.get("fixtures") === "1" ||
+      params.get("offline") === "1" ||
       process.env.NEXT_PUBLIC_DATA_PRODUCTS_USE_FIXTURES === "true";
+    if (samplesOnly) return;
 
+    let cancelled = false;
     (async () => {
-      setLoading(true);
-      const loaded = await fetchAllProducts({
-        useFixtures: forceFixtures,
-        timeoutMs: 3500,
-      });
+      const loaded = await fetchAllProducts({ useFixtures: false, timeoutMs: 3500 });
       if (cancelled) return;
       setResults(loaded);
       const apiCount = loaded.filter((r) => r.source === "api").length;
       const fixtureCount = loaded.filter((r) => r.source === "fixture").length;
-      setBanner(
-        forceFixtures
-          ? `Sample data · ${fixtureCount}/7 products · free-only · no external writes`
-          : `Loaded ${apiCount} from local APIs · ${fixtureCount} from sample data · free-only`,
-      );
-      setLoading(false);
+      setBanner(`Loaded ${apiCount} from local APIs · ${fixtureCount} from sample data · free-only`);
     })().catch(() => {
-      if (!cancelled) {
-        setBanner("Unable to load data products");
-        setLoading(false);
-      }
+      if (!cancelled) setBanner("Unable to load data products");
     });
 
     return () => {
@@ -280,15 +273,14 @@ export function LiveSystemsClient() {
     };
   }, []);
 
-  const showsLocalApi = results?.some((result) => result.source === "api") ?? false;
+  const showsLocalApi = results.some((result) => result.source === "api");
 
   const summaries = useMemo(
-    () => (results ? toHealthSummaries(results) : []),
+    () => toHealthSummaries(results),
     [results],
   );
 
   const stats = useMemo(() => {
-    if (!results) return null;
     const total = results.length;
     const active = results.filter((r) => r.state === "ready" || r.state === "stale").length;
     const points = results.reduce((sum, r) => sum + (r.envelope?.items.length ?? 0), 0);
@@ -304,7 +296,6 @@ export function LiveSystemsClient() {
   }, [results]);
 
   const sampleItems = useMemo(() => {
-    if (!results) return [] as Array<{ product: string; line: string }>;
     const lines: Array<{ product: string; line: string }> = [];
     for (const result of results) {
       const item = result.envelope?.items[0];
@@ -366,20 +357,18 @@ export function LiveSystemsClient() {
         </p>
       </motion.div>
 
-      {stats && (
-        <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 gap-4"
-          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={reducedMotion ? { duration: 0 } : { duration: 0.6 }}
-        >
-          <StatCard icon={Server} value={stats.total_sources} label="Data Products" color="bg-foreground" />
-          <StatCard icon={Activity} value={stats.active_sources} label="Ready / Stale" color="bg-secondary" />
-          <StatCard icon={AlertTriangle} value={stats.issue_sources} label="Empty / Issues" color="bg-muted" />
-          <StatCard icon={Database} value={stats.total_data_points} label="Records Loaded" color="bg-foreground/80" />
-        </motion.div>
-      )}
+      <motion.div
+        className="grid grid-cols-2 md:grid-cols-4 gap-4"
+        initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+        whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={reducedMotion ? { duration: 0 } : { duration: 0.6 }}
+      >
+        <StatCard icon={Server} value={stats.total_sources} label="Data Products" color="bg-foreground" />
+        <StatCard icon={Activity} value={stats.active_sources} label="Ready / Stale" color="bg-secondary" />
+        <StatCard icon={AlertTriangle} value={stats.issue_sources} label="Empty / Issues" color="bg-muted" />
+        <StatCard icon={Database} value={stats.total_data_points} label="Records Loaded" color="bg-foreground/80" />
+      </motion.div>
 
       <section>
         <div className="flex items-center gap-3 mb-6">
@@ -391,29 +380,17 @@ export function LiveSystemsClient() {
             </p>
           </div>
         </div>
-        {loading ? (
-          <div
-            className="flex items-center justify-center py-12 gap-2 text-muted-foreground"
-            role="status"
-            aria-live="polite"
-            aria-busy="true"
-          >
-            <Loader2 className="w-6 h-6 animate-spin" aria-hidden="true" />
-            <span>Loading product envelopes…</span>
-          </div>
-        ) : (
-          <div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
-            role="list"
-            aria-label="Data product health cards"
-          >
-            {summaries.map((summary, i) => (
-              <div key={summary.id} role="listitem">
-                <SourceCard summary={summary} index={i} />
-              </div>
-            ))}
-          </div>
-        )}
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+          role="list"
+          aria-label="Data product health cards"
+        >
+          {summaries.map((summary, i) => (
+            <div key={summary.id} role="listitem">
+              <SourceCard summary={summary} index={i} />
+            </div>
+          ))}
+        </div>
         <p className="text-xs text-muted-foreground mt-4 text-center">
           free_only={String(FREE_ONLY_DEFAULTS.freeOnly)} · allow_paid_providers=
           {String(FREE_ONLY_DEFAULTS.allowPaidProviders)} · allow_external_writes=

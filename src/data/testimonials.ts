@@ -18,16 +18,8 @@ export interface Testimonial {
 /** Add an entry only for a real person who agreed to be quoted, with `confirmed: true`. */
 export const testimonials: Testimonial[] = [];
 
-export function getTestimonialsByCategory(category: Testimonial['category']): Testimonial[] {
-  return publishedTestimonials.filter(t => t.category === category);
-}
-
 export function getFeaturedTestimonials(limit = 3): Testimonial[] {
   return publishedTestimonials.filter(t => t.featured).slice(0, limit);
-}
-
-export function getTestimonialCategories(): Testimonial['category'][] {
-  return ['client', 'colleague', 'partner', 'mentor'];
 }
 
 /** What the site may show. With no confirmed entry the page shows its empty state. */

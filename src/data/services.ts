@@ -3,7 +3,7 @@
  * packages on purpose: prices are not conversions of each other.
  * Change a price here only after the owner has approved it.
  */
-export interface Service {
+interface Service {
   id: string;
   name: string;
   /** Who it is for, or the problem it solves. */
@@ -14,7 +14,7 @@ export interface Service {
   excludes: string;
 }
 
-export interface ServicesContent {
+interface ServicesContent {
   title: string;
   description: string;
   intro: string;
@@ -31,7 +31,7 @@ export interface ServicesContent {
   contactLabel: string;
 }
 
-const FASTWORK = "https://fastwork.co/user/bookchaowalit";
+const FASTWORK = "https://fastwork.com/user/bookchaowalit";
 const STORE_CHECK = "https://seo-analyzer.bookchaowalit.com/store-check";
 
 const en: ServicesContent = {

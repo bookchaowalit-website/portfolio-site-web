@@ -6,9 +6,9 @@
 type Status = "live" | "archived" | "wip";
 type Evidence = "Live" | "Prototype" | "Internal System" | "Experiment";
 
-export type BadgeVariant = "solid" | "outline" | "dashed" | "dotted" | "archived" | "muted";
+type BadgeVariant = "solid" | "outline" | "dashed" | "dotted" | "archived" | "muted";
 
-export type ProjectBadge = { labelKey: string; variant: BadgeVariant };
+type ProjectBadge = { labelKey: string; variant: BadgeVariant };
 
 const evidenceBadge: Record<Evidence, ProjectBadge> = {
   Live: { labelKey: "evidence_live", variant: "solid" },
@@ -33,7 +33,7 @@ export const badgeClass: Record<BadgeVariant, string> = {
   muted: "border border-[#595959] text-[#595959] dark:border-[#b4b4b4] dark:text-[#b4b4b4]",
 };
 
-export type DemoState = "demo" | "offline" | "retired" | "none";
+type DemoState = "demo" | "offline" | "retired" | "none";
 
 /** "demo": link it. "offline": a live project whose host is down. "retired": archived, no demo. "none": no public URL (internal systems). */
 export function projectDemoState(project: { url: string; status: Status; demoUnavailable?: boolean }): DemoState {
@@ -43,7 +43,7 @@ export function projectDemoState(project: { url: string; status: Status; demoUna
   return project.status === "archived" ? "retired" : "offline";
 }
 
-export type UnavailableCopy = { cardNote: string; detailPreview: string; detailButton: string };
+type UnavailableCopy = { cardNote: string; detailPreview: string; detailButton: string };
 
 /**
  * Message keys for a project whose demo is not linked. An "offline" project has a deployment whose host is down

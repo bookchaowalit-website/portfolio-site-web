@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence } from "framer-motion";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "@/i18n/routing";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
@@ -26,8 +27,14 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
     return () => window.cancelAnimationFrame(frame);
   }, [children, pathname]);
 
+  // initial={false}: everything inside is drawn in place from the server HTML. Entry animations of
+  // single titles, notes and cards ran while the page was still loading, so they stuttered and kept
+  // the content hidden. The fade below brings the whole page in at once; hover effects still work.
+  // An AnimatePresence deeper in a page (menus, dialogs, filters) animates as it says itself.
   return (
+    <AnimatePresence initial={false}>
     <div
+      key="page"
       style={{
         opacity: reducedMotion || (!contentChanged && isVisible) ? 1 : 0,
         transform: reducedMotion || (!contentChanged && isVisible)
@@ -41,5 +48,6 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
     >
       {children}
     </div>
+    </AnimatePresence>
   );
 }

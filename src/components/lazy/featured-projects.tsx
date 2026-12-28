@@ -2,13 +2,14 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { getFeaturedCounts, getHomeFeaturedProjects, publicDemoUrl, publicSourceUrl, type AppProject } from "@/data/app-projects";
-import { localizeProject } from "@/data/project-text-th";
+import { localizeProject, textLang } from "@/data/project-text-th";
 import { ProjectStatusBadge } from "@/components/project-status-badge";
 import { SectionHeading, textLink } from "@/components/lazy/section-heading";
 import { Link } from "@/i18n/routing";
 
 function Work({ project, lead }: { project: AppProject; lead: boolean }) {
   const t = useTranslations("projects");
+  const locale = useLocale();
   const demo = publicDemoUrl(project);
   const source = publicSourceUrl(project);
   const page = { pathname: "/projects/[slug]", params: { slug: project.slug } } as const;
@@ -38,9 +39,9 @@ function Work({ project, lead }: { project: AppProject; lead: boolean }) {
             {project.name}
           </Link>
         </h3>
-        <p className="mt-2 text-base leading-relaxed text-pretty">{project.promise}</p>
+        <p lang={textLang(project.promise, locale)} className="mt-2 text-base leading-relaxed text-pretty">{project.promise}</p>
         {lead && project.problem && (
-          <p className="mt-2 text-base leading-relaxed text-muted-foreground text-pretty">{project.problem}</p>
+          <p lang={textLang(project.problem, locale)} className="mt-2 text-base leading-relaxed text-muted-foreground text-pretty">{project.problem}</p>
         )}
         <p className="mt-2 flex flex-wrap gap-x-6">
           <Link href={page} aria-label={`${t("readCaseStudy")} — ${project.name}`} className={textLink}>

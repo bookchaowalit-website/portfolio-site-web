@@ -8,7 +8,7 @@ import {
   allProjects,
   type AppProject,
 } from "@/data/app-projects";
-import { localizeProject } from "@/data/project-text-th";
+import { localizeProject, textLang } from "@/data/project-text-th";
 import { getProjectDomains, projectDomainMeta } from "@/data/project-domains";
 import { statusConfig } from "./status-config";
 import { SketchArrow } from "@/components/ui/notebook-elements";
@@ -17,6 +17,7 @@ import { projectDemoState, unavailableCopy } from "@/lib/project-badge";
 import {
   ArrowLeft,
   ArrowRight,
+  CircleCheck,
   ExternalLink,
   Github,
   Star,
@@ -129,11 +130,11 @@ export function ProjectDetailClient({ project, relatedBlogPosts = [] }: { projec
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-3 text-balance">
           {project.name}
         </h1>
-        <p className="text-lg text-muted-foreground leading-relaxed mb-4 max-w-2xl">
+        <p lang={textLang(project.promise ?? project.description, locale)} className="text-lg text-muted-foreground leading-relaxed mb-4 max-w-2xl">
           {project.promise ?? project.description}
         </p>
         {project.problem && (
-          <p className="text-sm text-foreground/80 leading-relaxed mb-8 max-w-2xl border-l-2 border-border pl-4">
+          <p lang={textLang(project.problem, locale)} className="text-sm text-foreground/80 leading-relaxed mb-8 max-w-2xl border-l-2 border-border pl-4">
             {project.problem}
           </p>
         )}
@@ -216,6 +217,17 @@ export function ProjectDetailClient({ project, relatedBlogPosts = [] }: { projec
               {t("viewSource")}
             </a>
           )}
+          {project.testRunUrl && (
+            <a
+              href={project.testRunUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-secondary text-foreground text-sm font-medium hover:bg-secondary/80 transition-colors"
+            >
+              <CircleCheck className="size-4" />
+              {t("viewTestRun")}
+            </a>
+          )}
         </div>
 
         {/* Screenshot, after the title and the buttons (2026-12-25 review: full bleed, it filled the first screen before the name) */}
@@ -274,7 +286,7 @@ export function ProjectDetailClient({ project, relatedBlogPosts = [] }: { projec
                           <Lightbulb className="size-4" />
                           {t("before")}
                         </h3>
-                        <p className="text-sm text-foreground/80 leading-relaxed">
+                        <p lang={textLang(project.caseStudy.challenge, locale)} className="text-sm text-foreground/80 leading-relaxed">
                           {project.caseStudy.challenge}
                         </p>
                       </div>
@@ -291,7 +303,7 @@ export function ProjectDetailClient({ project, relatedBlogPosts = [] }: { projec
                           <TrendingUp className="size-4" />
                           {t("after")}
                         </h3>
-                        <p className="text-sm text-foreground/80 leading-relaxed">
+                        <p lang={textLang(project.caseStudy.result, locale)} className="text-sm text-foreground/80 leading-relaxed">
                           {project.caseStudy.result}
                         </p>
                       </div>
@@ -304,7 +316,7 @@ export function ProjectDetailClient({ project, relatedBlogPosts = [] }: { projec
                       <Target className="size-4" />
                       {t("solution")}
                     </h3>
-                    <p className="text-sm text-foreground/80 leading-relaxed">
+                    <p lang={textLang(project.caseStudy.solution, locale)} className="text-sm text-foreground/80 leading-relaxed">
                       {project.caseStudy.solution}
                     </p>
                   </div>
@@ -314,7 +326,7 @@ export function ProjectDetailClient({ project, relatedBlogPosts = [] }: { projec
                     <h3 className="font-semibold mb-2 text-muted-foreground">
                       {t("tradeoffs")}
                     </h3>
-                    <p className="text-sm text-foreground/80 leading-relaxed">
+                    <p lang={textLang(project.caseStudy.tradeoff, locale)} className="text-sm text-foreground/80 leading-relaxed">
                       {project.caseStudy.tradeoff}
                     </p>
                   </div>
@@ -343,11 +355,11 @@ export function ProjectDetailClient({ project, relatedBlogPosts = [] }: { projec
                     href={{pathname: '/blog/[slug]', params: {slug: post.slug}}}
                     className="group border border-border p-4 hover:border-foreground/40 transition-colors"
                   >
-                    <h3 className="font-medium group-hover:underline mb-1 line-clamp-2">
+                    <h3 lang={textLang(post.title, locale)} className="font-medium group-hover:underline mb-1 line-clamp-2">
                       {post.title}
                     </h3>
                     {post.excerpt && (
-                      <p className="text-sm text-muted-foreground line-clamp-2">
+                      <p lang={textLang(post.excerpt, locale)} className="text-sm text-muted-foreground line-clamp-2">
                         {post.excerpt}
                       </p>
                     )}
@@ -379,7 +391,7 @@ export function ProjectDetailClient({ project, relatedBlogPosts = [] }: { projec
                     <h3 className="font-medium group-hover:underline mb-1">
                       {rp.name}
                     </h3>
-                    <p className="text-sm text-muted-foreground line-clamp-2 mb-2">
+                    <p lang={textLang(localizeProject(rp, locale).description, locale)} className="text-sm text-muted-foreground line-clamp-2 mb-2">
                       {localizeProject(rp, locale).description}
                     </p>
                     <div className="flex flex-wrap gap-1">

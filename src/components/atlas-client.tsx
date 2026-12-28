@@ -14,9 +14,10 @@ import {
   X, ArrowRight, Sparkles, Eye, Layers, Briefcase, ExternalLink,
   Github, Linkedin, Twitter, Activity, Globe
 } from "lucide-react";
+import { labelSize, MIN_LABEL_PX, placeLabels } from "@/lib/atlas-labels";
 import inventory from "@/content/domain-inventory.json";
 import { categoryMeta, allProjects, publicDemoUrl, type ProjectCategory } from "@/data/app-projects";
-import { localizeProject } from "@/data/project-text-th";
+import { localizeProject, textLang } from "@/data/project-text-th";
 
 // Map atlas categories → portfolio project categories
 const atlasToProjectCategories: Record<string, ProjectCategory[]> = {
@@ -41,7 +42,7 @@ function getPlatformIcon(url: string) {
     if (hostname.includes('dev.to')) return FileText;
     if (hostname.includes('medium.com')) return FileText;
     if (hostname.includes('upwork.com')) return Briefcase;
-    if (hostname.includes('fastwork.co')) return Briefcase;
+    if (hostname.includes('fastwork.')) return Briefcase;
     if (hostname.includes('bookchaowalit.com')) return Globe;
     return ExternalLink;
   } catch {
@@ -87,10 +88,15 @@ const depthColors: Record<string, string> = {
 };
 
 // ── Layout ──
+// On a phone the groups stand in two columns, each under its own title; on a wide screen in a ring.
+const PHONE_ROW = 175;
+const phoneGraph = { width: 380, height: PHONE_ROW * Math.ceil(inventory.categories.length / 2) };
+const wideGraph = { width: 900, height: 650 };
+
 function computeLayout(
   domains: typeof inventory.domains,
-  width: number,
-  height: number
+  { width, height }: { width: number; height: number },
+  phone: boolean
 ): DomainNode[] {
   const cx = width / 2;
   const cy = height / 2;
@@ -100,6 +106,13 @@ function computeLayout(
 
   const catPositions: Record<string, { x: number; y: number }> = {};
   categories.forEach((cat, i) => {
+    if (phone) {
+      catPositions[cat.id] = {
+        x: width * (i % 2 === 0 ? 0.25 : 0.75),
+        y: PHONE_ROW * (Math.floor(i / 2) + 0.56),
+      };
+      return;
+    }
     const angle = (2 * Math.PI * i) / catCount - Math.PI / 2;
     const rx = width * 0.33;
     const ry = height * 0.33;
@@ -155,10 +168,13 @@ export function AtlasClient() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [selectedDomain, setSelectedDomain] = useState<string | null>(null);
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState<boolean | null>(null); // null until the screen is measured
   const [viewMode, setViewMode] = useState<"graph" | "grid">("graph");
 
+  const [graphPx, setGraphPx] = useState<number | null>(null); // how wide the graph is drawn
+
   const panelRef = useRef<HTMLDivElement>(null);
+  const [graph, setGraph] = useState<SVGSVGElement | null>(null); // the graph leaves the page in the grid view
 
   // Close panel when clicking outside
   useEffect(() => {
@@ -185,12 +201,21 @@ export function AtlasClient() {
     return () => window.removeEventListener("resize", check);
   }, []);
 
-  const svgWidth = isMobile ? 380 : 900;
-  const svgHeight = isMobile ? 380 : 650;
+  useEffect(() => {
+    if (!graph) return;
+    const measure = () => setGraphPx(graph.clientWidth);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(graph);
+    return () => observer.disconnect();
+  }, [graph]);
+
+  const phone = isMobile === true;
+  const { width: svgWidth, height: svgHeight } = phone ? phoneGraph : wideGraph;
 
   const nodes = useMemo(
-    () => computeLayout(inventory.domains, svgWidth, svgHeight),
-    [svgWidth, svgHeight]
+    () => computeLayout(inventory.domains, phone ? phoneGraph : wideGraph, phone),
+    [phone]
   );
 
   const edges = useMemo(() => {
@@ -255,6 +280,43 @@ export function AtlasClient() {
     );
   }, [edges, activeCategory]);
 
+  // Names keep a readable size on the screen however small the graph is drawn.
+  const scale = graphPx ? graphPx / svgWidth : MIN_LABEL_PX / 9;
+  const titleSize = labelSize(10, scale);
+  const nameSize = labelSize(9, scale);
+  const { titleAt, nameAt } = useMemo(() => {
+    const titles = inventory.categories.flatMap((cat, i) => {
+      const catNodes = nodes.filter((n) => n.category === cat.id);
+      if (catNodes.length === 0) return [];
+      return {
+        id: cat.id,
+        text: cat.label,
+        x: phone ? svgWidth * (i % 2 === 0 ? 0.25 : 0.75) : catNodes.reduce((sum, n) => sum + n.x, 0) / catNodes.length,
+        y: phone
+          ? PHONE_ROW * Math.floor(i / 2) + titleSize + 4
+          : catNodes.reduce((sum, n) => sum + n.y, 0) / catNodes.length - 45,
+      };
+    });
+    return placeLabels(titles, filteredNodes, {
+      titleSize,
+      nameSize,
+      width: svgWidth,
+      height: svgHeight,
+      named: (node) => node.radius > 12,
+      mayCoverNamed: !phone,
+    });
+  }, [nodes, filteredNodes, titleSize, nameSize, svgWidth, svgHeight, phone]);
+
+  // The name of the circle that is pointed at or selected goes before the names it would cover.
+  const showsName = (id: string) => {
+    if (id === hoveredNode) return true;
+    if (hoveredNode && nameAt.get(hoveredNode)?.covers.includes(id)) return false;
+    if (id === selectedDomain) return true;
+    const selectedShows = selectedDomain && !(hoveredNode && nameAt.get(hoveredNode)?.covers.includes(selectedDomain));
+    if (selectedShows && nameAt.get(selectedDomain)?.covers.includes(id)) return false;
+    return nameAt.get(id)?.free ?? false;
+  };
+
   const stats = inventory.summaryStats;
   const totalFiles = inventory.domains.reduce((s, d) => s + d.fileCount, 0);
 
@@ -306,7 +368,7 @@ export function AtlasClient() {
             <div className="flex flex-col items-center gap-1">
               <div className="text-primary">{stat.icon}</div>
               <div className="text-2xl font-bold">{stat.value}</div>
-              <div className="text-[11px] text-muted-foreground">{stat.label}</div>
+              <div className="text-xs text-muted-foreground">{stat.label}</div>
             </div>
           </StickyNote>
         ))}
@@ -353,7 +415,7 @@ export function AtlasClient() {
               className="px-3 py-1 text-xs font-medium transition-all"
               style={{
                 backgroundColor: activeCategory === cat.id ? "var(--foreground)" : "transparent",
-                color: activeCategory === cat.id ? "var(--background)" : categoryColors[cat.id],
+                color: activeCategory === cat.id ? "var(--background)" : "var(--foreground)",
                 border: `1.5px solid ${activeCategory === cat.id ? "var(--foreground)" : categoryColors[cat.id]}`,
               }}
             >
@@ -364,7 +426,7 @@ export function AtlasClient() {
       </div>
 
       {/* ── GRAPH VIEW ── */}
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         {viewMode === "graph" && (
           <motion.div
             key="graph"
@@ -376,33 +438,13 @@ export function AtlasClient() {
           >
             <div className="relative bg-secondary/20 border border-border/50 overflow-hidden">
               <svg
+                ref={setGraph}
                 viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-                className="w-full"
-                style={{ minHeight: isMobile ? 300 : 500 }}
+                // The server draws the wide graph. On a phone its place is kept but it shows only once
+                // the phone layout is known, so the nodes do not jump.
+                className={`w-full min-h-[300px] max-md:aspect-[380/700] md:min-h-[500px] ${isMobile === null || graphPx === null ? "max-md:invisible" : ""}`}
                 onClick={() => setSelectedDomain(null)}
               >
-                {/* Category labels */}
-                {inventory.categories.map((cat) => {
-                  const catNodes = nodes.filter((n) => n.category === cat.id);
-                  if (catNodes.length === 0) return null;
-                  const avgX = catNodes.reduce((s, n) => s + n.x, 0) / catNodes.length;
-                  const avgY = catNodes.reduce((s, n) => s + n.y, 0) / catNodes.length;
-                  const isActive = activeCategory === "all" || activeCategory === cat.id;
-                  return (
-                    <text
-                      key={cat.id}
-                      x={avgX}
-                      y={avgY - (isMobile ? 30 : 45)}
-                      textAnchor="middle"
-                      className="text-[10px] font-semibold pointer-events-none select-none"
-                      fill={isActive ? categoryColors[cat.id] : "#999"}
-                      opacity={isActive ? 0.8 : 0.25}
-                    >
-                      {cat.label}
-                    </text>
-                  );
-                })}
-
                 {/* Same-category edges */}
                 <g>
                   {filteredEdges.map((edge, i) => {
@@ -460,6 +502,7 @@ export function AtlasClient() {
                       onMouseLeave={() => setHoveredNode(null)}
                       onClick={(e) => { e.stopPropagation(); handleNodeClick(node.id); }}
                       className="cursor-pointer"
+                      data-name={node.name}
                       opacity={dimmed ? 0.15 : 1}
                     >
                       {/* Glow for selected */}
@@ -492,22 +535,60 @@ export function AtlasClient() {
                         }}
                         style={{ transformOrigin: `${node.x}px ${node.y}px` }}
                       />
-                      {/* Label */}
-                      {(node.radius > 12 || isHovered || isSelected) && (
-                        <text
-                          x={node.x}
-                          y={node.y + node.radius + 13}
-                          textAnchor="middle"
-                          className="text-[9px] fill-foreground pointer-events-none select-none"
-                          fontWeight={isHovered || isSelected ? 600 : 400}
-                          opacity={isHovered || isSelected ? 1 : 0.65}
-                        >
-                          {node.name}
-                        </text>
-                      )}
                     </g>
                   );
                 })}
+
+                {/* Category labels. Names wait until the graph is measured, so they do not move,
+                    and lie over all circles. */}
+                <g visibility={graphPx === null ? "hidden" : undefined}>
+                {inventory.categories.map((cat) => {
+                  const at = titleAt.get(cat.id);
+                  if (!at) return null;
+                  const isActive = activeCategory === "all" || activeCategory === cat.id;
+                  return (
+                    <text
+                      key={cat.id}
+                      x={at.x}
+                      y={at.y}
+                      textAnchor="middle"
+                      fontSize={titleSize}
+                      className="font-semibold pointer-events-none select-none"
+                      fill={isActive ? "var(--foreground)" : "var(--muted-foreground)"}
+                      // An edge in the page colour keeps the letters clear where they cross a circle.
+                      stroke="var(--background)"
+                      strokeWidth={titleSize / 3}
+                      strokeLinejoin="round"
+                      paintOrder="stroke"
+                    >
+                      {cat.label}
+                    </text>
+                  );
+                })}
+                </g>
+
+                {/* Names, over all circles */}
+                <g className="pointer-events-none" visibility={graphPx === null ? "hidden" : undefined}>
+                  {filteredNodes.map((node) => {
+                    const label = nameAt.get(node.id);
+                    if (!label || !showsName(node.id)) return null;
+                    const active = hoveredNode === node.id || selectedDomain === node.id;
+                    return (
+                      <text
+                        key={node.id}
+                        x={label.x}
+                        y={label.y}
+                        textAnchor="middle"
+                        fontSize={nameSize}
+                        className="fill-foreground select-none"
+                        fontWeight={active ? 600 : 400}
+                        opacity={active ? 1 : 0.65}
+                      >
+                        {node.name}
+                      </text>
+                    );
+                  })}
+                </g>
               </svg>
 
               {/* Hover tooltip */}
@@ -587,17 +668,17 @@ export function AtlasClient() {
                         <div className="flex items-center gap-2">
                           <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: catColor }} />
                           <h3 className="text-sm font-bold">{domain.name}</h3>
-                          <Badge variant="secondary" className="text-[10px] ml-auto shrink-0">{domain.depth}</Badge>
+                          <Badge variant="secondary" className="text-xs ml-auto shrink-0">{domain.depth}</Badge>
                         </div>
                         <p className="text-xs text-muted-foreground line-clamp-2">{domain.description}</p>
-                        <div className="flex gap-3 text-[11px] text-muted-foreground">
+                        <div className="flex gap-3 text-xs text-muted-foreground">
                           <span>{domain.fileCount.toLocaleString()} files</span>
                           <span>{domain.subdirectories.length} folders</span>
                         </div>
                         {domain.integrations.length > 0 && (
                           <div className="flex flex-wrap gap-1">
                             {domain.integrations.slice(0, 3).map((int) => (
-                              <Badge key={int} variant="outline" className="text-[10px]">{int}</Badge>
+                              <Badge key={int} variant="outline" className="text-xs">{int}</Badge>
                             ))}
                           </div>
                         )}
@@ -645,19 +726,19 @@ export function AtlasClient() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
                 <div className="bg-secondary/40 p-3 text-center">
                   <div className="text-lg font-bold">{selectedData.fileCount.toLocaleString()}</div>
-                  <div className="text-[11px] text-muted-foreground">{t("files")}</div>
+                  <div className="text-xs text-muted-foreground">{t("files")}</div>
                 </div>
                 <div className="bg-secondary/40 p-3 text-center">
                   <div className="text-lg font-bold">{selectedData.subdirectories.length}</div>
-                  <div className="text-[11px] text-muted-foreground">{t("subdirectories")}</div>
+                  <div className="text-xs text-muted-foreground">{t("subdirectories")}</div>
                 </div>
                 <div className="bg-secondary/40 p-3 text-center">
                   <div className="text-lg font-bold">{selectedData.integrations.length}</div>
-                  <div className="text-[11px] text-muted-foreground">{t("integrations")}</div>
+                  <div className="text-xs text-muted-foreground">{t("integrations")}</div>
                 </div>
                 <div className="bg-secondary/40 p-3 text-center">
                   <div className="text-lg font-bold">{selectedData.notableArtifacts.length}</div>
-                  <div className="text-[11px] text-muted-foreground">{t("artifacts")}</div>
+                  <div className="text-xs text-muted-foreground">{t("artifacts")}</div>
                 </div>
               </div>
 
@@ -776,10 +857,10 @@ export function AtlasClient() {
                                 </a>
                               )}
                             </div>
-                            <p className="text-xs text-muted-foreground line-clamp-2 mb-2">{localizeProject(project, locale).description}</p>
+                            <p lang={textLang(localizeProject(project, locale).description, locale)} className="text-xs text-muted-foreground line-clamp-2 mb-2">{localizeProject(project, locale).description}</p>
                             <div className="flex flex-wrap gap-1">
                               {project.tech.slice(0, 3).map(tech => (
-                                <Badge key={tech} variant="outline" className="text-[10px] px-1.5 py-0">{tech}</Badge>
+                                <Badge key={tech} variant="outline" className="text-xs px-1.5 py-0">{tech}</Badge>
                               ))}
                             </div>
                           </div>
@@ -826,7 +907,7 @@ export function AtlasClient() {
                   {item.domains.map((d) => {
                     const domain = inventory.domains.find((dom) => dom.id === d);
                     return domain ? (
-                      <Badge key={d} variant="secondary" className="text-[10px]">{domain.name}</Badge>
+                      <Badge key={d} variant="secondary" className="text-xs">{domain.name}</Badge>
                     ) : null;
                   })}
                 </div>
