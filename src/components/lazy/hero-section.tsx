@@ -40,7 +40,8 @@ export function HeroSection() {
       </div>
       </div>
 
-      {/* Large screens only: on a phone the first project follows right after the buttons. */}
+      {/* Large screens only: on a phone the first project follows right after the buttons.
+          Lazy, not preloaded, so a phone does not download a picture it never shows. */}
       <figure className="hidden lg:block">
         <a
           href="https://bookchaowalit.com/demos/serum.html"
@@ -48,7 +49,7 @@ export function HeroSection() {
           rel="noopener noreferrer"
           className="block border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
         >
-          <Image src="/demos/serum/rose-evening.webp" alt={t("heroPictureAlt")} width={1600} height={900} className="aspect-[4/3] w-full object-cover" unoptimized priority />
+          <Image src="/demos/serum/rose-evening.webp" alt={t("heroPictureAlt")} width={1600} height={900} className="aspect-[4/3] w-full object-cover" unoptimized loading="lazy" fetchPriority="high" />
         </a>
         <figcaption className="mt-3 font-[family-name:var(--font-script)] text-lg leading-snug [&:lang(th)]:leading-[1.6]">{t("heroPictureCaption")}</figcaption>
       </figure>
