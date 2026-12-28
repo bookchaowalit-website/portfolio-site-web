@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "@/i18n/routing";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useTranslations } from "next-intl";
@@ -20,8 +20,10 @@ export function Footer() {
   const hoverPrimary = reducedMotion ? {} : { y: -3, scale: 1.08 };
   const hoverSecondary = reducedMotion ? {} : { y: -2, scale: 1.05 };
 
+  // initial={false}: drawn in place, like the page above it (see PageTransition).
   return (
-    <footer className="mt-16 py-12">
+    <AnimatePresence initial={false}>
+    <footer key="footer" className="mt-16 py-12">
         <div className="container mx-auto px-4">
           <div className="text-center space-y-6">
             {/* Hand-drawn title */}
@@ -335,5 +337,6 @@ export function Footer() {
           </div>
         </div>
       </footer>
+    </AnimatePresence>
   );
 }

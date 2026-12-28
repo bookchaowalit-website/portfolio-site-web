@@ -8,7 +8,6 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { MixedTypographyTitle, NotebookSectionHeader } from "@/components/ui/mixed-typography";
 import { SketchyFrame, StickyNote } from "@/components/ui/notebook-elements";
-import { AnimatePresence } from "framer-motion";
 import { useState, useMemo, useCallback } from "react";
 import { TURNSTILE_SITE_KEY, TurnstileWidget } from "@/components/turnstile-widget";
 import { useLocale, useTranslations } from "next-intl";
@@ -130,12 +129,8 @@ export function ContactClient() {
     }
   };
 
-  // initial={false}: the title, frame, headings and note are drawn in place from the server HTML.
-  // Their entry animations ran while the page was still loading, so they stuttered and hid the
-  // title for over a second. PageTransition still fades the page in; hover effects still work.
   return (
-    <AnimatePresence initial={false}>
-    <div key="contact" className="container mx-auto px-4 py-8 max-w-4xl">
+    <div className="container mx-auto px-4 py-8 max-w-4xl">
       <div className="text-center space-y-8 mb-12">
         <div>
           <MixedTypographyTitle as="h1"
@@ -447,6 +442,5 @@ export function ContactClient() {
         </div>
       </div>
     </div>
-    </AnimatePresence>
   );
 }
