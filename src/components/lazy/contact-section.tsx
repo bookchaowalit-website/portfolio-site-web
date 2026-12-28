@@ -34,9 +34,8 @@ export function ContactSection() {
 
       <motion.div
         initial={reducedMotion ? false : { rotate: 1 }}
-        whileInView={{ rotate: -0.5 }}
+        animate={{ rotate: -0.5 }}
         transition={reducedMotion ? { duration: 0 } : { duration: 0.8, delay: 0.2 }}
-        viewport={{ once: true }}
       >
         <SketchyFrame variant="double">
           <div className="p-8">

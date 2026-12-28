@@ -46,10 +46,17 @@ for (const locale of ['th', 'en']) {
     });
 
     test(`/${locale}${path} does not move while it starts`, async ({ page }) => {
-      await page.addInitScript(() => {
+      await page.addInitScript((watchPushes) => {
         const last = new Map<Element, string>();
         const moved = new Set<string>();
         Object.assign(window, { movedParts: moved });
+        // Parts pushed aside by something that arrives late, the top menu included. Thai pages only:
+        // the English ones swap in their handwriting font just after the first paint.
+        if (watchPushes) new PerformanceObserver((list) => {
+          for (const shift of list.getEntries() as (PerformanceEntry & { sources: { node?: Node }[] })[]) {
+            moved.add(`pushed: ${shift.sources.map(({ node }) => (node?.textContent ?? '').trim().slice(0, 30)).join(' / ')}`);
+          }
+        }).observe({ type: 'layout-shift', buffered: true });
         const look = () => {
           requestAnimationFrame(look);
           // Only what a visitor can see counts: before the first paint the styles are still loading.
@@ -67,8 +74,9 @@ for (const locale of ['th', 'en']) {
           }
         };
         requestAnimationFrame(look);
-      });
-      await page.goto(`/${locale}${path}`);
+      }, locale === 'th');
+      // On a local address the data demo asks the local APIs; visitors only get the samples.
+      await page.goto(`/${locale}${path}${path === '/live-systems' ? '?fixtures=1' : ''}`);
       await page.waitForTimeout(2000);
       const moved = await page.evaluate(() => [...(window as unknown as { movedParts: Set<string> }).movedParts]);
       expect(moved).toEqual([]);

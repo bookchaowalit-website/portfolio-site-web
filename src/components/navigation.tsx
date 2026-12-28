@@ -17,14 +17,13 @@ import { ThemeToggle } from './theme-toggle';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 
+// Drawn on the server too: when their buttons arrived later they pushed the menu to the left.
 const CommandPalette = dynamic(
   () => import('./command-palette').then((mod) => ({ default: mod.CommandPalette })),
-  { ssr: false, loading: () => null },
 );
 
 const HelpDialog = dynamic(
   () => import('./help-dialog').then((mod) => ({ default: mod.HelpDialog })),
-  { ssr: false, loading: () => null },
 );
 
 
