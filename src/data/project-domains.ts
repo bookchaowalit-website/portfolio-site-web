@@ -100,7 +100,7 @@ export const projectDomainMeta: Record<
 };
 
 /** Redirects the first taxonomy's broad IDs to the workspace IDs. */
-export const legacyProjectDomainRedirects: Record<string, ProjectDomain> = {
+const legacyProjectDomainRedirects: Record<string, ProjectDomain> = {
   development: "book-dev",
   "ai-data": "book-ai",
   science: "book-science",
@@ -113,7 +113,7 @@ export const legacyProjectDomainRedirects: Record<string, ProjectDomain> = {
   community: "book-community",
 };
 
-export function isProjectDomain(value: string): value is ProjectDomain {
+function isProjectDomain(value: string): value is ProjectDomain {
   return projectDomainOrder.includes(value as ProjectDomain);
 }
 

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const ogSize = { width: 1200, height: 630 };
+const ogSize = { width: 1200, height: 630 };
 
 export function renderOgImage({
   title,

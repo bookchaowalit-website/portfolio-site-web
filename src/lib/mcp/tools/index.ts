@@ -11,7 +11,7 @@ import { getContactInfoTool, handleGetContactInfo } from './get-contact-info';
 import { getBlogPostTool, handleGetBlogPost } from './get-blog-post';
 
 // Tool definitions
-export const mcpTools = [
+const mcpTools = [
   getProjectsTool,
   getSkillsTool,
   getBlogPostsTool,

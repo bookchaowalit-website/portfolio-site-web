@@ -8,7 +8,7 @@
 import { loadPostHog } from './posthog-adapter.ts'
 
 export const PRODUCT = 'portfolio'
-export const DEFAULT_HOST = 'https://eu.i.posthog.com'
+const DEFAULT_HOST = 'https://eu.i.posthog.com'
 export const CONSENT_KEY = 'portfolio.analytics-consent.v1'
 // Set while PostHog holds an identified user, so a sign-out seen on a later
 // page load still resets it. The portfolio has no sign-in today, so nothing
@@ -31,7 +31,7 @@ export interface AnalyticsAdapter {
   reset(): void
 }
 
-export type AdapterLoader = (_config: AnalyticsConfig) => Promise<AnalyticsAdapter>
+type AdapterLoader = (_config: AnalyticsConfig) => Promise<AnalyticsAdapter>
 
 type StorageLike = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 type PropRule = readonly string[] | RegExp
@@ -137,7 +137,7 @@ function browserStorage(): StorageLike | null {
 // (src/lib/consent-boot.ts) can hide the server-rendered banner for visitors
 // who already chose. One year; Lax; Secure on HTTPS. It holds only
 // "granted" or "denied".
-export type CookieJar = { get(_name: string): string | null; set(_name: string, _value: string): void }
+type CookieJar = { get(_name: string): string | null; set(_name: string, _value: string): void }
 
 const ONE_YEAR_S = 60 * 60 * 24 * 365
 
@@ -277,6 +277,6 @@ export function createAnalytics({
   }
 }
 
-export type Analytics = ReturnType<typeof createAnalytics>
+type Analytics = ReturnType<typeof createAnalytics>
 
 export const analytics: Analytics = createAnalytics({ config: readConfig(), load: loadPostHog })

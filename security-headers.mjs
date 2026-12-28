@@ -23,7 +23,7 @@ export function buildContentSecurityPolicy({ dev = process.env.NODE_ENV === 'dev
 }
 
 /** @type {string} */
-export const contentSecurityPolicy = buildContentSecurityPolicy();
+const contentSecurityPolicy = buildContentSecurityPolicy();
 
 /** @type {{ key: string, value: string }[]} */
 export const securityHeaders = [

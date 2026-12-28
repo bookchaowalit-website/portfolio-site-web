@@ -18,6 +18,8 @@ const colors = {
 };
 
 function log(message, color = 'reset') {
+  // Every failure is printed with a cross; one is enough for the command to fail.
+  if (message.startsWith('✗')) process.exitCode = 1;
   console.log(`${colors[color]}${message}${colors.reset}`);
 }
 
@@ -33,7 +35,7 @@ async function testGet(endpoint, title) {
     const response = await fetch(endpoint);
     const data = await response.json();
 
-    log(`✓ Status: ${response.status}`, 'green');
+    log(`${response.ok ? '✓' : '✗'} Status: ${response.status}`, response.ok ? 'green' : 'red');
     log(`✓ Response:`, 'cyan');
     console.log(JSON.stringify(data, null, 2));
     return data;
@@ -131,6 +133,10 @@ async function runTests() {
   await testMcpTool('get_github_repos', { limit: 5 }, 'Test 8: Get GitHub Repos');
 
   // Summary
+  if (process.exitCode) {
+    section('Some tests failed: see ✗ above');
+    return;
+  }
   section('✅ Test Suite Complete');
   log(`\nYour MCP server is running at:`, 'cyan');
   log(`  ${MCP_ENDPOINT}`, 'bright');

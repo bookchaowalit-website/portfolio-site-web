@@ -1,7 +1,7 @@
 import type { AppProject, CaseStudy } from "./app-projects.ts";
 import { productTextTh } from "./products.ts";
 
-export type ProjectText = Required<Pick<AppProject, "description" | "promise" | "problem">> & {
+type ProjectText = Required<Pick<AppProject, "description" | "promise" | "problem">> & {
   caseStudy: Required<CaseStudy>;
 };
 

@@ -6,9 +6,9 @@ import type { Consent } from '@/lib/browser-analytics'
 // the choice can be changed later from "Analytics choices". Text comes from
 // messages/{en,th}.json (analyticsConsent) through the provider. No imports
 // besides React types, so the test can render it without the app.
-export type PanelState = 'hidden' | 'banner' | 'choices'
+type PanelState = 'hidden' | 'banner' | 'choices'
 
-export type ConsentText = {
+type ConsentText = {
   region: string
   title: string
   body: string

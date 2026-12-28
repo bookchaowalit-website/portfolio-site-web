@@ -2,9 +2,9 @@
 // stay as the older option. With neither configured the form is hidden and the API refuses,
 // so nobody is told "subscribed" while their address goes nowhere.
 
-export type NewsletterProvider = "kit" | "resend";
+type NewsletterProvider = "kit" | "resend";
 type Env = Record<string, string | undefined>;
-export type SubscribeResult = { ok: true } | { ok: false; status: number };
+type SubscribeResult = { ok: true } | { ok: false; status: number };
 
 const KIT_API = "https://api.kit.com/v4";
 const RESEND_API = "https://api.resend.com";
@@ -44,7 +44,7 @@ export async function subscribeKit(
   return { ok: true };
 }
 
-export async function subscribeResend(
+async function subscribeResend(
   email: string,
   apiKey: string,
   audienceId: string,
