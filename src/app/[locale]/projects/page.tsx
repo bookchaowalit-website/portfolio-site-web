@@ -5,11 +5,12 @@ import { ProjectsClient } from '@/components/projects-client';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
 import { allProjects, problemLaneOrder, type ProblemLane } from '@/data/app-projects';
+import { parseProjectShow } from '@/lib/project-catalog';
 import { JsonLd } from "@/components/json-ld";
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ page?: string | string[]; q?: string | string[]; focus?: string | string[] }>;
+  searchParams: Promise<{ page?: string | string[]; q?: string | string[]; focus?: string | string[]; show?: string | string[] }>;
 };
 
 function firstQueryValue(value: string | string[] | undefined): string | undefined {
@@ -136,6 +137,7 @@ export default async function Projects({ params, searchParams }: Props) {
       <JsonLd data={jsonLd} />
       <ProjectsClient
         initialLane={parseLane(query.focus)}
+        initialShow={parseProjectShow(firstQueryValue(query.show))}
         initialPage={parsePage(query.page)}
         initialSearch={firstQueryValue(query.q)}
       />

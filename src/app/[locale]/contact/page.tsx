@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 
   const seoDescriptions = {
-    en: "Ready to collaborate on your next project? Contact Chaowalit Greepoke, Bangkok-based Generalist specializing in AI integration, full-stack development, and SEO optimization. Quick response within 24-48 hours.",
-    th: "พร้อมที่จะร่วมงานในโครงการต่อไปของคุณหรือยัง? ติดต่อเชาวลิต กรีโภค Generalist จากกรุงเทพฯ ที่เชี่ยวชาญด้านการรวม AI, การพัฒนา full-stack และการเพิ่มประสิทธิภาพ SEO ตอบกลับอย่างรวดเร็วภายใน 24-48 ชั่วโมง"
+    en: "Ready to collaborate on your next project? Contact Chaowalit Greepoke, Bangkok-based Generalist specializing in AI integration, full-stack development, and SEO optimization. Replies within 24-48 hours.",
+    th: "พร้อมที่จะร่วมงานในโครงการต่อไปของคุณหรือยัง? ติดต่อเชาวลิต กรีโภค Generalist จากกรุงเทพฯ ที่เชี่ยวชาญด้านการรวม AI, การพัฒนา full-stack และการเพิ่มประสิทธิภาพ SEO ตอบกลับภายใน 24-48 ชั่วโมง"
   };
 
   return {

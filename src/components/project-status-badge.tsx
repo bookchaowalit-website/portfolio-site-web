@@ -11,7 +11,7 @@ export function ProjectStatusBadge({ project, className = "" }: { project: AppPr
   return (
     <span
       data-badge={badge.variant}
-      className={`inline-flex shrink-0 items-center whitespace-nowrap px-1.5 py-0.5 font-mono text-xs uppercase tracking-wider ${badgeClass[badge.variant]} ${className}`}
+      className={`inline-flex shrink-0 items-center whitespace-nowrap px-1.5 py-0.5 font-mono text-sm uppercase tracking-wider ${badgeClass[badge.variant]} ${className}`}
     >
       {t(badge.labelKey)}
     </span>

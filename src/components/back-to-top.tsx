@@ -11,7 +11,8 @@ export function BackToTop() {
 
   useEffect(() => {
     function toggle() {
-      setVisible(window.scrollY > 400);
+      // After a full screen, so it never lies over the search box or a form at the top of a page.
+      setVisible(window.scrollY > window.innerHeight);
     }
     window.addEventListener("scroll", toggle, { passive: true });
     toggle();
@@ -26,7 +27,7 @@ export function BackToTop() {
     <button
       onClick={scrollToTop}
       className={cn(
-        "fixed bottom-[calc(1.5rem+var(--consent-bar-h,0px))] right-6 z-30 rounded-full min-h-[44px] min-w-[44px] h-[44px] w-[44px] inline-flex items-center justify-center p-3 shadow-lg",
+        "fixed bottom-[calc(1.5rem+var(--consent-bar-h,0px))] right-6 z-30 min-h-[44px] min-w-[44px] h-[44px] w-[44px] inline-flex items-center justify-center p-3 shadow-lg",
         "bg-primary text-primary-foreground hover:bg-primary/90",
         "transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
