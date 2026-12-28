@@ -70,15 +70,15 @@ export function placeLabels(
     nameSize,
     width,
     height,
-    circles,
+    named,
     mayCoverNamed,
   }: {
     titleSize: number;
     nameSize: number;
     width: number;
     height: number;
-    /** Every circle that is drawn, also those without a name. */
-    circles: LabelNode[];
+    /** Which nodes show their name all the time when there is room. */
+    named: (node: LabelNode) => boolean;
     /** Whether a name may lie on another named circle when it has no better place. */
     mayCoverNamed: boolean;
   }
@@ -91,30 +91,46 @@ export function placeLabels(
     taken.push(boxAt(title.text, at, titleSize));
   }
 
-  const nameAt = new Map<string, Point & { free: boolean }>();
+  const inTitles = [...taken];
+  const namedNodes = nodes.filter(named);
+  const placed = new Map<string, { at: Point; box: Box; free: boolean }>();
   for (const node of [...nodes].sort((a, b) => b.radius - a.radius)) {
     const x = inside(node.name, node.x, nameSize, width);
     const side = node.radius + 4 + (node.name.length * nameSize * LETTER_WIDTH) / 2;
-    const below = { x, y: node.y + node.radius + nameSize + 4 };
     const places = [
-      below,
+      { x, y: node.y + node.radius + nameSize + 4 },
       { x, y: node.y - node.radius - 5 },
       { x: node.x + side, y: node.y + nameSize * 0.35 },
       { x: node.x - side, y: node.y + nameSize * 0.35 },
     ].map((at) => ({ at, box: boxAt(node.name, at, nameSize) }));
-    const free = places.filter(
+    const allowed = places.filter(
       ({ box }) =>
         box.left >= -1 &&
         box.right <= width + 1 &&
         box.top >= 0 &&
         box.bottom <= height &&
-        !taken.some((other) => overlap(box, other))
+        !inTitles.some((title) => overlap(box, title))
     );
+    const free = allowed.filter(({ box }) => !taken.some((other) => overlap(box, other)));
     const clearOf = (others: LabelNode[]) =>
       free.find(({ box }) => !others.some((other) => coversCircle(box, other)));
-    const best = (clearOf(circles) ?? clearOf(nodes) ?? (mayCoverNamed ? free[0] : undefined))?.at;
-    nameAt.set(node.id, { ...(best ?? below), free: Boolean(best) });
-    if (best) taken.push(boxAt(node.name, best, nameSize));
+    const best = named(node)
+      ? (clearOf(nodes) ?? clearOf(namedNodes) ?? (mayCoverNamed ? free[0] : undefined))
+      : undefined;
+    if (best) taken.push(best.box);
+    placed.set(node.id, { ...(best ?? free[0] ?? allowed[0] ?? places[0]), free: Boolean(best) });
   }
+
+  // `covers` lists the names that must make way while this one is shown.
+  const nameAt = new Map(
+    [...placed].map(([id, { at, box, free }]) => [
+      id,
+      {
+        ...at,
+        free,
+        covers: [...placed].filter(([other, { box: b }]) => other !== id && overlap(box, b)).map(([other]) => other),
+      },
+    ])
+  );
   return { titleAt, nameAt };
 }

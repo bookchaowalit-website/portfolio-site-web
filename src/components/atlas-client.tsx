@@ -174,7 +174,7 @@ export function AtlasClient() {
   const [graphPx, setGraphPx] = useState<number | null>(null); // how wide the graph is drawn
 
   const panelRef = useRef<HTMLDivElement>(null);
-  const graphRef = useRef<SVGSVGElement>(null);
+  const [graph, setGraph] = useState<SVGSVGElement | null>(null); // the graph leaves the page in the grid view
 
   // Close panel when clicking outside
   useEffect(() => {
@@ -195,14 +195,20 @@ export function AtlasClient() {
   }, [selectedDomain]);
 
   useEffect(() => {
-    const check = () => {
-      setIsMobile(window.innerWidth < 768);
-      if (graphRef.current) setGraphPx(graphRef.current.clientWidth);
-    };
+    const check = () => setIsMobile(window.innerWidth < 768);
     check();
     window.addEventListener("resize", check);
     return () => window.removeEventListener("resize", check);
-  }, [viewMode]);
+  }, []);
+
+  useEffect(() => {
+    if (!graph) return;
+    const measure = () => setGraphPx(graph.clientWidth);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(graph);
+    return () => observer.disconnect();
+  }, [graph]);
 
   const phone = isMobile === true;
   const { width: svgWidth, height: svgHeight } = phone ? phoneGraph : wideGraph;
@@ -291,15 +297,24 @@ export function AtlasClient() {
           : catNodes.reduce((sum, n) => sum + n.y, 0) / catNodes.length - 45,
       };
     });
-    return placeLabels(titles, filteredNodes.filter((n) => n.radius > 12), {
+    return placeLabels(titles, filteredNodes, {
       titleSize,
       nameSize,
       width: svgWidth,
       height: svgHeight,
-      circles: filteredNodes,
+      named: (node) => node.radius > 12,
       mayCoverNamed: !phone,
     });
   }, [nodes, filteredNodes, titleSize, nameSize, svgWidth, svgHeight, phone]);
+
+  // The name of the circle that is pointed at or selected goes before the names it would cover.
+  const showsName = (id: string) => {
+    if (id === hoveredNode) return true;
+    if (hoveredNode && nameAt.get(hoveredNode)?.covers.includes(id)) return false;
+    if (id === selectedDomain) return true;
+    if (selectedDomain && nameAt.get(selectedDomain)?.covers.includes(id)) return false;
+    return nameAt.get(id)?.free ?? false;
+  };
 
   const stats = inventory.summaryStats;
   const totalFiles = inventory.domains.reduce((s, d) => s + d.fileCount, 0);
@@ -422,11 +437,11 @@ export function AtlasClient() {
           >
             <div className="relative bg-secondary/20 border border-border/50 overflow-hidden">
               <svg
-                ref={graphRef}
+                ref={setGraph}
                 viewBox={`0 0 ${svgWidth} ${svgHeight}`}
                 // The server draws the wide graph. On a phone its place is kept but it shows only once
                 // the phone layout is known, so the nodes do not jump.
-                className={`w-full min-h-[300px] max-md:aspect-[380/700] md:min-h-[500px] ${isMobile === null ? "max-md:invisible" : ""}`}
+                className={`w-full min-h-[300px] max-md:aspect-[380/700] md:min-h-[500px] ${isMobile === null || graphPx === null ? "max-md:invisible" : ""}`}
                 onClick={() => setSelectedDomain(null)}
               >
                 {/* Category labels */}
@@ -541,10 +556,10 @@ export function AtlasClient() {
                         style={{ transformOrigin: `${node.x}px ${node.y}px` }}
                       />
                       {/* Label */}
-                      {(label?.free || isHovered || isSelected) && (
+                      {label && showsName(node.id) && (
                         <text
-                          x={label?.x ?? node.x}
-                          y={label?.y ?? node.y + node.radius + nameSize + 4}
+                          x={label.x}
+                          y={label.y}
                           textAnchor="middle"
                           fontSize={nameSize}
                           className="fill-foreground pointer-events-none select-none"

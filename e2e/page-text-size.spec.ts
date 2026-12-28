@@ -19,6 +19,27 @@ const smallTexts = (page: Page) =>
     return small;
   });
 
+/** How many names the Atlas graph shows, and which are cut off or cover another one. */
+const graphNames = (page: Page) =>
+  page.evaluate(() => {
+    const texts = [...document.querySelectorAll('main svg text')].map((t) => ({
+      name: t.textContent!,
+      box: t.getBoundingClientRect(),
+      svg: t.closest('svg')!.getBoundingClientRect(),
+    }));
+    const problems: string[] = [];
+    texts.forEach(({ name, box, svg }, i) => {
+      if (box.left < svg.left - 1 || box.right > svg.right + 1) problems.push(`${name} is cut off`);
+      for (const other of texts.slice(i + 1)) {
+        const x = Math.min(box.right, other.box.right) - Math.max(box.left, other.box.left);
+        const y = Math.min(box.bottom, other.box.bottom) - Math.max(box.top, other.box.top);
+        // The boxes hold the empty space above and below the letters, so they may touch a little.
+        if (x > 1 && y > 4) problems.push(`${name} covers ${other.name}`);
+      }
+    });
+    return { names: texts.length, problems };
+  });
+
 for (const width of [320, 360, 414, 768, 1280]) {
   for (const locale of ['th', 'en']) {
     for (const path of pages) {
@@ -38,24 +59,7 @@ for (const width of [320, 360, 414, 768, 1280]) {
     await page.goto('/th/atlas');
     await expect.poll(() => smallTexts(page)).toEqual([]);
     await page.evaluate(() => document.fonts.ready);
-    const { names, problems } = await page.evaluate(() => {
-      const texts = [...document.querySelectorAll('main svg text')].map((t) => ({
-        name: t.textContent!,
-        box: t.getBoundingClientRect(),
-        svg: t.closest('svg')!.getBoundingClientRect(),
-      }));
-      const problems: string[] = [];
-      texts.forEach(({ name, box, svg }, i) => {
-        if (box.left < svg.left - 1 || box.right > svg.right + 1) problems.push(`${name} is cut off`);
-        for (const other of texts.slice(i + 1)) {
-          const x = Math.min(box.right, other.box.right) - Math.max(box.left, other.box.left);
-          const y = Math.min(box.bottom, other.box.bottom) - Math.max(box.top, other.box.top);
-          // The boxes hold the empty space above and below the letters, so they may touch a little.
-          if (x > 1 && y > 4) problems.push(`${name} covers ${other.name}`);
-        }
-      });
-      return { names: texts.length, problems };
-    });
+    const { names, problems } = await graphNames(page);
     expect(problems).toEqual([]);
     expect(names).toBeGreaterThan(8);
     await context.close();
@@ -83,4 +87,34 @@ test('the Atlas details and grid have no text under 12px, and a tapped circle sh
   await expect(graph).toHaveCount(0);
   await expect.poll(() => smallTexts(page)).toEqual([]);
   await context.close();
+});
+
+for (const width of [320, 360, 768, 1280]) {
+  test(`the name of a selected circle covers no other name in a ${width}px window`, async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width, height: 800 } });
+    const page = await context.newPage();
+    await page.goto('/en/atlas');
+    await expect.poll(() => smallTexts(page)).toEqual([]);
+    const circles = page.locator('main svg g.cursor-pointer');
+    const count = await circles.count();
+    expect(count).toBeGreaterThan(20);
+    for (let i = 0; i < count; i++) {
+      await circles.nth(i).dispatchEvent('click');
+      await expect(circles.nth(i).locator('text')).toHaveCount(1);
+      expect((await graphNames(page)).problems).toEqual([]);
+    }
+    await context.close();
+  });
+}
+
+test('the Atlas names keep their size when the window changes while the grid is open', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/en/atlas');
+  await expect.poll(() => smallTexts(page)).toEqual([]);
+  await page.getByRole('button', { name: 'Grid' }).first().click();
+  await expect(page.locator('main svg text')).toHaveCount(0);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.getByRole('button', { name: 'Graph' }).first().click();
+  await expect(page.locator('main svg text').first()).toBeVisible();
+  await expect.poll(() => smallTexts(page)).toEqual([]);
 });
