@@ -50,6 +50,20 @@ test.describe('Projects Page', () => {
     await expect(cards).toHaveCount(first + 18);
   });
 
+  test('Back from a filter brings the longer list back', async ({ page }) => {
+    await page.goto('/en/projects');
+    const cards = page.locator('main li:visible h3');
+    const first = await cards.count();
+    await page.getByRole('link', { name: /^Show \d+ more$/ }).click();
+    await expect(cards).toHaveCount(first + 18);
+    await page.getByRole('group', { name: 'Filter by what you can open' }).getByRole('link', { name: /^Prototype/ }).click();
+    await expect(page).toHaveURL(/show=prototype/);
+    await expect(cards).toHaveCount(18);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/en\/projects\?page=2$/);
+    await expect(cards).toHaveCount(first + 18);
+  });
+
   test('puts works with a picture and a demo first, and never boasts a zero', async ({ page }) => {
     await page.goto('/en/projects');
     const featured = page.getByRole('region', { name: 'Start with these' }).locator('li');

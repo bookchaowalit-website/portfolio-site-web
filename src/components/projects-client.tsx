@@ -23,7 +23,7 @@ import { getActiveProjectDomains, getProjectsForDomain, getProjectDomains, proje
 import { ProjectStatusBadge } from "@/components/project-status-badge";
 import { SectionHeading, textLink } from "@/components/lazy/section-heading";
 import { projectDemoState } from "@/lib/project-badge";
-import { matchesProjectShow, projectShowOrder, sortForCatalog, type ProjectShow } from "@/lib/project-catalog";
+import { matchesProjectShow, parseProjectShow, projectShowOrder, sortForCatalog, type ProjectShow } from "@/lib/project-catalog";
 import { ArrowUpRight, ChevronDown, Github, Search } from "lucide-react";
 
 /** How many cards one press of "Show more" adds. */
@@ -161,11 +161,14 @@ export function ProjectsClient({
     window.history.replaceState(window.history.state, "", `${window.location.pathname}${filterQuery(filters)}`);
   }, []);
 
+  // The address wins over the props: "Show more" and the search box change it without asking the
+  // server, so after Back the props can still describe the page as it was first loaded.
   useEffect(() => {
-    setActiveLane(startLane);
-    setShow(activeShow);
-    setPage(startPage);
-    setSearch(initialSearch);
+    const params = new URLSearchParams(window.location.search);
+    setActiveLane(problemLaneOrder.find((lane) => lane === params.get("focus")) ?? "all");
+    setShow(parseProjectShow(params.get("show") ?? undefined) ?? "all");
+    setPage(Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1));
+    setSearch(params.get("q") ?? "");
   }, [startLane, activeShow, startPage, initialSearch]);
 
   const handleSearchChange = useCallback((value: string) => {
