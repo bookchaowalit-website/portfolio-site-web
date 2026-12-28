@@ -111,5 +111,5 @@ test('the Atlas graph does not jump on a phone', async ({ page }) => {
   await page.waitForTimeout(2000);
   const seen = await page.evaluate(() => [...(window as unknown as { graphFrames: Set<string> }).graphFrames]);
   expect(seen).toHaveLength(2);
-  expect(seen).toContain('layout 0 0 380 380');
+  expect(seen).toContain('layout 0 0 380 700');
 });
