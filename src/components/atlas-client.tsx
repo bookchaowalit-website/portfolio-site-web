@@ -312,7 +312,8 @@ export function AtlasClient() {
     if (id === hoveredNode) return true;
     if (hoveredNode && nameAt.get(hoveredNode)?.covers.includes(id)) return false;
     if (id === selectedDomain) return true;
-    if (selectedDomain && nameAt.get(selectedDomain)?.covers.includes(id)) return false;
+    const selectedShows = selectedDomain && !(hoveredNode && nameAt.get(hoveredNode)?.covers.includes(selectedDomain));
+    if (selectedShows && nameAt.get(selectedDomain)?.covers.includes(id)) return false;
     return nameAt.get(id)?.free ?? false;
   };
 
@@ -444,7 +445,8 @@ export function AtlasClient() {
                 className={`w-full min-h-[300px] max-md:aspect-[380/700] md:min-h-[500px] ${isMobile === null || graphPx === null ? "max-md:invisible" : ""}`}
                 onClick={() => setSelectedDomain(null)}
               >
-                {/* Category labels */}
+                {/* Category labels. Names wait until the graph is measured, so they do not move. */}
+                <g visibility={graphPx === null ? "hidden" : undefined}>
                 {inventory.categories.map((cat) => {
                   const at = titleAt.get(cat.id);
                   if (!at) return null;
@@ -464,6 +466,7 @@ export function AtlasClient() {
                     </text>
                   );
                 })}
+                </g>
 
                 {/* Same-category edges */}
                 <g>
@@ -560,7 +563,7 @@ export function AtlasClient() {
                 })}
 
                 {/* Names, over all circles */}
-                <g className="pointer-events-none">
+                <g className="pointer-events-none" visibility={graphPx === null ? "hidden" : undefined}>
                   {filteredNodes.map((node) => {
                     const label = nameAt.get(node.id);
                     if (!label || !showsName(node.id)) return null;

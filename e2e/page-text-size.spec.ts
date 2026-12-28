@@ -119,3 +119,30 @@ test('the Atlas names keep their size when the window changes while the grid is 
   await expect(page.locator('main svg text').first()).toBeVisible();
   await expect.poll(() => smallTexts(page)).toEqual([]);
 });
+
+for (const width of [768, 1280]) {
+  test(`the names in the Atlas graph never move while the page opens in a ${width}px window`, async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width, height: 800 } });
+    const page = await context.newPage();
+    await page.addInitScript(() => {
+      const seen: Record<string, string[]> = ((window as unknown as { namePlaces: object }).namePlaces = {});
+      const look = () => {
+        for (const text of document.querySelectorAll('main svg text')) {
+          if (getComputedStyle(text).visibility === 'hidden') continue;
+          const at = `${text.getAttribute('x')} ${text.getAttribute('y')} ${text.getAttribute('font-size')}`;
+          const places = (seen[text.textContent!] ??= []);
+          if (!places.includes(at)) places.push(at);
+        }
+        requestAnimationFrame(look);
+      };
+      look();
+    });
+    await page.goto('/en/atlas');
+    await expect(page.locator('main svg text').first()).toBeVisible();
+    await page.waitForTimeout(500);
+    const places = await page.evaluate(() => (window as unknown as { namePlaces: Record<string, string[]> }).namePlaces);
+    expect(Object.keys(places).length).toBeGreaterThan(8);
+    expect(Object.entries(places).filter(([, at]) => at.length > 1)).toEqual([]);
+    await context.close();
+  });
+}
