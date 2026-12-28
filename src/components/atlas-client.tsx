@@ -555,6 +555,11 @@ export function AtlasClient() {
                       fontSize={titleSize}
                       className="font-semibold pointer-events-none select-none"
                       fill={isActive ? "var(--foreground)" : "var(--muted-foreground)"}
+                      // An edge in the page colour keeps the letters clear where they cross a circle.
+                      stroke="var(--background)"
+                      strokeWidth={titleSize / 3}
+                      strokeLinejoin="round"
+                      paintOrder="stroke"
                     >
                       {cat.label}
                     </text>

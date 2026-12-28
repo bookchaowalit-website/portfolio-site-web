@@ -181,6 +181,14 @@ for (const theme of ['light', 'dark']) {
           return { name: el.textContent, ratio: (Math.max(own, page) + 0.05) / (Math.min(own, page) + 0.05) };
         });
       });
+    // Where a title crosses a circle, an edge in the page colour keeps them apart.
+    const edges = await page.locator('main svg text.font-semibold').evaluateAll((titles) =>
+      titles.map((title) => {
+        const { paintOrder, stroke, strokeWidth, fontSize } = getComputedStyle(title);
+        return paintOrder.startsWith('stroke') && stroke !== 'none' && parseFloat(strokeWidth) >= parseFloat(fontSize) / 4;
+      })
+    );
+    expect(edges).toEqual(Array(8).fill(true));
     const all = await contrasts();
     expect(all).toHaveLength(16);
     expect(all.filter(({ ratio }) => ratio < 4.5)).toEqual([]);
