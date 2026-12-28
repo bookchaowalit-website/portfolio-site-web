@@ -43,7 +43,9 @@ export function HeroTypingText({
             {i > 0 && " "}
             <span className="whitespace-nowrap">
               {word}
-              {i === words.length - 1 && showCursor && (
+              {i === words.length - 1 && (
+                // Holds its place from the start, so the centred name does not shift when it shows.
+                <span className={showCursor ? undefined : "invisible"}>
                 <motion.span
                   aria-hidden="true"
                   data-motion-loop=""
@@ -53,6 +55,7 @@ export function HeroTypingText({
                 >
                   |
                 </motion.span>
+                </span>
               )}
             </span>
           </span>

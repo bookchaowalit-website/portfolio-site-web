@@ -155,7 +155,7 @@ export function AtlasClient() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [selectedDomain, setSelectedDomain] = useState<string | null>(null);
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState<boolean | null>(null); // null until the screen is measured
   const [viewMode, setViewMode] = useState<"graph" | "grid">("graph");
 
   const panelRef = useRef<HTMLDivElement>(null);
@@ -364,7 +364,7 @@ export function AtlasClient() {
       </div>
 
       {/* ── GRAPH VIEW ── */}
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         {viewMode === "graph" && (
           <motion.div
             key="graph"
@@ -377,8 +377,9 @@ export function AtlasClient() {
             <div className="relative bg-secondary/20 border border-border/50 overflow-hidden">
               <svg
                 viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-                className="w-full"
-                style={{ minHeight: isMobile ? 300 : 500 }}
+                // The server draws the wide graph. On a phone its place is kept but it shows only once
+                // the phone layout is known, so the nodes do not jump.
+                className={`w-full min-h-[300px] max-md:aspect-square md:min-h-[500px] ${isMobile === null ? "max-md:invisible" : ""}`}
                 onClick={() => setSelectedDomain(null)}
               >
                 {/* Category labels */}

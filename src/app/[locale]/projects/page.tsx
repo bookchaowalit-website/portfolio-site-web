@@ -1,7 +1,6 @@
 import { localizeProject } from "@/data/project-text-th";
 import { setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
-import { Suspense } from 'react';
 import { ProjectsClient } from '@/components/projects-client';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
@@ -135,13 +134,11 @@ export default async function Projects({ params, searchParams }: Props) {
         { name: locale === 'th' ? 'โปรเจกต์' : 'Projects' },
       ]} />
       <JsonLd data={jsonLd} />
-      <Suspense>
-        <ProjectsClient
-          initialLane={parseLane(query.focus)}
-          initialPage={parsePage(query.page)}
-          initialSearch={firstQueryValue(query.q)}
-        />
-      </Suspense>
+      <ProjectsClient
+        initialLane={parseLane(query.focus)}
+        initialPage={parsePage(query.page)}
+        initialSearch={firstQueryValue(query.q)}
+      />
     </div>
   );
 }

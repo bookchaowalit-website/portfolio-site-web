@@ -34,9 +34,8 @@ export function AboutSection() {
 
       <motion.div
         initial={reducedMotion ? false : { opacity: 0, scale: 0.9, rotate: -1 }}
-        whileInView={{ opacity: 1, scale: 1, rotate: 1 }}
+        animate={{ opacity: 1, scale: 1, rotate: 1 }}
         transition={reducedMotion ? { duration: 0 } : { duration: 0.8, delay: 0.2 }}
-        viewport={{ once: true }}
       >
         <SketchyFrame variant="dashed">
           <div className="p-8">

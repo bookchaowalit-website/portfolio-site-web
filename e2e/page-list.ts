@@ -1,0 +1,21 @@
+/** The main pages, without their language prefix. */
+export const pages = [
+  '',
+  '/about',
+  '/about/creative',
+  '/about/fitness',
+  '/about/growth',
+  '/about/journey',
+  '/about/trading',
+  '/atlas',
+  '/blog',
+  '/colophon',
+  '/contact',
+  '/live-systems',
+  '/now',
+  '/projects',
+  '/projects/domains',
+  '/services',
+  '/testimonials',
+  '/uses',
+];
