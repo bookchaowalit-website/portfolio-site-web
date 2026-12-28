@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 
 import { allProjects, getCatalogFeaturedProjects } from "../app-projects.ts";
 import { projectCardTextTh } from "../project-card-text-th.ts";
-import { localizeProject, projectSearchText, projectTextTh } from "../project-text-th.ts";
+import { localizeProject, projectSearchText, projectTextTh, textLang } from "../project-text-th.ts";
 
 const thai = /[\u0E01-\u0E2E]/;
 const texts = (project: ReturnType<typeof getCatalogFeaturedProjects>[number]) => [
@@ -76,5 +76,12 @@ describe("Thai project text", () => {
     assert.equal(localizeProject(featured, "en"), featured);
     const other = { ...featured, slug: "not-in-the-catalog" };
     assert.equal(localizeProject(other, "th"), other);
+  });
+
+  it("marks only English text on Thai pages as English", () => {
+    assert.equal(textLang("Month-view calendar", "th"), "en");
+    assert.equal(textLang("เดโมฟอร์มติดต่อ", "th"), undefined);
+    assert.equal(textLang("Month-view calendar", "en"), undefined);
+    assert.equal(textLang(undefined, "th"), undefined);
   });
 });

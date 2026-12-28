@@ -84,7 +84,7 @@ export function ContactClient() {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     // Mark all fields as touched to show any remaining errors
     const allFieldsTouched = { name: true, email: true, subject: true, message: true } satisfies ContactTouched;

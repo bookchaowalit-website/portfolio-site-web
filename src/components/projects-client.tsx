@@ -18,7 +18,7 @@ import {
   type ProblemLane,
   type ProjectDomain,
 } from "@/data/app-projects";
-import { localizeProject, projectSearchText } from "@/data/project-text-th";
+import { localizeProject, textLang, projectSearchText } from "@/data/project-text-th";
 import { getActiveProjectDomains, getProjectsForDomain, getProjectDomains, projectDomainMeta } from "@/data/project-domains";
 import { ProjectStatusBadge } from "@/components/project-status-badge";
 import { SectionHeading, textLink } from "@/components/lazy/section-heading";
@@ -44,11 +44,13 @@ function filterQuery({ page, search, lane, show }: Filters): string {
 /** One project: name, one or two plain sentences, a label, and the demo when it opens. The name is the link; it covers the card. */
 function ProjectCard({ project: source, picture = false }: { project: AppProject; picture?: boolean }) {
   const t = useTranslations("projects");
-  const project = localizeProject(source, useLocale());
+  const locale = useLocale();
+  const project = localizeProject(source, locale);
   const demoState = projectDemoState(project);
   const demo = publicDemoUrl(project);
   const sourceUrl = publicSourceUrl(project);
   const offline = demoState === "offline";
+  const summary = picture ? project.promise ?? project.description : project.description;
 
   return (
     <li className="group relative flex flex-col border-b border-r border-border p-5 transition-colors hover:bg-secondary">
@@ -73,8 +75,8 @@ function ProjectCard({ project: source, picture = false }: { project: AppProject
           {project.name}
         </Link>
       </h3>
-      <p className="mt-1 text-base leading-normal text-muted-foreground text-pretty">
-        {picture ? project.promise ?? project.description : project.description}
+      <p lang={textLang(summary, locale)} className="mt-1 text-base leading-normal text-muted-foreground text-pretty">
+        {summary}
       </p>
       <div className="mt-auto flex min-h-11 flex-wrap items-center gap-x-4 pt-2">
         {/* "Live" beside "Offline" would contradict itself, so an offline card keeps only the second label. */}

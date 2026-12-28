@@ -1,7 +1,7 @@
 import type { AppProject, CaseStudy } from "./app-projects.ts";
 import { projectCardTextTh } from "./project-card-text-th.ts";
 
-export type ProjectText = Required<Pick<AppProject, "description" | "promise" | "problem">> & {
+type ProjectText = Required<Pick<AppProject, "description" | "promise" | "problem">> & {
   caseStudy: Required<CaseStudy>;
 };
 
@@ -18,8 +18,8 @@ export const projectTextTh: Record<string, ProjectText> = {
     caseStudy: {
       challenge: "งานประจำวัน (งานที่ต้องทำ เป้าหมาย นิสัย รายงาน SEO ทะเบียนข้อมูล และงานซิงก์ข้อมูล) รันด้วยสคริปต์ที่กระจายอยู่ในโฟลเดอร์งานขนาดใหญ่",
       solution: "แยกเครื่องมือออกมาเป็น repository ของตัวเอง มีสคริปต์ Python สำหรับงานประจำวัน, CLI ภาษา TypeScript สำหรับเจ้าของ (infra/cli.ts), ทะเบียนข้อมูล, ตัวเชื่อมต่อบริการต่าง ๆ และชุดเทสต์ออฟไลน์ที่สั่งผ่าน Taskfile",
-      result: "ได้เครื่องมือชุดเดียวที่มี `task test` และด่านตรวจคุณภาพแบบเข้มที่รันออฟไลน์ได้ เทสต์ที่ต้องใช้ repository ข้างเคียงจะข้ามไปโดยแสดงบรรทัด SKIP ให้เห็น",
-      tradeoff: "ออกแบบตามโครงสร้างโฟลเดอร์และ repository ข้างเคียงของผู้ใช้คนเดียว และยังไม่มี CI จึงต้องรันการตรวจในเครื่อง",
+      result: "ได้เครื่องมือชุดเดียวที่มี `task test` และด่านตรวจคุณภาพแบบเข้มที่รันออฟไลน์ได้ เทสต์ที่ต้องใช้ repository ข้างเคียงจะข้ามไปโดยแสดงบรรทัด SKIP ให้เห็น ผลตรวจบน GitHub Actions วันที่ 20 ธันวาคม 2026 ผ่าน 119 จาก 146 สคริปต์ทดสอบ ข้าม 27 และไม่มีที่ล้มเหลว",
+      tradeoff: "ออกแบบตามโครงสร้างโฟลเดอร์และ repository ข้างเคียงของผู้ใช้คนเดียว การตรวจบน CI ครอบคลุมชุดที่รันได้โดยไม่ต้องพึ่งระบบข้างเคียง ผลนี้ยังไม่ใช่ผลจากด่านแบบเข้มที่ไม่ยอมให้ข้ามเทสต์",
     },
   },
   "scene-in-parts": {
@@ -215,4 +215,9 @@ export function localizeProject<T extends Pick<AppProject, "slug">>(project: T, 
   if (!Object.hasOwn(projectCardTextTh, project.slug)) return project;
   const [description, promise, problem] = projectCardTextTh[project.slug];
   return { ...project, description, promise, problem };
+}
+
+/** `lang` for text shown on a page in `locale`: "en" when a Thai page shows a text without Thai letters. */
+export function textLang(text: string | undefined, locale: string): "en" | undefined {
+  return locale === "th" && text && !/[\u0E01-\u0E2E]/.test(text) ? "en" : undefined;
 }

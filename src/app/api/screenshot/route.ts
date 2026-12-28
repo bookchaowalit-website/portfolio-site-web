@@ -42,6 +42,7 @@ export async function GET(request: NextRequest) {
         'Accept': 'application/json',
       },
       next: { revalidate: 86400 }, // Cache for 24 hours
+      signal: AbortSignal.timeout(25_000), // taking a picture is slow; after this the placeholder is shown
     });
 
     if (!response.ok) {

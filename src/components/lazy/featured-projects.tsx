@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { categoryMeta, getFeaturedCounts, getHomeFeaturedProjects, type AppProject } from "@/data/app-projects";
-import { localizeProject } from "@/data/project-text-th";
+import { localizeProject, textLang } from "@/data/project-text-th";
 import { ProjectStatusBadge } from "@/components/project-status-badge";
 import { projectDemoState } from "@/lib/project-badge";
 import { Link } from "@/i18n/routing";
@@ -28,6 +28,7 @@ function ProjectPreviewModal({
   onClose: () => void;
 }) {
   const t = useTranslations("projects");
+  const locale = useLocale();
   const hasCaseStudy = Boolean(project.caseStudy);
   return (
     <div
@@ -56,7 +57,7 @@ function ProjectPreviewModal({
             <ProjectStatusBadge project={project} />
           </div>
 
-          <p className="text-sm text-muted-foreground leading-relaxed">
+          <p lang={textLang(project.description, locale)} className="text-sm text-muted-foreground leading-relaxed">
             {project.description}
           </p>
 
@@ -199,12 +200,12 @@ export function FeaturedProjects() {
               </p>
 
               {project.promise && (
-                <p className={`text-sm font-medium leading-relaxed mb-1 ${INK}`}>
+                <p lang={textLang(project.promise, locale)} className={`text-sm font-medium leading-relaxed mb-1 ${INK}`}>
                   {project.promise}
                 </p>
               )}
 
-              <p className={`text-sm leading-relaxed mb-3 flex-1 ${INK_MUTED}`}>
+              <p lang={textLang(project.problem ?? project.description, locale)} className={`text-sm leading-relaxed mb-3 flex-1 ${INK_MUTED}`}>
                 {project.problem ?? project.description}
               </p>
 

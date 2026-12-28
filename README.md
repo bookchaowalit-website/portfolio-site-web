@@ -234,9 +234,7 @@ portfolio-site-web/
 │   │   │   ├── notebook-elements.tsx
 │   │   │   ├── scroll-reveal.tsx
 │   │   │   ├── separator.tsx
-│   │   │   ├── smooth-typing-text.tsx
-│   │   │   ├── textarea.tsx
-│   │   │   └── typing-text.tsx
+│   │   │   └── textarea.tsx
 │   │   ├── lazy/                      # Lazy-loaded below-the-fold sections
 │   │   │   ├── about-section.tsx
 │   │   │   ├── blog-section.tsx
@@ -257,7 +255,6 @@ portfolio-site-web/
 │   │   │   └── video-skills-client.tsx
 │   │   ├── about-client.tsx
 │   │   ├── blog-client-wrapper.tsx
-│   │   ├── business-client.tsx
 │   │   ├── contact-client.tsx
 │   │   ├── error-boundary.tsx         # React error boundary with reset
 │   │   ├── footer.tsx
@@ -701,7 +698,6 @@ Add all variables from `.env.example` in the Vercel dashboard. Mark `GITHUB_TOKE
 | `npm run ci:local` | typecheck + lint + unit + build (no browser) |
 | `npm run check:github` | Test GitHub API integration |
 | `npm run mcp:test` | Test MCP server endpoint |
-| `npm run mcp:dev` | Test MCP in development mode |
 
 ### CI
 
