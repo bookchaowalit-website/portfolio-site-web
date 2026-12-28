@@ -512,7 +512,6 @@ export function AtlasClient() {
                 {filteredNodes.map((node) => {
                   const isHovered = hoveredNode === node.id;
                   const isSelected = selectedDomain === node.id;
-                  const label = nameAt.get(node.id);
                   const dimmed =
                     activeCategory !== "all" && node.category !== activeCategory;
 
@@ -523,6 +522,7 @@ export function AtlasClient() {
                       onMouseLeave={() => setHoveredNode(null)}
                       onClick={(e) => { e.stopPropagation(); handleNodeClick(node.id); }}
                       className="cursor-pointer"
+                      data-name={node.name}
                       opacity={dimmed ? 0.15 : 1}
                     >
                       {/* Glow for selected */}
@@ -555,23 +555,32 @@ export function AtlasClient() {
                         }}
                         style={{ transformOrigin: `${node.x}px ${node.y}px` }}
                       />
-                      {/* Label */}
-                      {label && showsName(node.id) && (
-                        <text
-                          x={label.x}
-                          y={label.y}
-                          textAnchor="middle"
-                          fontSize={nameSize}
-                          className="fill-foreground pointer-events-none select-none"
-                          fontWeight={isHovered || isSelected ? 600 : 400}
-                          opacity={isHovered || isSelected ? 1 : 0.65}
-                        >
-                          {node.name}
-                        </text>
-                      )}
                     </g>
                   );
                 })}
+
+                {/* Names, over all circles */}
+                <g className="pointer-events-none">
+                  {filteredNodes.map((node) => {
+                    const label = nameAt.get(node.id);
+                    if (!label || !showsName(node.id)) return null;
+                    const active = hoveredNode === node.id || selectedDomain === node.id;
+                    return (
+                      <text
+                        key={node.id}
+                        x={label.x}
+                        y={label.y}
+                        textAnchor="middle"
+                        fontSize={nameSize}
+                        className="fill-foreground select-none"
+                        fontWeight={active ? 600 : 400}
+                        opacity={active ? 1 : 0.65}
+                      >
+                        {node.name}
+                      </text>
+                    );
+                  })}
+                </g>
               </svg>
 
               {/* Hover tooltip */}

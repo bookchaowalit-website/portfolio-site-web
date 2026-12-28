@@ -35,11 +35,12 @@ export function labelSize(preferred: number, scale: number): number {
   return Math.max(preferred, Math.ceil((MIN_LABEL_PX / scale) * 100) / 100);
 }
 
-// A little wider than the letters of the site's font are on average.
-const LETTER_WIDTH = 0.56;
+// How wide a letter is, on the generous side. Titles are long, so their wide and narrow letters even out.
+const TITLE_LETTER = 0.56;
+const NAME_LETTER = 0.64;
 
-function boxAt(text: string, { x, y }: Point, size: number): Box {
-  const half = (text.length * size * LETTER_WIDTH) / 2;
+function boxAt(text: string, { x, y }: Point, size: number, letter: number): Box {
+  const half = (text.length * size * letter) / 2;
   return { left: x - half, right: x + half, top: y - size, bottom: y + size * 0.3 };
 }
 
@@ -53,8 +54,8 @@ function coversCircle(box: Box, node: LabelNode): boolean {
 }
 
 /** Moves a centered text sideways until it is inside the graph. */
-function inside(text: string, x: number, size: number, width: number): number {
-  const half = (text.length * size * LETTER_WIDTH) / 2;
+function inside(text: string, x: number, size: number, letter: number, width: number): number {
+  const half = (text.length * size * letter) / 2;
   return half * 2 >= width ? width / 2 : Math.min(Math.max(x, half), width - half);
 }
 
@@ -86,23 +87,23 @@ export function placeLabels(
   const taken: Box[] = [];
   const titleAt = new Map<string, Point>();
   for (const title of titles) {
-    const at = { x: inside(title.text, title.x, titleSize, width), y: Math.max(title.y, titleSize) };
+    const at = { x: inside(title.text, title.x, titleSize, TITLE_LETTER, width), y: Math.max(title.y, titleSize) };
     titleAt.set(title.id, at);
-    taken.push(boxAt(title.text, at, titleSize));
+    taken.push(boxAt(title.text, at, titleSize, TITLE_LETTER));
   }
 
   const inTitles = [...taken];
   const namedNodes = nodes.filter(named);
   const placed = new Map<string, { at: Point; box: Box; free: boolean }>();
   for (const node of [...nodes].sort((a, b) => b.radius - a.radius)) {
-    const x = inside(node.name, node.x, nameSize, width);
-    const side = node.radius + 4 + (node.name.length * nameSize * LETTER_WIDTH) / 2;
+    const x = inside(node.name, node.x, nameSize, NAME_LETTER, width);
+    const side = node.radius + 4 + (node.name.length * nameSize * NAME_LETTER) / 2;
     const places = [
       { x, y: node.y + node.radius + nameSize + 4 },
       { x, y: node.y - node.radius - 5 },
       { x: node.x + side, y: node.y + nameSize * 0.35 },
       { x: node.x - side, y: node.y + nameSize * 0.35 },
-    ].map((at) => ({ at, box: boxAt(node.name, at, nameSize) }));
+    ].map((at) => ({ at, box: boxAt(node.name, at, nameSize, NAME_LETTER) }));
     const allowed = places.filter(
       ({ box }) =>
         box.left >= -1 &&

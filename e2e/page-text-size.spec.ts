@@ -89,7 +89,7 @@ test('the Atlas details and grid have no text under 12px, and a tapped circle sh
   await context.close();
 });
 
-for (const width of [320, 360, 768, 1280]) {
+for (const width of [320, 360, 452, 768, 1280]) {
   test(`the name of a selected circle covers no other name in a ${width}px window`, async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width, height: 800 } });
     const page = await context.newPage();
@@ -100,7 +100,8 @@ for (const width of [320, 360, 768, 1280]) {
     expect(count).toBeGreaterThan(20);
     for (let i = 0; i < count; i++) {
       await circles.nth(i).dispatchEvent('click');
-      await expect(circles.nth(i).locator('text')).toHaveCount(1);
+      const name = (await circles.nth(i).getAttribute('data-name'))!;
+      await expect(page.locator('main svg').getByText(name, { exact: true })).toBeVisible();
       expect((await graphNames(page)).problems).toEqual([]);
     }
     await context.close();
