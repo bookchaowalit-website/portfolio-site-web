@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { MixedTypographyTitle, NotebookSectionHeader } from "@/components/ui/mixed-typography";
 import { SketchyFrame, StickyNote } from "@/components/ui/notebook-elements";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { useState, useMemo, useCallback } from "react";
 import { TURNSTILE_SITE_KEY, TurnstileWidget } from "@/components/turnstile-widget";
 import { useLocale, useTranslations } from "next-intl";
@@ -26,7 +26,6 @@ type ContactTouched = Partial<Record<keyof ContactFormData, boolean>>;
 export function ContactClient() {
   const t = useTranslations("contact");
   const locale = useLocale();
-  const reducedMotion = useReducedMotion();
 
   const [formData, setFormData] = useState<ContactFormData>({
     name: "",
@@ -131,19 +130,14 @@ export function ContactClient() {
     }
   };
 
+  // initial={false}: the title, frame, headings and note are drawn in place from the server HTML.
+  // Their entry animations ran while the page was still loading, so they stuttered and hid the
+  // title for over a second. PageTransition still fades the page in; hover effects still work.
   return (
-    <div className="container mx-auto px-4 py-8 max-w-4xl">
-      <motion.div
-        className="text-center space-y-8 mb-12"
-        initial={reducedMotion ? false : { opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={reducedMotion ? { duration: 0 } : { duration: 0.8 }}
-      >
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={reducedMotion ? { duration: 0 } : { duration: 0.6, delay: 0.2 }}
-        >
+    <AnimatePresence initial={false}>
+    <div key="contact" className="container mx-auto px-4 py-8 max-w-4xl">
+      <div className="text-center space-y-8 mb-12">
+        <div>
           <MixedTypographyTitle as="h1"
             words={[
               { text: t("connectWord1"), style: "cursive", size: "xl" },
@@ -152,36 +146,27 @@ export function ContactClient() {
             ]}
             className="mb-6"
           />
-        </motion.div>
+        </div>
 
-        <motion.div
-          className="max-w-lg mx-auto"
-          initial={reducedMotion ? false : { opacity: 0, scale: 0.9, rotate: -1 }}
-          animate={{ opacity: 1, scale: 1, rotate: 1 }}
-          transition={reducedMotion ? { duration: 0 } : { duration: 0.8, delay: 0.4, ease: "backOut" }}
-        >
+        <div className="max-w-lg mx-auto rotate-1">
           <div className="bg-muted border border-border p-4">
             <p className="text-foreground text-center leading-relaxed" dangerouslySetInnerHTML={{ __html: t.raw("introText") }} />
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Contact Form */}
         <SketchyFrame variant="dashed" className="min-h-[600px]">
           <div className="p-6 h-full">
-            <motion.div
-              initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={reducedMotion ? { duration: 0 } : { duration: 0.6, delay: 0.6 }}
-            >
+            <div>
               <h2 className="text-xl font-[family-name:var(--font-script)] font-bold text-foreground mb-2">
                 {t("sendMessage")}
               </h2>
               <p className="text-sm text-muted-foreground font-[family-name:var(--font-doodle)] mb-6">
                 {t("formDescription")}
               </p>
-            </motion.div>
+            </div>
             <div>
             {/* Status Message */}
             {submitStatus.type && (
@@ -462,5 +447,6 @@ export function ContactClient() {
         </div>
       </div>
     </div>
+    </AnimatePresence>
   );
 }
