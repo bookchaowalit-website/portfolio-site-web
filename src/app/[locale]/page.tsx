@@ -1,39 +1,17 @@
 import { Metadata } from 'next';
-import dynamic from 'next/dynamic';
+// Imported directly, not with next/dynamic: a dynamic section arrives after the page as a grey
+// placeholder that a script then swaps, so the page jumped while it loaded.
+import { AboutSection } from '@/components/lazy/about-section';
+import { BlogSection } from '@/components/lazy/blog-section';
+import { ContactSection } from '@/components/lazy/contact-section';
+import { FeaturedProjects } from '@/components/lazy/featured-projects';
 import { HeroSection } from '@/components/lazy/hero-section';
+import { NewsletterCTA } from '@/components/lazy/newsletter-cta';
 import { SectionNav } from '@/components/section-nav';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { getAllBlogPosts } from '@/lib/blog';
 import { JsonLd } from "@/components/json-ld";
 import { newsletterProvider } from "@/lib/newsletter";
-
-// Loading skeleton with notebook theme
-const SectionSkeleton = ({ height = 'h-64' }: { height?: string }) => (
-  <div className={`${height} animate-pulse bg-muted border border-border relative overflow-hidden`}>
-    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-background/50 to-transparent animate-shimmer" />
-  </div>
-);
-
-// Lazy load below-the-fold components
-const AboutSection = dynamic(() => import('@/components/lazy/about-section').then(mod => ({ default: mod.AboutSection })), {
-  loading: () => <SectionSkeleton height="h-80" />
-});
-
-const FeaturedProjects = dynamic(() => import('@/components/lazy/featured-projects').then(mod => ({ default: mod.FeaturedProjects })), {
-  loading: () => <SectionSkeleton height="h-[500px]" />
-});
-
-const BlogSection = dynamic(() => import('@/components/lazy/blog-section').then(mod => ({ default: mod.BlogSection })), {
-  loading: () => <SectionSkeleton height="h-64" />
-});
-
-const NewsletterCTA = dynamic(() => import('@/components/lazy/newsletter-cta').then(mod => ({ default: mod.NewsletterCTA })), {
-  loading: () => <SectionSkeleton height="h-64" />
-});
-
-const ContactSection = dynamic(() => import('@/components/lazy/contact-section').then(mod => ({ default: mod.ContactSection })), {
-  loading: () => <SectionSkeleton height="h-96" />
-});
 
 type Props = {
   params: Promise<{ locale: string }>;
