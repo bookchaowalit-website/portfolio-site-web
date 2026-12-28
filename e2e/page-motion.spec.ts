@@ -1,28 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { pages } from './page-list';
 
 // Every page is drawn in place: nothing waits hidden, moves or grows while the page loads
 // (PageTransition and Footer switch entry animations off).
-const pages = [
-  '',
-  '/about',
-  '/about/creative',
-  '/about/fitness',
-  '/about/growth',
-  '/about/journey',
-  '/about/trading',
-  '/atlas',
-  '/blog',
-  '/colophon',
-  '/contact',
-  '/live-systems',
-  '/now',
-  '/projects',
-  '/projects/domains',
-  '/services',
-  '/testimonials',
-  '/uses',
-];
-
 for (const locale of ['th', 'en']) {
   for (const path of pages) {
     test(`/${locale}${path} is complete before any script runs`, async ({ browser }) => {
