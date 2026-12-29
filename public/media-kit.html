@@ -59,7 +59,7 @@
 
   /* Experience */
   .exp-item { display: flex; gap: 16px; margin-bottom: 14px; }
-  .exp-date { font-size: 11px; color: var(--muted); min-width: 110px; font-weight: 500; padding-top: 2px; }
+  .exp-date { font-size: 11px; color: var(--muted); flex: 0 0 124px; white-space: nowrap; font-weight: 500; padding-top: 2px; }
   .exp-content h4 { font-size: 14px; font-weight: 700; }
   .exp-content .company { font-size: 12px; color: var(--accent); font-weight: 600; }
   .exp-content p { font-size: 12px; color: var(--muted); margin-top: 2px; }
@@ -73,10 +73,54 @@
   /* Footer */
   .footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
 
+  .project h4 a, a.blog-title { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+
+  /* Phones */
+  @media screen and (max-width: 640px) {
+    .page { padding: 28px 20px 32px; }
+    .header { flex-direction: column; gap: 16px; padding-bottom: 20px; margin-bottom: 24px; }
+    .header-left h1 { font-size: 30px; }
+    .header-left .title { font-size: 15px; line-height: 1.5; margin-top: 8px; }
+    .header-right { text-align: left; font-size: 15px; line-height: 1.5; }
+    .header-right a { display: inline-block; padding: 10px 0; }
+    .header-right br { display: none; }
+    .header-right { display: flex; flex-direction: column; align-items: flex-start; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; }
+    .stat { padding: 14px 8px; }
+    .stat:nth-child(2) { border-right: none; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+    .stat-label { font-size: 12px; }
+    .section { margin-bottom: 32px; }
+    .section-title { font-size: 14px; }
+    .services, .project-grid { grid-template-columns: 1fr; }
+    .service-card { display: grid; grid-template-columns: 32px 1fr; column-gap: 8px; }
+    .service-icon { grid-row: span 2; margin: 0; line-height: 1.2; }
+    .service-card h3, .project h4, .exp-content h4 { font-size: 16px; }
+    .service-card p, .project .desc, .exp-content p { font-size: 14px; line-height: 1.55; }
+    .tech-tag { font-size: 12px; padding: 4px 10px; }
+    .project { padding: 16px; }
+    .project h4 a { display: inline-block; padding: 6px 0; }
+    .project .tech-used { font-size: 12px; margin-top: 8px; }
+    .project .badge { font-size: 11px; }
+    .exp-item { flex-direction: column; gap: 2px; margin-bottom: 20px; }
+    .exp-date { font-size: 13px; flex: none; }
+    .exp-content .company { font-size: 14px; }
+    .blog-item { flex-direction: column; gap: 2px; }
+    .blog-item .blog-title { font-size: 15px; line-height: 1.45; padding: 4px 0; }
+    .blog-item .blog-date { font-size: 13px; margin-left: 0; }
+    .footer { flex-direction: column; gap: 4px; font-size: 13px; }
+  }
+
   /* Print */
   @media print {
     body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .page { padding: 24px 32px; }
+    .page { padding: 0; }
+    .header { padding-bottom: 16px; margin-bottom: 20px; }
+    .stats { margin-bottom: 20px; }
+    .section { margin-bottom: 20px; }
+    .footer { margin-top: 20px; }
+    .service-card, .project, .exp-item, .blog-item { break-inside: avoid; }
+    .section-title { break-after: avoid; }
     .stat-num { color: var(--accent) !important; }
     .tech-tag, .service-card, .project { border-color: #ddd !important; }
   }
@@ -94,17 +138,17 @@
     </div>
     <div class="header-right">
       <a href="https://bookchaowalit.com">bookchaowalit.com</a><br>
-      bookchaowalit.work@gmail.com<br>
-      GitHub: @bookchaowalit
+      <a href="mailto:bookchaowalit.work@gmail.com">bookchaowalit.work@gmail.com</a><br>
+      <a href="https://github.com/bookchaowalit">github.com/bookchaowalit</a>
     </div>
   </div>
 
-  <!-- Stats -->
+  <!-- Stats: counted on 29 Dec 2026. Demos = getOpenDemoCount() in src/data/app-projects.ts, all opened; orders and rating = the public Fastwork profile. -->
   <div class="stats">
-    <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Web Apps Shipped</div></div>
-    <div class="stat"><div class="stat-num">93</div><div class="stat-label">Live on Production</div></div>
-    <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Years Experience</div></div>
-    <div class="stat"><div class="stat-num">4.7</div><div class="stat-label">Client Rating</div></div>
+    <div class="stat"><div class="stat-num">55</div><div class="stat-label">Demos open now</div></div>
+    <div class="stat"><div class="stat-num">35</div><div class="stat-label">Fastwork orders</div></div>
+    <div class="stat"><div class="stat-num">4.8</div><div class="stat-label">Fastwork rating</div></div>
+    <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Years in tech</div></div>
   </div>
 
   <!-- Services -->
@@ -119,17 +163,17 @@
       <div class="service-card">
         <div class="service-icon">&#9000;</div>
         <h3>Full-Stack Development</h3>
-        <p>Next.js 15, React, TypeScript, FastAPI, PostgreSQL, Supabase. From idea to deployed production app with CI/CD.</p>
+        <p>Next.js, React, TypeScript, FastAPI, PostgreSQL, Supabase. From idea to deployed production app with CI/CD.</p>
       </div>
       <div class="service-card">
         <div class="service-icon">&#128200;</div>
-        <h3>SEO & Growth</h3>
-        <p>Google Analytics certified. Technical SEO, Core Web Vitals, data-driven strategy, Facebook Graph API, A/B testing.</p>
+        <h3>SEO &amp; Data</h3>
+        <p>Technical SEO, Core Web Vitals, Google Analytics, Facebook Graph API, A/B testing and reporting tools.</p>
       </div>
       <div class="service-card">
         <div class="service-icon">&#9889;</div>
         <h3>AI-Assisted Development</h3>
-        <p>Rapid MVP building using AI-powered workflows. Production-quality code delivered in days, not months. You own everything.</p>
+        <p>Small first versions built with AI tools, with scope, price and checks agreed before the start. The code is yours.</p>
       </div>
     </div>
   </div>
@@ -167,27 +211,27 @@
 
   <!-- Featured Projects -->
   <div class="section">
-    <div class="section-title">Featured Projects &mdash; <a href="https://bookchaowalit.com/projects" style="color:var(--accent);">view all 100 at bookchaowalit.com/projects</a></div>
+    <div class="section-title">Featured Projects &mdash; <a href="https://bookchaowalit.com/en/projects" style="color:var(--accent);">all projects at bookchaowalit.com</a></div>
     <div class="project-grid">
       <div class="project">
-        <h4>100 Micro-Frontends Architecture <span class="badge badge-live">93 LIVE</span></h4>
-        <p class="desc">Every project is a standalone Next.js app deployed independently on Vercel with its own CI/CD pipeline. Tools, productivity apps, AI playgrounds, and business dashboards.</p>
-        <p class="tech-used">Next.js &middot; TypeScript &middot; Vercel &middot; GitHub Actions</p>
+        <h4><a href="https://devtools.bookchaowalit.com">Devtools Workbench</a> <span class="badge badge-live">17 TOOLS</span></h4>
+        <p class="desc">Browser-side developer tools on one site: JSON converter, regex tester, cron helper, diff checker, markdown editor and more. Free to use.</p>
+        <p class="tech-used">Next.js &middot; TypeScript</p>
       </div>
       <div class="project">
-        <h4>RAG Analytics Platform <span class="badge badge-featured">AI</span></h4>
-        <p class="desc">Multi-agent AI system using RAG with LlamaIndex + LangChain. Analyzes agricultural data and generates automated reports with ReAct reasoning method.</p>
-        <p class="tech-used">FastAPI &middot; LlamaIndex &middot; LangChain &middot; PostgreSQL</p>
+        <h4><a href="https://chat-playground.bookchaowalit.com">Chat Playground</a> <span class="badge badge-featured">AI</span></h4>
+        <p class="desc">One prompt sent to OpenAI, Anthropic and Google side by side. Opens in demo mode without an access key.</p>
+        <p class="tech-used">Next.js &middot; TypeScript &middot; AI SDK</p>
       </div>
       <div class="project">
-        <h4>Developer Tools Suite <span class="badge badge-live">22 TOOLS</span></h4>
-        <p class="desc">JSON converter, regex tester, webhook debugger, cron expression builder, markdown editor, diff checker, and 16 more — all live and free to use.</p>
-        <p class="tech-used">Next.js &middot; React &middot; Client-side Processing</p>
+        <h4><a href="https://webhook-tester.bookchaowalit.com">Webhook Tester</a> <span class="badge badge-live">LIVE</span></h4>
+        <p class="desc">Shows what another system sends: inspect and debug incoming webhook payloads.</p>
+        <p class="tech-used">Next.js &middot; TypeScript</p>
       </div>
       <div class="project">
-        <h4>AI Chat Playground <span class="badge badge-featured">AI</span></h4>
-        <p class="desc">Multi-model chat interface with streaming responses, prompt caching, fallback chains, and cost controls. Supports OpenAI, Anthropic, and open-source models.</p>
-        <p class="tech-used">Next.js &middot; AI SDK &middot; Streaming &middot; Edge Functions</p>
+        <h4><a href="https://bookchaowalit.com/demos/mes.html">MES Shop Floor Demo</a> <span class="badge badge-featured">DEMO</span></h4>
+        <p class="desc">Factory screen for a made-up plant with 8 moulding machines: work orders, machine stops, OEE and lot tracing. Thai interface.</p>
+        <p class="tech-used">JavaScript &middot; SVG</p>
       </div>
     </div>
   </div>
@@ -196,56 +240,73 @@
   <div class="section">
     <div class="section-title">Experience</div>
     <div class="exp-item">
-      <div class="exp-date">Jan 2024 &ndash; May 2025</div>
+      <div class="exp-date">2025 &ndash; Present</div>
+      <div class="exp-content">
+        <h4>Independent Full-Stack Developer</h4>
+        <div class="company">Self-employed / Freelance</div>
+        <p>Builds and runs own production systems, and delivers web, AI and SEO work for freelance clients on Fastwork.</p>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">Oct 2025 &ndash; Present</div>
+      <div class="exp-content">
+        <h4>Full-Stack Developer</h4>
+        <div class="company">Software company (full-time)</div>
+        <p>Takes web applications from business requirements to production, including databases, CI/CD pipelines and deployment.</p>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">Jan 2023 &ndash; May 2025</div>
       <div class="exp-content">
         <h4>Full-Stack Developer</h4>
         <div class="company">Turfmapp</div>
-        <p>Built RAG-powered analytics with LlamaIndex + LangChain multi-agent systems. Next.js frontend, FastAPI backend, Facebook Graph API integration.</p>
+        <p>Applications with Next.js and FastAPI, RAG with LlamaIndex and LangChain, data pipelines, analytics and Shopify sites.</p>
       </div>
     </div>
     <div class="exp-item">
       <div class="exp-date">May 2022 &ndash; Jan 2024</div>
       <div class="exp-content">
-        <h4>SEO Specialist & Data Analyst</h4>
+        <h4>SEO Specialist &amp; Data Analyst</h4>
         <div class="company">Turfmapp</div>
-        <p>Technical SEO research, social media data analysis, A/B testing, Google Analytics, and growth strategy implementation.</p>
+        <p>SEO, social data analysis and A/B testing, plus data scripts and reporting tools.</p>
       </div>
     </div>
     <div class="exp-item">
-      <div class="exp-date">2022 &ndash; Present</div>
+      <div class="exp-date">May 2021 &ndash; Apr 2022</div>
       <div class="exp-content">
-        <h4>Solopreneur & Freelance Developer</h4>
-        <div class="company">Ionomad / Self-employed</div>
-        <p>Built 100+ web apps. Deep-tech & marketing agency. AI-driven solutions, content marketing, digital transformation. 28 orders on Fastwork, 4.7 rating.</p>
+        <h4>Data Center Technician</h4>
+        <div class="company">JasTel Network Co., Ltd.</div>
+        <p>Installed servers, rack cabling and fiber connections, and monitored operations for uptime and service levels.</p>
       </div>
     </div>
   </div>
 
   <!-- Blog / Thought Leadership -->
   <div class="section">
-    <div class="section-title">Technical Writing &mdash; <a href="https://bookchaowalit.com/blog" style="color:var(--accent);">bookchaowalit.com/blog</a></div>
+    <div class="section-title">Technical Writing &mdash; <a href="https://bookchaowalit.com/en/blog" style="color:var(--accent);">bookchaowalit.com/blog</a></div>
     <div class="blog-list">
-      <div class="blog-item"><span class="blog-title">AI Integration Patterns for Web Developers</span><span class="blog-date">Apr 2026</span></div>
-      <div class="blog-item"><span class="blog-title">Building 100 Micro-Frontends: Lessons from a Solopreneur Journey</span><span class="blog-date">Mar 2026</span></div>
-      <div class="blog-item"><span class="blog-title">The Solopreneur Tech Stack: Tools and Systems for One-Person Operations</span><span class="blog-date">May 2026</span></div>
+      <div class="blog-item"><a class="blog-title" href="https://bookchaowalit.com/en/blog/solopreneur-tech-stack-2026">The Solopreneur Tech Stack: Tools and Systems for One-Person Operations</a><span class="blog-date">May 2026</span></div>
+      <div class="blog-item"><a class="blog-title" href="https://bookchaowalit.com/en/blog/ai-integration-patterns-for-web-devs">AI Integration Patterns for Web Developers: A Practical Guide</a><span class="blog-date">Apr 2026</span></div>
+      <div class="blog-item"><a class="blog-title" href="https://bookchaowalit.com/en/blog/building-100-micro-frontends">Building a Portfolio of Small Independent Apps: Lessons from a Solopreneur Journey</a><span class="blog-date">Mar 2026</span></div>
     </div>
   </div>
 
-  <!-- Certifications -->
+  <!-- Education -->
   <div class="section">
-    <div class="section-title">Certifications</div>
-    <div style="font-size:13px; display:flex; flex-wrap:wrap; gap:16px;">
-      <span>Google Analytics Certified</span>
-      <span>Google Secure BigLake Data</span>
-      <span>Facebook Graph API Integration</span>
-      <span>ETL & Data Pipeline Management</span>
+    <div class="section-title">Education</div>
+    <div class="exp-item">
+      <div class="exp-date">2019 &ndash; 2021</div>
+      <div class="exp-content">
+        <h4>High Vocational Certificate, Industrial Electronics</h4>
+        <div class="company">Chitralada Technology Institute</div>
+      </div>
     </div>
   </div>
 
   <!-- Footer -->
   <div class="footer">
-    <span>Available for freelance & contract work</span>
-    <span>Generated June 2026 &middot; bookchaowalit.com</span>
+    <span>Available for freelance &amp; contract work</span>
+    <span>Figures checked 29 December 2026</span>
   </div>
 
 </div>
