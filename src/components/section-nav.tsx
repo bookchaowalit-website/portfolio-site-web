@@ -8,9 +8,8 @@ import { useTranslations } from "next-intl";
 
 const sectionKeys = [
   { id: "hero", translationKey: "home" },
-  { id: "projects", translationKey: "portfolio" },
-  { id: "services", translationKey: "services" },
   { id: "about", translationKey: "about" },
+  { id: "projects", translationKey: "portfolio" },
   { id: "blog", translationKey: "blog" },
   { id: "contact", translationKey: "contact" },
 ] as const;

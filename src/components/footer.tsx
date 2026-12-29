@@ -306,7 +306,7 @@ export function Footer() {
                 width="40"
                 height="16"
                 viewBox="0 0 40 16"
-                className="text-foreground/60"
+                className="text-secondary/60"
                 aria-hidden="true"
               >
                 <path
