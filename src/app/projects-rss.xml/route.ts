@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { allProjects } from '@/data/app-projects';
+import { projectCounts } from '@/data/project-counts';
 
 export const dynamic = 'force-static';
 export const revalidate = 3600;
@@ -14,7 +15,7 @@ export async function GET() {
   <channel>
     <title>Chaowalit Greepoke - Projects</title>
     <link>${BASE_URL}/en/projects</link>
-    <description>100+ independently deployed projects by Bangkok-based developer Chaowalit Greepoke — tools, AI, design, business, mobile apps, and more.</description>
+    <description>${projectCounts.total} projects by Chaowalit Greepoke, a developer in Bangkok. ${projectCounts.openDemos} have an open demo.</description>
     <language>en</language>
     <managingEditor>bookchaowalit.work@gmail.com (Chaowalit Greepoke)</managingEditor>
     <webMaster>bookchaowalit.work@gmail.com (Chaowalit Greepoke)</webMaster>

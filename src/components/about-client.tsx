@@ -13,7 +13,12 @@ import { Fragment } from "react";
 // Newest first; the text is in messages/*.json (about.exp1Role ...).
 const EXPERIENCE = ["exp1", "exp2", "exp3", "exp4", "exp5"] as const;
 
-export function AboutClient() {
+type AboutClientProps = {
+  /** Passed by the page: importing the catalogue here would ship all of it to the browser. */
+  projectCounts: { total: number; openDemos: number };
+};
+
+export function AboutClient({ projectCounts }: AboutClientProps) {
   const reducedMotion = useReducedMotion();
   const t = useTranslations('about');
 
@@ -210,7 +215,7 @@ export function AboutClient() {
           <h3 className="font-bold font-[family-name:var(--font-doodle)] mb-2">{t('funFactsTitle')}</h3>
           <ul className="space-y-2 text-muted-foreground text-sm">
             <li className="flex items-start gap-2"><Bot className="w-4 h-4 mt-0.5 shrink-0" /> {t('funFact1')}</li>
-            <li className="flex items-start gap-2"><BarChart3 className="w-4 h-4 mt-0.5 shrink-0" /> {t('funFact2')}</li>
+            <li className="flex items-start gap-2"><BarChart3 className="w-4 h-4 mt-0.5 shrink-0" /> {t('funFact2', { total: projectCounts.total, openDemos: projectCounts.openDemos })}</li>
             <li className="flex items-start gap-2"><Globe className="w-4 h-4 mt-0.5 shrink-0" /> {t('funFact3')}</li>
             <li className="flex items-start gap-2"><Wrench className="w-4 h-4 mt-0.5 shrink-0" /> {t('funFact4')}</li>
             <li className="flex items-start gap-2"><Lightbulb className="w-4 h-4 mt-0.5 shrink-0" /> {t('funFact5')}</li>

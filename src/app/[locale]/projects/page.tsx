@@ -6,6 +6,7 @@ import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
 import { allProjects, problemLaneOrder, type ProblemLane } from '@/data/app-projects';
 import { JsonLd } from "@/components/json-ld";
+import { projectCounts } from "@/data/project-counts";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -32,8 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
 
   const seoTitles = {
-    en: "Projects Gallery - 100+ Apps, Tools & Mobile | Chaowalit Greepoke",
-    th: "แกลเลอรีผลงาน - 100+ แอป เครื่องมือ และมือถือ | เชาวลิต กรีโภค"
+    en: `${projectCounts.total} Projects, ${projectCounts.openDemos} Open Demos | Chaowalit Greepoke`,
+    th: `ผลงาน ${projectCounts.total} ชิ้น เปิดลองได้ ${projectCounts.openDemos} | เชาวลิต กรีโภค`
   };
 
   const projectCount = allProjects.length;
@@ -79,7 +80,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         url: `/${locale}/projects/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: 'Chaowalit Greepoke Projects Gallery - 100+ Apps, Tools & Mobile Apps'
+        alt: seoTitles[locale as keyof typeof seoTitles] || seoTitles.en
       }]
     },
     twitter: {
