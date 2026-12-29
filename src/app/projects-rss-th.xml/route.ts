@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { allProjects } from '@/data/app-projects';
+import { projectCounts } from '@/data/project-counts';
 import { localizeProject } from '@/data/project-text-th';
 
 export const dynamic = 'force-static';
@@ -15,7 +16,7 @@ export async function GET() {
   <channel>
     <title>เชาวลิต กรีโภค - โปรเจกต์</title>
     <link>${BASE_URL}/th/projects</link>
-    <description>100+ โปรเจกต์ที่ deploy อย่างอิสระโดยนักพัฒนาจากกรุงเทพฯ เชาวลิต กรีโภค — เครื่องมือ, AI, ออกแบบ, ธุรกิจ, แอปมือถือ และอื่นๆ</description>
+    <description>ผลงานของเชาวลิต กรีโภค นักพัฒนาจากกรุงเทพฯ ${projectCounts.total} ชิ้น เปิดลองได้ ${projectCounts.openDemos}</description>
     <language>th</language>
     <atom:link href="${BASE_URL}/projects-rss-th.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>

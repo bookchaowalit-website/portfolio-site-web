@@ -1,10 +1,11 @@
 import { MetadataRoute } from 'next'
+import { projectCounts } from '@/data/project-counts'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Chaowalit Greepoke - Portfolio & Knowledge Atlas',
     short_name: 'CG Portfolio',
-    description: 'Generalist - Full-stack Developer, AI Developer & SEO Specialist from Bangkok. 100+ projects across 45 knowledge domains.',
+    description: `Full-stack and AI developer and SEO specialist from Bangkok. ${projectCounts.total} projects, ${projectCounts.openDemos} with an open demo.`,
     start_url: '/en',
     display: 'standalone',
     background_color: '#0a0a0a',

@@ -36,8 +36,8 @@ they won't believe `PRODUCT.md` in any of the flagship repos either.
 The real data source (`src/data/app-projects.ts`) has **129 projects**
 (115 live, 0 wip, 14 archived as of 2026-11-19), every single one with a real `caseStudy`
 object (challenge/solution/result) — not just a name and a link. Site-wide
-copy consistently says **"100+"**, which is honestly hedged (129 ≥ 100,
-the claim ages gracefully as the count grows) — no fix needed there.
+copy said **"100+"** until 2026-12-29. It now gives the total and the number of
+demos that open, both read from the catalogue (`src/data/project-counts.ts`).
 
 One place *wasn't* hedged: the MCP `get_projects` tool's description
 literally said *"Returns all 100 projects"* — a precise, wrong claim, same

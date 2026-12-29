@@ -12,6 +12,7 @@ import { SectionNav } from '@/components/section-nav';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { getAllBlogPosts } from '@/lib/blog';
 import { JsonLd } from "@/components/json-ld";
+import { projectCounts } from "@/data/project-counts";
 import { newsletterProvider } from "@/lib/newsletter";
 
 type Props = {
@@ -94,7 +95,7 @@ const faqData = {
     },
     {
       q: "How many projects has Chaowalit built?",
-      a: "Chaowalit has built and independently deployed 100+ projects across 9 categories including business tools, AI & technology, design, content platforms, marketing tools, and mobile apps — all managed as a solopreneur."
+      a: `Chaowalit's portfolio lists ${projectCounts.total} projects in ${projectCounts.categories} categories, including business tools, AI, design and mobile apps. ${projectCounts.openDemos} have a demo you can open now; the others are offline or internal.`
     },
     {
       q: "What is the Knowledge Atlas?",
@@ -116,7 +117,7 @@ const faqData = {
     },
     {
       q: "เชาวลิตสร้างโปรเจกต์กี่โปรเจกต์?",
-      a: "เชาวลิตสร้างและ deploy 100+ โปรเจกต์อย่างอิสระใน 9 หมวดหมู่ รวมถึงเครื่องมือธุรกิจ, AI และเทคโนโลยี, การออกแบบ, แพลตฟอร์มเนื้อหา, เครื่องมือการตลาด และแอปมือถือ — ทั้งหมดจัดการในฐานะ solopreneur"
+      a: `พอร์ตของเชาวลิตมี ${projectCounts.total} ผลงานใน ${projectCounts.categories} หมวด เช่น เครื่องมือธุรกิจ AI งานออกแบบ และแอปมือถือ ตอนนี้เปิดลองได้ ${projectCounts.openDemos} ชิ้น ที่เหลือปิดอยู่หรือเป็นระบบภายใน`
     },
     {
       q: "Knowledge Atlas คืออะไร?",
