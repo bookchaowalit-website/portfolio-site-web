@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { allProjects, categoryMeta, laneMeta, getCatalogFeaturedProjects } from "../app-projects.ts";
+import { allProjects, categoryMeta, getCatalogFeaturedProjects, type ProblemLane } from "../app-projects.ts";
 import { productEntries, productTextTh } from "../products.ts";
 import source from "../products.json" with { type: "json" };
+
+const lanes: string[] = ["decisions", "solo-ops", "growth", "knowledge", "dev-ai", "experience"] satisfies ProblemLane[];
 
 describe("own products", () => {
   it("shows every product of the registry file, in a category and lane that exist", () => {
@@ -11,7 +13,7 @@ describe("own products", () => {
       const project = allProjects.find(({ slug }) => slug === card.slug);
       assert.ok(project, card.slug);
       assert.ok(project.category in categoryMeta, card.slug);
-      assert.ok(project.problemLane in laneMeta, card.slug);
+      assert.ok(lanes.includes(project.problemLane), card.slug);
       assert.ok(["Live", "Prototype", "Internal System", "Experiment"].includes(project.evidenceLevel ?? ""), card.slug);
     }
   });
