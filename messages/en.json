@@ -126,6 +126,35 @@
     "readAllPosts": "Read All Posts",
     "viewAllProjects": "View All Projects",
     "viewAllProjectsCount": "View all {total} projects",
+    "fieldSites": {
+      "titleWord1": "Go and",
+      "titleWord2": "Play",
+      "languageNote": "These sites are in Thai. The story also reads in English.",
+      "software": {
+        "title": "Software",
+        "text": "Use six real tools on one page"
+      },
+      "3d": {
+        "title": "3D work",
+        "text": "Turn the models around, change the bottle's label and light"
+      },
+      "games": {
+        "title": "Game assets",
+        "text": "Dress a pixel street, build a town, turn on the rain"
+      },
+      "patterns": {
+        "title": "Patterns and graphics",
+        "text": "Draw on cloth, browse 44 icons and restaurant menus"
+      },
+      "data": {
+        "title": "Data and investing",
+        "text": "See how 11 stock-picking rules did with simulated money"
+      },
+      "stories": {
+        "title": "Stories",
+        "text": "An eight-page tale where the reader lights the lantern"
+      }
+    },
     "blogTitleWord1": "Latest",
     "blogTitleWord2": "Blog",
     "blogTitleWord3": "Posts",

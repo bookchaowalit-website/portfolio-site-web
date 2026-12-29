@@ -35,7 +35,7 @@ test.describe('Homepage', () => {
   test('has all major sections', async ({ page }) => {
     await page.goto('/en');
     // Keep the homepage focused on identity, work, writing, and contact.
-    const sections = ['#hero', '#about', '#projects', '#blog', '#contact'];
+    const sections = ['#hero', '#about', '#projects', '#field-sites', '#blog', '#contact'];
     for (const id of sections) {
       await expect(page.locator(id)).toBeVisible();
     }
@@ -44,6 +44,24 @@ test.describe('Homepage', () => {
       await expect(page.locator(removedSection)).toHaveCount(0);
     }
   });
+
+  for (const locale of ['en', 'th']) {
+    test(`links to the six field sites, each with its picture (${locale})`, async ({ page }) => {
+      await page.goto(`/${locale}`);
+      const links = page.locator('#field-sites a');
+      await expect(links).toHaveCount(6);
+      const ids = ['software', '3d', 'games', 'patterns', 'data', 'stories'];
+      for (const [i, id] of ids.entries()) {
+        await expect(links.nth(i)).toHaveAttribute('href', `https://${id}.bookchaowalit.com`);
+        await links.nth(i).scrollIntoViewIfNeeded();
+        await expect
+          .poll(() => links.nth(i).locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth))
+          .toBeGreaterThan(0);
+      }
+      // Five of the sites are in Thai only, so the English page has to say so.
+      await expect(page.locator('#field-sites').getByText('These sites are in Thai')).toHaveCount(locale === 'en' ? 1 : 0);
+    });
+  }
 
   test('skip-to-content link works', async ({ page }) => {
     await page.goto('/en');
