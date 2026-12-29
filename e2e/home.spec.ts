@@ -53,6 +53,7 @@ test.describe('Homepage', () => {
       const ids = ['software', '3d', 'games', 'patterns', 'data', 'stories'];
       for (const [i, id] of ids.entries()) {
         await expect(links.nth(i)).toHaveAttribute('href', `https://${id}.bookchaowalit.com${locale === 'en' && id !== 'stories' ? '/en' : ''}`);
+        await expect(links.nth(i).locator('img')).toHaveAttribute('src', `/images/field-sites/${locale === 'en' && id !== 'stories' ? 'en/' : ''}${id}.webp`);
         await links.nth(i).scrollIntoViewIfNeeded();
         await expect
           .poll(() => links.nth(i).locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth))
