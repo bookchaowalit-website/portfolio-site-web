@@ -331,7 +331,7 @@ export default async function BlogPost({ params }: BlogPostPageProps) {
 
       {/* Author bio */}
       <section className="bg-muted/50 p-8">
-        <div className="flex items-start space-x-4">
+        <div className="flex flex-col items-start gap-4 sm:flex-row">
           <Avatar className="w-16 h-16">
             <AvatarImage src="/profile-2026.webp" alt={post.author} />
             <AvatarFallback className="text-lg">CG</AvatarFallback>
