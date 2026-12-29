@@ -17,6 +17,9 @@ const withSerwist = withSerwistInit({
   // (Sentry PORTFOLIO-SITE-WEB-1/-2). Serwist's own register() threw on those.
   register: false,
   scope: '/',
+  // Everything in public/ but fonts/pages/: the fonts of three plain HTML pages
+  // are not worth a download for every visitor.
+  globPublicPatterns: ['*', '!(fonts)/**/*', 'fonts/*'],
   // Never precache the deprecated scraper-dashboard JSON. Consumers use
   // /data/data-products/*.json envelopes or local APIs on ports 8101–8110.
   exclude: [/scraper-dashboard\.json$/i],
@@ -145,7 +148,7 @@ const nextConfig = {
         ],
       },
       {
-        // File names hold a content hash (src/app/fonts.css).
+        // File names hold a content hash (src/app/fonts.css, public/fonts/pages.css).
         source: '/fonts/(.*)\\.woff2',
         headers: [
           {
