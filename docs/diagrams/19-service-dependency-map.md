@@ -21,7 +21,7 @@ flowchart LR
     PH["PostHog EU: events"]
     SE["Sentry: errors"]
     VA["Vercel Web Analytics + Speed Insights"]
-    GF["Google Fonts via next/font, preconnect fonts.googleapis.com"]
+    GF["Fonts: own files in public/fonts"]
     IH["icon.horse: favicons in next/image"]
     DP["Data-product APIs: crypto 8101, stocks 8102, fx 8103, defi 8104, seo 8106, news 8108, discovery 8110"]
     DEM["Linked demos *.bookchaowalit.com"]
