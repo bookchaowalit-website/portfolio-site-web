@@ -162,7 +162,11 @@ export function StickyNote({
         y: -4,
         transition: { type: "spring", stiffness: 300, damping: 20 }
       }}
-      // No whileTap: it makes the note a tab stop, and a card that is a link would then take focus twice.
+      whileTap={reducedMotion ? undefined : {
+        scale: 0.98,
+        rotate: rotation - 1,
+        transition: { duration: 0.1 }
+      }}
     >
       {children}
     </motion.div>

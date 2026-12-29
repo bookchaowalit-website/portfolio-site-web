@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import { setRequestLocale } from 'next-intl/server';
 // Imported directly, not with next/dynamic: a dynamic section arrives after the page as a grey
 // placeholder that a script then swaps, so the page jumped while it loaded.
 import { AboutSection } from '@/components/lazy/about-section';
@@ -8,7 +7,6 @@ import { ContactSection } from '@/components/lazy/contact-section';
 import { FeaturedProjects } from '@/components/lazy/featured-projects';
 import { HeroSection } from '@/components/lazy/hero-section';
 import { NewsletterCTA } from '@/components/lazy/newsletter-cta';
-import { ServicesSection } from '@/components/lazy/services-section';
 import { SectionNav } from '@/components/section-nav';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { getAllBlogPosts } from '@/lib/blog';
@@ -23,13 +21,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
 
   const seoTitles = {
-    en: "Chaowalit Greepoke | Websites, AI features and SEO reviews, Bangkok",
-    th: "เชาวลิต กรีโภค | รับทำเว็บ แชตบอต และตรวจ SEO กรุงเทพฯ"
+    en: "Chaowalit Greepoke - Generalist & Solopreneur | Problem Solver Bangkok",
+    th: "เชาวลิต กรีโภค - Generalist และ Solopreneur | นักแก้ปัญหา กรุงเทพฯ"
   };
 
   const seoDescriptions = {
-    en: "Developer in Bangkok. Small, fixed-scope projects: websites, AI features and SEO reviews. See real work, prices and what is included before you ask.",
-    th: "นักพัฒนาในกรุงเทพฯ รับทำเว็บ แชตบอต และตรวจ SEO ดูผลงานจริง ราคา และสิ่งที่จะได้ก่อนตัดสินใจ"
+    en: "Generalist and Solopreneur from Bangkok, Thailand. Working across 45 knowledge domains — from digital products and business strategy to creative design and data — to build practical, scalable solutions. Turning cross-domain thinking into real-world results.",
+    th: "Generalist และ Solopreneur จากกรุงเทพฯ ประเทศไทย ทำงานครอบคลุม 45 สาขาความรู้ — ตั้งแต่ผลิตภัณฑ์ดิจิทัล กลยุทธ์ธุรกิจ การออกแบบสร้างสรรค์ และข้อมูล — เพื่อสร้างโซลูชันที่ใช้งานได้จริงและขยายตัวได้ เปลี่ยนการคิดข้ามสาขาให้เป็นผลลัพธ์จริง"
   };
 
   return {
@@ -132,7 +130,6 @@ const faqData = {
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  setRequestLocale(locale); // the sections are server components: without it /th renders English text
   const blogPosts = getAllBlogPosts().slice(0, 3);
   const faqs = faqData[locale as keyof typeof faqData] || faqData.en;
 
@@ -158,18 +155,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <HeroSection />
       </div>
       <ErrorBoundary>
-        <div id="projects">
-          <FeaturedProjects />
-        </div>
-      </ErrorBoundary>
-      <ErrorBoundary>
-        <div id="services">
-          <ServicesSection />
-        </div>
-      </ErrorBoundary>
-      <ErrorBoundary>
         <div id="about">
           <AboutSection />
+        </div>
+      </ErrorBoundary>
+      <ErrorBoundary>
+        <div id="projects">
+          <FeaturedProjects />
         </div>
       </ErrorBoundary>
       <ErrorBoundary>

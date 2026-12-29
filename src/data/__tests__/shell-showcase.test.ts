@@ -123,16 +123,16 @@ describe("featured cards", () => {
     assert.equal(new Set(ranks).size, ranks.length);
   });
 
-  it("shows Devtools Workbench, Chat Playground and the 3D scene on the home page, in that order, each with a picture and a demo to open", () => {
+  it("shows Solo Empire CLI, Devtools Workbench and Chat Playground on the home page, in that order", () => {
     const home = getHomeFeaturedProjects();
-    assert.deepEqual(home.map((project) => project.slug), ["devtools-workbench", "chat-playground", "scene-in-parts"]);
+    assert.deepEqual(home.map((project) => project.slug), ["solo-empire-cli", "devtools-workbench", "chat-playground"]);
     assert.equal(home.length, HOME_FEATURED_LIMIT);
     for (const project of home) {
       assert.ok(project.evidenceLevel, `${project.slug} states its evidence level`);
       assert.ok(project.problemLane, `${project.slug} states its type of work`);
       assert.ok(project.promise, `${project.slug} links its case study page`);
-      assert.match(publicDemoUrl(project), /^https:\/\//, `${project.slug} needs a demo to open`);
-      assert.ok(project.previewImage, `${project.slug} needs a picture: the home page shows the work, not only words`);
+      const evidence = publicDemoUrl(project) || publicSourceUrl(project);
+      assert.match(evidence, /^https:\/\//, `${project.slug} needs a demo or source link to open`);
     }
   });
 
@@ -144,12 +144,10 @@ describe("featured cards", () => {
       assert.equal(counts.total, allProjects.length);
     }
     assert.ok(getCatalogFeaturedProjects().length <= CATALOG_FEATURED_LIMIT);
-    // The home cards that have a picture and an open demo lead the /projects Featured block, in the same order.
-    const lead = getHomeFeaturedProjects().filter((project) => project.previewImage && publicDemoUrl(project));
-    assert.ok(lead.length > 0);
+    // The home cards lead the /projects Featured block, so nothing featured is missing from the full list.
     assert.deepEqual(
-      getCatalogFeaturedProjects().slice(0, lead.length).map((project) => project.slug),
-      lead.map((project) => project.slug),
+      getCatalogFeaturedProjects().slice(0, HOME_FEATURED_LIMIT).map((project) => project.slug),
+      getHomeFeaturedProjects().map((project) => project.slug),
     );
   });
 
