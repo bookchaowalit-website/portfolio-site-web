@@ -2,44 +2,10 @@ import type { Preview, Decorator } from "@storybook/nextjs-vite";
 import { NextIntlClientProvider } from "next-intl";
 import th from "../messages/th.json";
 import en from "../messages/en.json";
+import "../src/app/fonts.css";
 import "../src/app/globals.css";
 import { mockApiFetch, NAVIGATION_PATHNAME, syncStoredTheme } from "./shell";
-// Same next/font setup as the app root layout (src/app/[locale]/layout.tsx).
-import { Geist, Geist_Mono, Noto_Sans_Thai, Kalam } from "next/font/google";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-  preload: true,
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-  preload: true,
-  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"],
-});
-
-const notoSansThai = Noto_Sans_Thai({
-  variable: "--font-thai",
-  subsets: ["latin", "thai"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-  preload: true,
-  fallback: ["system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
-});
-
-const kalam = Kalam({
-  variable: "--font-kalam",
-  subsets: ["latin"],
-  weight: ["300", "400", "700"],
-  display: "swap",
-  preload: false,
-});
-
-const FONT_CLASSES = [geistSans.variable, geistMono.variable, notoSansThai.variable, kalam.variable];
+import { FONT_CLASS } from "../src/lib/fonts";
 
 const VIEWPORTS = {
   w320: { name: "320 (small phone)", styles: { width: "320px", height: "640px" } },
@@ -60,7 +26,7 @@ const withAppShell: Decorator = (Story, context) => {
   if (typeof document !== "undefined") {
     const html = document.documentElement;
     html.lang = locale;
-    html.classList.add(...FONT_CLASSES);
+    html.classList.add(FONT_CLASS);
     html.classList.toggle("font-thai", locale === "th");
     html.classList.toggle("dark", theme === "dark");
     try {
