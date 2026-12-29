@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { MixedTypographyTitle } from "@/components/ui/mixed-typography";
 
-// One site per field of work, each at <id>.bookchaowalit.com. `focus` is the part of the picture that a
+// One site per field of work, each at <id>.bookchaowalit.com, in Thai at / and in English at /en. The story has one
+// address for both languages and its own language button. The pictures of the English pages are in field-sites/en. `focus` is the part of the picture that a
 // phone keeps: there the picture is cropped to a square.
 const SITES = [
   { id: "software", focus: "object-[72%_50%]", tilt: "-rotate-[0.8deg]" },
@@ -18,6 +19,7 @@ const SITES = [
 
 export function FieldSites() {
   const t = useTranslations("home.fieldSites");
+  const english = useLocale() === "en";
 
   return (
     <section className="space-y-8">
@@ -30,20 +32,19 @@ export function FieldSites() {
           ]}
           className="mb-2"
         />
-        {t.has("languageNote") && <p className="text-sm text-muted-foreground">{t("languageNote")}</p>}
       </div>
 
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
         {SITES.map(({ id, focus, tilt }) => (
           <li key={id} className={tilt}>
             <a
-              href={`https://${id}.bookchaowalit.com`}
+              href={`https://${id}.bookchaowalit.com${english && id !== "stories" ? "/en" : ""}`}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex h-full items-center border-2 border-dashed border-[oklch(0.80_0_0)] bg-[oklch(0.95_0_0)] font-[family-name:var(--font-doodle)] text-[#161616] [clip-path:polygon(0_0,95%_0,100%_8%,100%_100%,5%_100%,0_92%)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring dark:border-[oklch(0.42_0_0)] dark:bg-[oklch(0.28_0_0)] dark:text-[#ededed] md:flex-col md:items-stretch"
             >
               <Image
-                src={`/images/field-sites/${id}.webp`}
+                src={`/images/field-sites/${english && id !== "stories" ? "en/" : ""}${id}.webp`}
                 alt=""
                 width={800}
                 height={420}
