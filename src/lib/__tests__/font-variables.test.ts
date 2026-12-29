@@ -66,3 +66,25 @@ describe("font files", () => {
     }
   });
 });
+
+describe("fonts of the plain HTML pages", () => {
+  const sheet = read("public/fonts/pages.css");
+  const used = [...sheet.matchAll(/url\("\/fonts\/pages\/([^"]+)"\)/g)].map((m) => m[1]);
+
+  it("every file in pages.css exists, none is left over, and names hold the content hash", () => {
+    const files = fs.readdirSync(path.join(root, "public/fonts/pages")).filter((f) => f.endsWith(".woff2"));
+    assert.ok(used.length > 0);
+    assert.deepEqual([...new Set(used)].sort(), files.sort());
+    for (const file of files) {
+      const hash = createHash("sha256").update(fs.readFileSync(path.join(root, "public/fonts/pages", file))).digest("hex");
+      assert.equal(file.split(".").at(-2), hash.slice(0, 8), file);
+    }
+  });
+
+  it("the pages use it and do not ask Google for fonts", () => {
+    for (const file of ["public/demos/mes.html", "public/demos/serum.html", "public/media-kit.html"]) {
+      assert.match(read(file), /href="\/fonts\/pages\.css"/, file);
+      assert.doesNotMatch(read(file), /fonts\.(googleapis|gstatic)\.com/, file);
+    }
+  });
+});
