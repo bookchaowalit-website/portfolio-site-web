@@ -1,0 +1,144 @@
+{
+  "source": "bookchaowalit/business-catalog factory/quality/portfolio-cards.yaml",
+  "products": [
+    {
+      "slug": "post-to-sale",
+      "name": "Post to Sale (โพสต์ถึงขาย)",
+      "category": "marketing",
+      "problemLane": "growth",
+      "evidenceLevel": "Prototype",
+      "url": "https://posttosale.bookchaowalit.com",
+      "previewImage": "/images/projects/post-to-sale.webp",
+      "tech": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Row-level security",
+        "Meta Graph API",
+        "Stripe"
+      ],
+      "en": {
+        "description": "Posts, ads and sales of a small Thai shop on one page, with a sample shop to try",
+        "promise": "See which post brought in money, not only which one got likes.",
+        "problem": "A shop that sells through Facebook and Instagram sees likes in one app, ad costs in another and sales in a notebook.",
+        "challenge": "A post must go out once and only once, an ad must never spend more than the owner agreed to, and shops must not see each other's data.",
+        "solution": "Posts are planned on a calendar and sent once; an unclear answer is shown for a person to check, not sent again. Ads start switched off with a budget ceiling. The database itself keeps each shop's rows apart.",
+        "result": "The sample shop shows sales, ad cost and the best posts side by side, and can be used without signing up.",
+        "tradeoff": "Sign-up is closed. It has not posted through a real Facebook or Instagram account yet, because Meta has to review the app first."
+      },
+      "th": {
+        "description": "โพสต์ แอด และยอดขายของร้านเล็กในหน้าเดียว มีร้านตัวอย่างให้ลอง",
+        "promise": "รู้ว่าโพสต์ไหนทำเงิน ไม่ใช่แค่โพสต์ไหนได้ไลก์",
+        "problem": "ร้านที่ขายผ่าน Facebook และ Instagram เห็นไลก์ในแอปหนึ่ง ค่าแอดในอีกแอป และจดยอดขายไว้ในสมุด",
+        "challenge": "โพสต์ต้องลงครั้งเดียวไม่ซ้ำ แอดต้องไม่ใช้เงินเกินที่เจ้าของตกลง และร้านหนึ่งต้องไม่เห็นข้อมูลของอีกร้าน",
+        "solution": "วางโพสต์ในปฏิทินแล้วส่งครั้งเดียว ถ้าคำตอบไม่ชัด ระบบให้คนเช็กก่อน ไม่ส่งซ้ำเอง แอดเริ่มแบบปิดไว้และมีเพดานงบ ฐานข้อมูลแยกแถวของแต่ละร้านออกจากกันเอง",
+        "result": "ร้านตัวอย่างแสดงยอดขาย ค่าแอด และโพสต์ที่ดีที่สุดคู่กัน ลองใช้ได้โดยไม่ต้องสมัคร",
+        "tradeoff": "ยังไม่เปิดรับสมัคร และยังไม่เคยโพสต์ผ่านบัญชี Facebook หรือ Instagram จริง เพราะต้องรอ Meta ตรวจแอปก่อน"
+      }
+    },
+    {
+      "slug": "store-check",
+      "name": "Store Check (ตรวจหน้าร้าน)",
+      "category": "marketing",
+      "problemLane": "growth",
+      "evidenceLevel": "Live",
+      "url": "https://seo-analyzer.bookchaowalit.com/store-check",
+      "previewImage": "/images/projects/store-check.webp",
+      "repo": "bookchaowalit-website/marketing-seo-analyzer-web",
+      "tech": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Vitest"
+      ],
+      "en": {
+        "description": "Paste a shop page's link and get a score from 20 checks, in Thai, with what to fix first",
+        "promise": "Know the first three things to fix on a shop page without reading an SEO report.",
+        "problem": "Most page checkers answer in English with a long list, and a shop owner cannot tell where to start.",
+        "challenge": "The server opens a link that a stranger typed, so it must refuse private addresses and check every redirect.",
+        "solution": "It reads the page once, checks what helps a shop get found, understood and trusted, and puts at most three fixes at the top with how to do them. The last score is kept only in the visitor's browser.",
+        "result": "Anyone can use it now, with no account.",
+        "tradeoff": "It checks one page at a time, sees only what the page's code says, and does not follow rankings."
+      },
+      "th": {
+        "description": "วางลิงก์หน้าร้านแล้วได้คะแนนจาก 20 ข้อเป็นภาษาไทย พร้อมบอกว่าควรแก้อะไรก่อน",
+        "promise": "รู้สามเรื่องแรกที่ต้องแก้ในหน้าร้าน โดยไม่ต้องอ่านรายงาน SEO",
+        "problem": "เครื่องมือตรวจเว็บส่วนใหญ่ตอบเป็นภาษาอังกฤษและให้รายการยาว เจ้าของร้านไม่รู้จะเริ่มตรงไหน",
+        "challenge": "เซิร์ฟเวอร์ต้องเปิดลิงก์ที่ใครก็พิมพ์มาได้ จึงต้องไม่ยอมเปิดที่อยู่ภายใน และตรวจทุกครั้งที่ลิงก์ส่งต่อ",
+        "solution": "อ่านหน้าเว็บครั้งเดียว ตรวจเรื่องที่ทำให้คนหาเจอ เข้าใจ และเชื่อใจร้าน แล้วยกไม่เกินสามเรื่องขึ้นบนสุดพร้อมวิธีแก้ คะแนนครั้งก่อนเก็บไว้ในเบราว์เซอร์ของคนใช้เท่านั้น",
+        "result": "ใช้ได้เลยตอนนี้ ไม่ต้องสมัคร",
+        "tradeoff": "ตรวจได้ทีละหน้า เห็นเฉพาะสิ่งที่อยู่ในโค้ดของหน้า และไม่ติดตามอันดับ"
+      }
+    },
+    {
+      "slug": "suanklang",
+      "name": "Suanklang (ส่วนกลาง)",
+      "category": "business",
+      "problemLane": "solo-ops",
+      "evidenceLevel": "Prototype",
+      "url": "https://suanklang.bookchaowalit.com",
+      "previewImage": "/images/projects/suanklang.webp",
+      "tech": [
+        "FastAPI",
+        "PostgreSQL",
+        "Next.js",
+        "LINE",
+        "PromptPay QR",
+        "Playwright"
+      ],
+      "en": {
+        "description": "Office system for Thai housing estates and condominiums, with a sample village to try in every role",
+        "promise": "Bills, slips, receipts and the books of a housing estate stay in one place, and residents need no app.",
+        "problem": "A small juristic office keeps bills, transfer slips, repairs and accounts in different places, so nobody can trace a payment later.",
+        "challenge": "Residents, the manager, the committee, guards and the management company each need their own view of the same village, with rights that hold.",
+        "solution": "A resident pays with a PromptPay QR for the exact amount and sends the slip. The manager approves it, and the system issues the receipt and writes the double-entry books. Repairs, parcels, visitors and owner meetings share the same records.",
+        "result": "The public demo opens in eight roles without signing up. Its data is made up and reset every night.",
+        "tradeoff": "No real village uses it yet, and slips are checked by a person, not by the bank."
+      },
+      "th": {
+        "description": "ระบบงานนิติบุคคลหมู่บ้านและคอนโด มีหมู่บ้านตัวอย่างให้ลองได้ทุกบทบาท",
+        "promise": "บิล สลิป ใบเสร็จ และบัญชีของหมู่บ้านอยู่ที่เดียวกัน ลูกบ้านไม่ต้องลงแอป",
+        "problem": "นิติบุคคลขนาดเล็กเก็บบิล สลิป งานซ่อม และบัญชีไว้คนละที่ ย้อนดูทีหลังไม่ได้ว่าเงินก้อนไหนจ่ายค่าอะไร",
+        "challenge": "ลูกบ้าน ผู้จัดการ กรรมการ รปภ. และบริษัทบริหารต้องเห็นหมู่บ้านเดียวกันคนละมุม และสิทธิ์ต้องไม่รั่วข้ามกัน",
+        "solution": "ลูกบ้านจ่ายด้วย QR พร้อมเพย์ตามยอดจริงแล้วส่งสลิป ผู้จัดการกดอนุมัติ ระบบออกใบเสร็จและลงบัญชีคู่ให้ งานซ่อม พัสดุ ผู้มาติดต่อ และประชุมใหญ่ใช้ข้อมูลชุดเดียวกัน",
+        "result": "เดโมเปิดให้ลองได้แปดบทบาทโดยไม่ต้องสมัคร ข้อมูลเป็นข้อมูลสมมติและล้างใหม่ทุกคืน",
+        "tradeoff": "ยังไม่มีหมู่บ้านจริงใช้งาน และการตรวจสลิปใช้คนดู ไม่ได้ตรวจกับธนาคาร"
+      }
+    },
+    {
+      "slug": "yaekchin",
+      "name": "Yaekchin (แยกชิ้น)",
+      "category": "business",
+      "problemLane": "solo-ops",
+      "evidenceLevel": "Prototype",
+      "url": "https://yaekchin.bookchaowalit.com",
+      "previewImage": "/images/projects/yaekchin.webp",
+      "tech": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "IndexedDB",
+        "Service Worker",
+        "Vitest"
+      ],
+      "en": {
+        "description": "Five small offline apps for Thai shops - sales documents, stock, withholding tax, working time and a till",
+        "promise": "Take only the piece your shop needs, and keep working when the internet is down.",
+        "problem": "Large accounting systems charge every month for more than a small shop uses, and stop when the connection does.",
+        "challenge": "Tax documents need numbers without gaps or doubles, even with two tabs open and no server to ask.",
+        "solution": "Each app keeps its data in the browser and works offline. Numbers are handed out in one step so two tabs never share one, and a licence key can be checked without a server.",
+        "result": "All five apps can be tried on the site without signing up, up to a set number of records.",
+        "tradeoff": "It is not on sale yet, the document forms wait for an accountant's check, and data stays on one device."
+      },
+      "th": {
+        "description": "แอปเล็กห้าตัวสำหรับร้านไทย ใช้ได้ตอนไม่มีเน็ต ทั้งเอกสารขาย สต๊อก หัก ณ ที่จ่าย เวลางาน และขายหน้าร้าน",
+        "promise": "เลือกเฉพาะชิ้นที่ร้านต้องใช้ และทำงานต่อได้แม้เน็ตหลุด",
+        "problem": "โปรแกรมบัญชีใหญ่คิดเงินทุกเดือนในสิ่งที่ร้านเล็กไม่ได้ใช้ และหยุดทำงานเมื่อเน็ตหลุด",
+        "challenge": "เลขเอกสารภาษีต้องไม่ข้ามและไม่ซ้ำ แม้เปิดสองแท็บพร้อมกันและไม่มีเซิร์ฟเวอร์ให้ถาม",
+        "solution": "แต่ละแอปเก็บข้อมูลไว้ในเบราว์เซอร์และใช้ได้ตอนไม่มีเน็ต ออกเลขเอกสารในขั้นตอนเดียว สองแท็บจึงไม่ได้เลขเดียวกัน และตรวจกุญแจใช้งานได้โดยไม่ต้องมีเซิร์ฟเวอร์",
+        "result": "ลองได้ครบทั้งห้าแอปบนเว็บโดยไม่ต้องสมัคร ตามจำนวนรายการที่กำหนด",
+        "tradeoff": "ยังไม่เปิดขาย แบบเอกสารรอนักบัญชีตรวจ และข้อมูลอยู่ในเครื่องเดียว"
+      }
+    }
+  ]
+}

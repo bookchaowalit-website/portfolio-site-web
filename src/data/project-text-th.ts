@@ -1,6 +1,7 @@
 import type { AppProject, CaseStudy } from "./app-projects.ts";
+import { productTextTh } from "./products.ts";
 
-type ProjectText = Required<Pick<AppProject, "description" | "promise" | "problem">> & {
+export type ProjectText = Required<Pick<AppProject, "description" | "promise" | "problem">> & {
   caseStudy: Required<CaseStudy>;
 };
 
@@ -10,6 +11,7 @@ type ProjectText = Required<Pick<AppProject, "description" | "promise" | "proble
  * an entry show their English text.
  */
 export const projectTextTh: Record<string, ProjectText> = {
+  ...productTextTh,
   "solo-empire-cli": {
     description: "ชุดเครื่องมือเบื้องหลังการทำงานของ Solo Empire: สคริปต์ Python, CLI สำหรับเจ้าของ และเทสต์ที่รันได้แบบออฟไลน์",
     promise: "ดูแลงานประจำวันของสตูดิโอคนเดียวจากเครื่องมือชุดเดียวที่เก็บใน Git แทนสคริปต์ที่กระจัดกระจาย",

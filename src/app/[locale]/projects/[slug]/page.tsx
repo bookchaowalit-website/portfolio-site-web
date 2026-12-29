@@ -155,11 +155,14 @@ export default async function ProjectDetailPage({ params }: Props) {
       url: baseUrl,
     },
     softwareRequirements: project.tech.join(', '),
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-    },
+    // Only what anyone can use now is offered for free; a prototype may be closed or not on sale.
+    ...(project.evidenceLevel === 'Live' && {
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+    }),
     ...(sourceUrl && {
       codeRepository: sourceUrl,
     }),

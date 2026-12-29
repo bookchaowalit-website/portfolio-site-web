@@ -3,6 +3,10 @@ import { describe, it } from "node:test";
 
 import { allProjects, publicDemoUrl } from "../app-projects.ts";
 import { shellSystem, shellSiteCount, shellGuaranteeRows, type ShellId } from "../shell-system.ts";
+import { productEntries } from "../products.ts";
+
+// Their text comes from the product registry and is about the product, not its shell.
+const ownProducts = new Set(productEntries.map(({ slug }) => slug));
 
 // 2026-11-19: about 100 sites moved onto five shared shells. The hub shows the
 // shells on /projects/design-system, and every card whose repo carries a shell
@@ -80,7 +84,7 @@ describe("cards follow the shell rollout", () => {
   for (const shell of shellSystem) {
     if (shell.id === "workbench" || shell.id === "sales") continue;
     for (const repo of shell.repos) {
-      for (const project of allProjects.filter((candidate) => candidate.repo === repo)) {
+      for (const project of allProjects.filter((candidate) => candidate.repo === repo && !ownProducts.has(candidate.slug))) {
         it(`${project.slug} names the ${shell.name}`, () => {
           assert.ok(JSON.stringify(project.caseStudy).includes(shell.name), `${project.slug} case study names the ${shell.name}`);
         });
