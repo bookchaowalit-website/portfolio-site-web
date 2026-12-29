@@ -5,6 +5,7 @@ import { AboutSection } from '@/components/lazy/about-section';
 import { BlogSection } from '@/components/lazy/blog-section';
 import { ContactSection } from '@/components/lazy/contact-section';
 import { FeaturedProjects } from '@/components/lazy/featured-projects';
+import { FieldSites } from '@/components/lazy/field-sites';
 import { HeroSection } from '@/components/lazy/hero-section';
 import { NewsletterCTA } from '@/components/lazy/newsletter-cta';
 import { SectionNav } from '@/components/section-nav';
@@ -162,6 +163,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <ErrorBoundary>
         <div id="projects">
           <FeaturedProjects />
+        </div>
+      </ErrorBoundary>
+      <ErrorBoundary>
+        <div id="field-sites">
+          <FieldSites />
         </div>
       </ErrorBoundary>
       <ErrorBoundary>
