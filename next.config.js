@@ -145,6 +145,16 @@ const nextConfig = {
         ],
       },
       {
+        // File names hold a content hash (src/app/fonts.css).
+        source: '/fonts/(.*)\\.woff2',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
         source: '/_next/static/(.*)',
         headers: [
           {

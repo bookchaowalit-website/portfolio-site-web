@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Noto_Sans_Thai, Kalam } from "next/font/google";
+import "../fonts.css";
 import "../globals.css";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
@@ -16,6 +16,7 @@ import { readConfig } from '@/lib/browser-analytics';
 import { AnalyticsProvider } from "@/components/analytics/analytics-provider";
 import { consentBootScript } from "@/lib/consent-boot";
 import { JsonLd } from "@/components/json-ld";
+import { FONT_CLASS, PRELOADED_FONTS } from "@/lib/fonts";
 
 // Consent banner + page views (PostHog, ADR-0005). Only rendered when
 // NEXT_PUBLIC_ANALYTICS_ENABLED is "true" and a PostHog key is set. Imported
@@ -23,39 +24,6 @@ import { JsonLd } from "@/components/json-ld";
 // with the page instead of after a separate chunk, and it is not torn down and
 // re-mounted during hydration.
 
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-  preload: true,
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-  preload: true,
-  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"],
-});
-
-// Design floor (ADR-0007): Thai text renders in Noto Sans Thai.
-const notoSansThai = Noto_Sans_Thai({
-  variable: "--font-thai",
-  subsets: ["latin", "thai"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-  preload: true,
-  fallback: ["system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
-});
-
-const kalam = Kalam({
-  variable: "--font-kalam",
-  subsets: ["latin"],
-  weight: ["300", "400", "700"],
-  display: "swap",
-  preload: false,
-});
 
 export const viewport: Viewport = {
   themeColor: '#0a0a0a',
@@ -202,11 +170,12 @@ export default async function LocaleLayout({
       // data-consent here before hydration; this covers only <html>'s own
       // attributes, not its children.
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${notoSansThai.variable} ${kalam.variable} ${isThai ? 'font-thai' : ''}`}
+      className={`${FONT_CLASS} ${isThai ? 'font-thai' : ''}`}
     >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {PRELOADED_FONTS.map((href) => (
+          <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
+        ))}
         <link rel="preconnect" href="https://icon.horse" />
         {readConfig() && (
           // Before first paint: hide the banner for visitors who already chose.

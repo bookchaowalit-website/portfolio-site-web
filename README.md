@@ -602,7 +602,7 @@ The portfolio follows WCAG 2.1 guidelines:
 | **Package optimization** | `lucide-react`, `@radix-ui/*` tree-shaken via `optimizePackageImports` |
 | **Console removal** | `console.*` stripped in production builds |
 | **Image formats** | WebP and AVIF with responsive sizes |
-| **Font loading** | Google Fonts with `display: swap` and preload |
+| **Font loading** | Self-hosted in `public/fonts` (`src/app/fonts.css`), `display: swap` and preload |
 | **Asset caching** | Immutable `Cache-Control` for `/_next/static/`, images, fonts |
 | **Security headers** | `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `X-XSS-Protection` |
 | **GitHub cache** | `sessionStorage` (5-min TTL) + CDN `s-maxage=300` |
