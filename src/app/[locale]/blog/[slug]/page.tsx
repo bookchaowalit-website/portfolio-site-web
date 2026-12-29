@@ -336,12 +336,12 @@ export default async function BlogPost({ params }: BlogPostPageProps) {
             <AvatarImage src="/profile-2026.webp" alt={post.author} />
             <AvatarFallback className="text-lg">CG</AvatarFallback>
           </Avatar>
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <h3 className="text-lg font-semibold mb-2">{t("aboutAuthor", { author: post.author })}</h3>
             <p className="text-muted-foreground mb-4">
               {t("authorBio")}
             </p>
-            <div className="flex space-x-2">
+            <div className="flex flex-wrap gap-2">
               <Button variant="outline" size="sm" asChild>
                 <Link href="/about">{t("learnMore")}</Link>
               </Button>
@@ -361,7 +361,7 @@ export default async function BlogPost({ params }: BlogPostPageProps) {
           const prevPost = currentIndex < allPosts.length - 1 ? allPosts[currentIndex + 1] : null;
           const nextPost = currentIndex > 0 ? allPosts[currentIndex - 1] : null;
           return (
-            <div className="flex justify-between items-center gap-4">
+            <div className="flex flex-wrap justify-between items-center gap-x-4 gap-y-2">
               {prevPost ? (
                 <Button variant="ghost" asChild className="gap-2">
                   <Link href={`/blog/${prevPost.slug}` as "/blog"}>
@@ -376,7 +376,7 @@ export default async function BlogPost({ params }: BlogPostPageProps) {
                 </Button>
               )}
               {nextPost ? (
-                <Button variant="outline" asChild className="gap-2">
+                <Button variant="outline" asChild className="ml-auto gap-2">
                   <Link href={`/blog/${nextPost.slug}` as "/blog"}>
                     <span className="hidden sm:inline">{t("nextPost")}</span>
                     <span className="sm:hidden truncate max-w-[120px]">{nextPost.title}</span>
@@ -384,7 +384,7 @@ export default async function BlogPost({ params }: BlogPostPageProps) {
                   </Link>
                 </Button>
               ) : (
-                <Button variant="outline" asChild>
+                <Button variant="outline" asChild className="ml-auto">
                   <Link href="/projects">{t("viewProjects")}</Link>
                 </Button>
               )}
