@@ -31,7 +31,7 @@ interface ServicesContent {
   contactLabel: string;
 }
 
-const FASTWORK = "https://fastwork.co/user/bookchaowalit";
+const FASTWORK = "https://fastwork.com/user/bookchaowalit";
 const STORE_CHECK = "https://seo-analyzer.bookchaowalit.com/store-check";
 
 const en: ServicesContent = {

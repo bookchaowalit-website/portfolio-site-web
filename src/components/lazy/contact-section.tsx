@@ -147,7 +147,7 @@ export function ContactSection() {
                 </div>
                 <div role="listitem">
                   <motion.a
-                    href="https://fastwork.co/user/bookchaowalit"
+                    href="https://fastwork.com/user/bookchaowalit"
                     target="_blank"
                     rel="noopener noreferrer"
                     whileHover={reducedMotion ? undefined : { scale: 1.2, y: -2 }}

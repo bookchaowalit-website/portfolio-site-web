@@ -17,13 +17,15 @@ concurrency:
 jobs:
   deploy-smoke:
     name: Production smoke (bookchaowalit.com)
-    # Vercel names the environment "Production – <project>" (en dash) and does not set
-    # production_environment. bookchaowalit.com is served by the Vercel project
-    # bookchaowalit-portfolio-frontend, so only its production deploy is smoke-checked.
+    # Vercel names the environment "Production" while one project is linked to the
+    # repository, and "Production – <project>" (en dash) when several are.
+    # bookchaowalit.com is served by bookchaowalit-portfolio-frontend, so only that
+    # project's production deploy is smoke-checked.
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.deployment_status.state == 'success' &&
-       github.event.deployment.environment == 'Production – bookchaowalit-portfolio-frontend')
+       (github.event.deployment.environment == 'Production' ||
+        github.event.deployment.environment == 'Production – bookchaowalit-portfolio-frontend'))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
