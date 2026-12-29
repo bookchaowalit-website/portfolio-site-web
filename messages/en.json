@@ -129,7 +129,6 @@
     "fieldSites": {
       "titleWord1": "Go and",
       "titleWord2": "Play",
-      "languageNote": "These sites are in Thai. The story also reads in English.",
       "software": {
         "title": "Software",
         "text": "Use six real tools on one page"
@@ -152,7 +151,7 @@
       },
       "stories": {
         "title": "Stories",
-        "text": "An eight-page tale where the reader lights the lantern"
+        "text": "An eight-page tale where the reader lights the lantern (opens in Thai, with an English button)"
       }
     },
     "blogTitleWord1": "Latest",

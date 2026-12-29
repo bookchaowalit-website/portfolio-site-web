@@ -52,14 +52,14 @@ test.describe('Homepage', () => {
       await expect(links).toHaveCount(6);
       const ids = ['software', '3d', 'games', 'patterns', 'data', 'stories'];
       for (const [i, id] of ids.entries()) {
-        await expect(links.nth(i)).toHaveAttribute('href', `https://${id}.bookchaowalit.com`);
+        await expect(links.nth(i)).toHaveAttribute('href', `https://${id}.bookchaowalit.com${locale === 'en' && id !== 'stories' ? '/en' : ''}`);
         await links.nth(i).scrollIntoViewIfNeeded();
         await expect
           .poll(() => links.nth(i).locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth))
           .toBeGreaterThan(0);
       }
-      // Five of the sites are in Thai only, so the English page has to say so.
-      await expect(page.locator('#field-sites').getByText('These sites are in Thai')).toHaveCount(locale === 'en' ? 1 : 0);
+      // The story opens in Thai at its only address, so its English card has to say so.
+      await expect(page.locator('#field-sites').getByText('opens in Thai')).toHaveCount(locale === 'en' ? 1 : 0);
     });
   }
 
