@@ -1,0 +1,3208 @@
+{
+ "schema_version": "solo-empire.technology-portfolio-public.v1",
+ "measured_at": "2026-12-25",
+ "levels": [
+  {
+   "level": 0,
+   "name": "No Evidence",
+   "name_th": "ยังไม่มีหลักฐาน"
+  },
+  {
+   "level": 1,
+   "name": "Knowledge",
+   "name_th": "มีความรู้หรือเอกสาร"
+  },
+  {
+   "level": 2,
+   "name": "Lab / Prototype",
+   "name_th": "แล็บหรือต้นแบบ"
+  },
+  {
+   "level": 3,
+   "name": "Working Project",
+   "name_th": "ผลงานใช้งานได้"
+  },
+  {
+   "level": 4,
+   "name": "Verified Portfolio",
+   "name_th": "ทดสอบแล้วมีเอกสาร"
+  },
+  {
+   "level": 5,
+   "name": "Production",
+   "name_th": "เปิดระบบจริงแล้ว"
+  },
+  {
+   "level": 6,
+   "name": "Commercially Proven",
+   "name_th": "มีลูกค้าหรือรายได้"
+  }
+ ],
+ "contribution": "The owner decides the problem, the scope, the priorities and what is accepted, and runs the systems. AI coding agents write most of the code; the share of commits that credit an AI is measured per repository, never estimated.",
+ "fields": [
+  {
+   "id": "software-engineering",
+   "name": "Software Engineering",
+   "name_th": "วิศวกรรมซอฟต์แวร์",
+   "level": 5,
+   "proven": 3,
+   "subdomains": [
+    {
+     "id": "software-engineering/requirements",
+     "name": "Requirements and specification",
+     "level": 4,
+     "works": [
+      "requirements-docs"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "software-engineering/architecture",
+     "name": "Software architecture",
+     "level": 5,
+     "works": [
+      "requirements-docs",
+      "content-production",
+      "cellkit",
+      "campaign-platform",
+      "booktrading"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "software-engineering/maintenance",
+     "name": "Maintenance and technical debt",
+     "level": 4,
+     "works": [
+      "migration-workbench"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "software-engineering/delivery",
+     "name": "Delivery process",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "web-development",
+   "name": "Frontend, Backend and Full-stack",
+   "name_th": "พัฒนาเว็บ หน้าบ้าน หลังบ้าน และครบวงจร",
+   "level": 5,
+   "proven": 4,
+   "subdomains": [
+    {
+     "id": "web-development/frontend",
+     "name": "Frontend",
+     "level": 5,
+     "works": [
+      "yaekchin-erp",
+      "portfolio-site",
+      "devtools-suite",
+      "ai-chat-playground",
+      "agency-site"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "web-development/backend",
+     "name": "Backend",
+     "level": 5,
+     "works": [
+      "thai-business-api",
+      "polyglot-benchmark",
+      "campaign-platform",
+      "booktrading"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "web-development/fullstack-saas",
+     "name": "Full-stack and SaaS",
+     "level": 5,
+     "works": [
+      "juristic-office",
+      "identity",
+      "social-studio"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "web-development/content-seo",
+     "name": "Content sites and SEO",
+     "level": 5,
+     "works": [
+      "portfolio-site",
+      "seo-ranking-data"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "web-development/browser-extensions",
+     "name": "Browser extensions",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "app-development",
+   "name": "Web, Mobile and Desktop Applications",
+   "name_th": "แอปเว็บ มือถือ และเดสก์ท็อป",
+   "level": 5,
+   "proven": 4,
+   "subdomains": [
+    {
+     "id": "app-development/cross-platform-mobile",
+     "name": "Cross-platform mobile",
+     "level": 4,
+     "works": [
+      "portfolio-mobile",
+      "goal-tracker-mobile"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "app-development/native-ios-macos",
+     "name": "Native Apple apps",
+     "level": 4,
+     "works": [
+      "journal-ios"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "app-development/native-android",
+     "name": "Native Android",
+     "level": 4,
+     "works": [
+      "pomodoro-android"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "app-development/desktop",
+     "name": "Desktop applications",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "app-development/progressive-web-apps",
+     "name": "Progressive web apps",
+     "level": 5,
+     "works": [
+      "yaekchin-erp",
+      "stall-sales"
+     ],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "api-integration",
+   "name": "API and Integration",
+   "name_th": "API และการเชื่อมต่อระบบ",
+   "level": 5,
+   "proven": 4,
+   "subdomains": [
+    {
+     "id": "api-integration/rest-design",
+     "name": "REST API design",
+     "level": 5,
+     "works": [
+      "thai-business-api",
+      "job-market-data",
+      "ai-gateway"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "api-integration/gateways",
+     "name": "API gateways",
+     "level": 5,
+     "works": [
+      "api-gateway",
+      "ai-gateway"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "api-integration/webhooks-events",
+     "name": "Webhooks and events",
+     "level": 4,
+     "works": [
+      "payment",
+      "event-hub",
+      "billbuddy"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "api-integration/third-party",
+     "name": "Third-party integration",
+     "level": 4,
+     "works": [
+      "usage-display",
+      "social-studio",
+      "payment",
+      "billbuddy"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "api-integration/graphql-grpc",
+     "name": "GraphQL and gRPC",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "enterprise-erp",
+   "name": "Enterprise Software and ERP",
+   "name_th": "ซอฟต์แวร์องค์กรและ ERP",
+   "level": 5,
+   "proven": 4,
+   "subdomains": [
+    {
+     "id": "enterprise-erp/accounting-tax",
+     "name": "Accounting and tax",
+     "level": 5,
+     "works": [
+      "yaekchin-erp",
+      "juristic-office",
+      "project-profit"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "enterprise-erp/inventory-pos",
+     "name": "Inventory and point of sale",
+     "level": 5,
+     "works": [
+      "yaekchin-erp",
+      "stall-sales"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "enterprise-erp/hr-time",
+     "name": "HR and working time",
+     "level": 5,
+     "works": [
+      "yaekchin-erp"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "enterprise-erp/crm-sales",
+     "name": "CRM and sales",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "enterprise-erp/manufacturing-mes",
+     "name": "Manufacturing and MES",
+     "level": 2,
+     "works": [],
+     "partial_works": [
+      "mes-shop-floor"
+     ]
+    },
+    {
+     "id": "enterprise-erp/workflow-bpm",
+     "name": "Workflow and BPM",
+     "level": 5,
+     "works": [
+      "juristic-office"
+     ],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "cloud-platform",
+   "name": "Cloud, DevOps, Platform and SRE",
+   "name_th": "คลาวด์ DevOps แพลตฟอร์ม และ SRE",
+   "level": 5,
+   "proven": 6,
+   "subdomains": [
+    {
+     "id": "cloud-platform/ci-cd",
+     "name": "CI and CD",
+     "level": 4,
+     "works": [
+      "cloud-benchmark",
+      "ci-workflows"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "cloud-platform/infrastructure-as-code",
+     "name": "Infrastructure as code",
+     "level": 4,
+     "works": [
+      "infra-kit"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "cloud-platform/containers-orchestration",
+     "name": "Containers and orchestration",
+     "level": 2,
+     "works": [],
+     "partial_works": [
+      "infra-kit",
+      "homelab-stack"
+     ]
+    },
+    {
+     "id": "cloud-platform/observability",
+     "name": "Observability",
+     "level": 5,
+     "works": [
+      "uptime-monitor",
+      "homelab-stack"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "cloud-platform/reliability-backup",
+     "name": "Reliability and backup",
+     "level": 5,
+     "works": [
+      "infra-kit",
+      "db-backup"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "cloud-platform/serverless-edge",
+     "name": "Serverless and edge",
+     "level": 5,
+     "works": [
+      "uptime-monitor",
+      "stall-sales",
+      "jobs-worker"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "cloud-platform/virtualization-homelab",
+     "name": "Virtualisation and homelab",
+     "level": 5,
+     "works": [
+      "infra-kit"
+     ],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "networking-telecom",
+   "name": "Networking and Telecommunications",
+   "name_th": "เครือข่ายและโทรคมนาคม",
+   "level": 5,
+   "proven": 2,
+   "subdomains": [
+    {
+     "id": "networking-telecom/protocols",
+     "name": "Protocol implementation",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "networking-telecom/routing-switching",
+     "name": "Routing and switching",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "networking-telecom/vpn-overlay",
+     "name": "VPN and overlay networks",
+     "level": 5,
+     "works": [
+      "infra-kit"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "networking-telecom/network-operations",
+     "name": "Network operations",
+     "level": 5,
+     "works": [
+      "posture-monitor",
+      "infra-kit"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "networking-telecom/telecom-wireless",
+     "name": "Telecom and wireless",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "database-storage",
+   "name": "Database and Storage",
+   "name_th": "ฐานข้อมูลและที่เก็บข้อมูล",
+   "level": 5,
+   "proven": 4,
+   "subdomains": [
+    {
+     "id": "database-storage/relational-modelling",
+     "name": "Relational modelling",
+     "level": 5,
+     "works": [
+      "requirements-docs",
+      "cellkit"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "database-storage/operations-backup",
+     "name": "Database operations",
+     "level": 5,
+     "works": [
+      "db-backup"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "database-storage/engine-internals",
+     "name": "Storage engine internals",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "database-storage/vector-search",
+     "name": "Vector and full-text search",
+     "level": 4,
+     "works": [
+      "doc-assistant"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "database-storage/object-storage",
+     "name": "Object storage",
+     "level": 5,
+     "works": [
+      "db-backup"
+     ],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "data-analytics",
+   "name": "Data Engineering, Science and Analytics",
+   "name_th": "วิศวกรรมข้อมูล วิทยาการข้อมูล และการวิเคราะห์",
+   "level": 5,
+   "proven": 5,
+   "subdomains": [
+    {
+     "id": "data-analytics/pipelines-lake",
+     "name": "Pipelines and data lake",
+     "level": 5,
+     "works": [
+      "data-lake"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "data-analytics/collection-scraping",
+     "name": "Data collection",
+     "level": 5,
+     "works": [
+      "job-market-data",
+      "data-lake",
+      "seo-ranking-data"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "data-analytics/analytics-bi",
+     "name": "Analytics and BI",
+     "level": 5,
+     "works": [
+      "data-lake",
+      "project-profit",
+      "migration-workbench"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "data-analytics/data-science",
+     "name": "Data science",
+     "level": 4,
+     "works": [
+      "tender-study"
+     ],
+     "partial_works": [
+      "booktrading"
+     ]
+    },
+    {
+     "id": "data-analytics/streaming",
+     "name": "Stream processing",
+     "level": 2,
+     "works": [],
+     "partial_works": [
+      "event-hub"
+     ]
+    },
+    {
+     "id": "data-analytics/governance-catalog",
+     "name": "Governance and catalogue",
+     "level": 5,
+     "works": [
+      "ops-cli",
+      "lake-core"
+     ],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "ai-machine-learning",
+   "name": "AI, Machine Learning, Deep Learning and Generative AI",
+   "name_th": "AI แมชชีนเลิร์นนิง ดีปเลิร์นนิง และ Generative AI",
+   "level": 5,
+   "proven": 4,
+   "subdomains": [
+    {
+     "id": "ai-machine-learning/classical-ml",
+     "name": "Classical machine learning",
+     "level": 4,
+     "works": [
+      "mlops-pipeline"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "ai-machine-learning/deep-learning",
+     "name": "Deep learning",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "ai-machine-learning/nlp-llm-rag",
+     "name": "Language models and RAG",
+     "level": 5,
+     "works": [
+      "meeting-minutes",
+      "grounded-assistant",
+      "doc-assistant"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "ai-machine-learning/computer-vision",
+     "name": "Computer vision",
+     "level": 2,
+     "works": [],
+     "partial_works": [
+      "local-media-ai"
+     ]
+    },
+    {
+     "id": "ai-machine-learning/speech-audio",
+     "name": "Speech and audio AI",
+     "level": 5,
+     "works": [
+      "meeting-minutes",
+      "local-media-ai"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "ai-machine-learning/generative-media",
+     "name": "Generative media",
+     "level": 4,
+     "works": [
+      "local-media-ai"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "ai-machine-learning/recommendation",
+     "name": "Recommendation and ranking",
+     "level": 2,
+     "works": [],
+     "partial_works": [
+      "recommendation-desk"
+     ]
+    },
+    {
+     "id": "ai-machine-learning/reinforcement-learning",
+     "name": "Reinforcement learning",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "ai-agents-mlops",
+   "name": "AI Agents, AI Automation and MLOps",
+   "name_th": "AI Agent ระบบอัตโนมัติด้วย AI และ MLOps",
+   "level": 5,
+   "proven": 5,
+   "subdomains": [
+    {
+     "id": "ai-agents-mlops/agent-systems",
+     "name": "Agent systems",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "ai-agents-mlops/mcp-tooling",
+     "name": "MCP and tool servers",
+     "level": 4,
+     "works": [
+      "mcp-server"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "ai-agents-mlops/ai-automation",
+     "name": "Business AI automation",
+     "level": 4,
+     "works": [
+      "billbuddy"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "ai-agents-mlops/llm-gateway-cost",
+     "name": "Model gateways and cost",
+     "level": 5,
+     "works": [
+      "ai-gateway"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "ai-agents-mlops/mlops-lifecycle",
+     "name": "MLOps lifecycle",
+     "level": 4,
+     "works": [
+      "mlops-pipeline"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "ai-agents-mlops/evaluation",
+     "name": "AI evaluation",
+     "level": 4,
+     "works": [
+      "grounded-assistant",
+      "agent-skills"
+     ],
+     "partial_works": [
+      "ai-chat-playground"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cybersecurity-privacy",
+   "name": "Cybersecurity and Privacy",
+   "name_th": "ความปลอดภัยไซเบอร์และความเป็นส่วนตัว",
+   "level": 5,
+   "proven": 5,
+   "subdomains": [
+    {
+     "id": "cybersecurity-privacy/appsec",
+     "name": "Application security",
+     "level": 5,
+     "works": [
+      "security-service"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "cybersecurity-privacy/identity-access",
+     "name": "Identity and access",
+     "level": 5,
+     "works": [
+      "identity",
+      "api-gateway"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "cybersecurity-privacy/supply-chain",
+     "name": "Supply chain security",
+     "level": 5,
+     "works": [
+      "vuln-digest",
+      "ci-workflows"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "cybersecurity-privacy/detection-response",
+     "name": "Detection and response",
+     "level": 5,
+     "works": [
+      "security-signals",
+      "posture-monitor"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "cybersecurity-privacy/offensive-lab",
+     "name": "Offensive testing in a lab",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "cybersecurity-privacy/cryptography",
+     "name": "Applied cryptography",
+     "level": 2,
+     "works": [],
+     "partial_works": [
+      "identity"
+     ]
+    },
+    {
+     "id": "cybersecurity-privacy/privacy-compliance",
+     "name": "Privacy and compliance",
+     "level": 5,
+     "works": [
+      "security-service",
+      "juristic-office"
+     ],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "quality-engineering",
+   "name": "QA and Test Automation",
+   "name_th": "ประกันคุณภาพและทดสอบอัตโนมัติ",
+   "level": 5,
+   "proven": 5,
+   "subdomains": [
+    {
+     "id": "quality-engineering/unit-integration",
+     "name": "Unit and integration tests",
+     "level": 4,
+     "works": [
+      "portfolio-site"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "quality-engineering/e2e-visual",
+     "name": "End-to-end and visual tests",
+     "level": 4,
+     "works": [
+      "portfolio-site",
+      "ci-workflows"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "quality-engineering/performance-testing",
+     "name": "Performance testing",
+     "level": 5,
+     "works": [
+      "polyglot-benchmark"
+     ],
+     "partial_works": [
+      "cloud-benchmark"
+     ]
+    },
+    {
+     "id": "quality-engineering/accessibility-testing",
+     "name": "Accessibility testing",
+     "level": 4,
+     "works": [
+      "ci-workflows"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "quality-engineering/property-fuzz-mutation",
+     "name": "Property, fuzz and mutation tests",
+     "level": 4,
+     "works": [
+      "ledger-core"
+     ],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "systems-programming",
+   "name": "Systems Programming and Operating Systems",
+   "name_th": "โปรแกรมระดับระบบและระบบปฏิบัติการ",
+   "level": 4,
+   "proven": 1,
+   "subdomains": [
+    {
+     "id": "systems-programming/memory-allocators",
+     "name": "Memory management",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "systems-programming/processes-shell",
+     "name": "Processes and shells",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "systems-programming/kernel-os",
+     "name": "Kernels and operating systems",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "systems-programming/filesystems",
+     "name": "File systems",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "systems-programming/rust-native",
+     "name": "Native code in Rust",
+     "level": 4,
+     "works": [
+      "ledger-core"
+     ],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "distributed-hpc",
+   "name": "Distributed Systems and High-Performance Computing",
+   "name_th": "ระบบกระจายและการคำนวณสมรรถนะสูง",
+   "level": 5,
+   "proven": 1,
+   "subdomains": [
+    {
+     "id": "distributed-hpc/consensus",
+     "name": "Consensus and replication",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "distributed-hpc/queues-workflows",
+     "name": "Queues and durable workflows",
+     "level": 5,
+     "works": [
+      "jobs-worker",
+      "payment"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "distributed-hpc/parallel-computing",
+     "name": "Parallel computing",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "distributed-hpc/gpu-computing",
+     "name": "GPU computing",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "distributed-hpc/cluster-hpc",
+     "name": "Cluster computing",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "compilers",
+   "name": "Compilers and Programming Languages",
+   "name_th": "คอมไพเลอร์และภาษาโปรแกรม",
+   "level": 4,
+   "proven": 2,
+   "subdomains": [
+    {
+     "id": "compilers/parsing",
+     "name": "Lexing and parsing",
+     "level": 4,
+     "works": [
+      "booklang"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "compilers/interpreters",
+     "name": "Interpreters and virtual machines",
+     "level": 4,
+     "works": [
+      "booklang"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "compilers/codegen-optimisation",
+     "name": "Code generation and optimisation",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "compilers/type-systems",
+     "name": "Type systems",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "embedded-iot",
+   "name": "Embedded and IoT",
+   "name_th": "ระบบฝังตัวและ IoT",
+   "level": 4,
+   "proven": 2,
+   "subdomains": [
+    {
+     "id": "embedded-iot/firmware",
+     "name": "Firmware",
+     "level": 4,
+     "works": [
+      "usage-display"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "embedded-iot/rtos",
+     "name": "Real-time systems",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "embedded-iot/iot-messaging",
+     "name": "IoT messaging",
+     "level": 4,
+     "works": [
+      "event-hub"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "embedded-iot/smart-home-building",
+     "name": "Smart home and building",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "embedded-iot/edge-ai",
+     "name": "Edge AI",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "digital-hardware",
+   "name": "Digital Hardware and Electronics",
+   "name_th": "ฮาร์ดแวร์ดิจิทัลและอิเล็กทรอนิกส์",
+   "level": 0,
+   "proven": 0,
+   "subdomains": [
+    {
+     "id": "digital-hardware/rtl-design",
+     "name": "RTL design and simulation",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "digital-hardware/pcb-design",
+     "name": "PCB design",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "robotics-simulation",
+   "name": "Robotics, Simulation and Digital Twin",
+   "name_th": "หุ่นยนต์ การจำลอง และ Digital Twin",
+   "level": 0,
+   "proven": 0,
+   "subdomains": [
+    {
+     "id": "robotics-simulation/motion-planning",
+     "name": "Motion planning",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "robotics-simulation/control-estimation",
+     "name": "Control and estimation",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "robotics-simulation/discrete-event-simulation",
+     "name": "Discrete-event simulation",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "robotics-simulation/digital-twin",
+     "name": "Digital twin",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "robotics-simulation/robot-software",
+     "name": "Robot software",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "game-development",
+   "name": "Game Development and Engines",
+   "name_th": "พัฒนาเกมและเอนจิน",
+   "level": 5,
+   "proven": 1,
+   "subdomains": [
+    {
+     "id": "game-development/web-games",
+     "name": "Web games",
+     "level": 5,
+     "works": [
+      "arcade"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "game-development/engine-games",
+     "name": "Games on an engine",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "game-development/engine-programming",
+     "name": "Engine programming",
+     "level": 2,
+     "works": [],
+     "partial_works": [
+      "arcade"
+     ]
+    },
+    {
+     "id": "game-development/game-assets",
+     "name": "Game assets and pipeline",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "graphics-rendering",
+   "name": "Computer Graphics, Rendering and Shaders",
+   "name_th": "คอมพิวเตอร์กราฟิก การเรนเดอร์ และเชเดอร์",
+   "level": 5,
+   "proven": 2,
+   "subdomains": [
+    {
+     "id": "graphics-rendering/shaders",
+     "name": "Shader programming",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "graphics-rendering/ray-tracing",
+     "name": "Ray and path tracing",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "graphics-rendering/realtime-3d",
+     "name": "Real-time 3D on the web",
+     "level": 5,
+     "works": [
+      "vr-starter"
+     ],
+     "partial_works": [
+      "local-media-ai"
+     ]
+    },
+    {
+     "id": "graphics-rendering/offline-3d-production",
+     "name": "3D production",
+     "level": 4,
+     "works": [
+      "scene-in-parts"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "graphics-rendering/cad-fabrication",
+     "name": "CAD and fabrication",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "xr",
+   "name": "AR, VR and XR",
+   "name_th": "AR VR และ XR",
+   "level": 4,
+   "proven": 1,
+   "subdomains": [
+    {
+     "id": "xr/vr",
+     "name": "Virtual reality",
+     "level": 4,
+     "works": [
+      "vr-starter"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "xr/ar",
+     "name": "Augmented reality",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "xr/spatial-capture",
+     "name": "Spatial capture",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "blockchain-web3",
+   "name": "Blockchain and Web3",
+   "name_th": "บล็อกเชนและ Web3",
+   "level": 4,
+   "proven": 2,
+   "subdomains": [
+    {
+     "id": "blockchain-web3/smart-contracts",
+     "name": "Smart contracts",
+     "level": 4,
+     "works": [
+      "provenchain"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "blockchain-web3/protocol-internals",
+     "name": "Chain internals",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "blockchain-web3/dapps",
+     "name": "Decentralised apps",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "blockchain-web3/provenance",
+     "name": "Provenance and notarisation",
+     "level": 4,
+     "works": [
+      "provenchain"
+     ],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "scientific-quantum",
+   "name": "Scientific and Quantum Computing",
+   "name_th": "การคำนวณทางวิทยาศาสตร์และควอนตัม",
+   "level": 2,
+   "proven": 0,
+   "subdomains": [
+    {
+     "id": "scientific-quantum/numerical-methods",
+     "name": "Numerical methods",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "scientific-quantum/quantum-algorithms",
+     "name": "Quantum algorithms",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "scientific-quantum/computational-science",
+     "name": "Computational science",
+     "level": 2,
+     "works": [],
+     "partial_works": [
+      "devtools-suite"
+     ]
+    },
+    {
+     "id": "scientific-quantum/optimisation",
+     "name": "Optimisation",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "gis-geospatial",
+   "name": "GIS and Geospatial",
+   "name_th": "ภูมิสารสนเทศ",
+   "level": 0,
+   "proven": 0,
+   "subdomains": [
+    {
+     "id": "gis-geospatial/spatial-database",
+     "name": "Spatial databases",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "gis-geospatial/location-analysis",
+     "name": "Location analysis",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "gis-geospatial/web-mapping",
+     "name": "Web mapping",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "gis-geospatial/remote-sensing",
+     "name": "Remote sensing",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "gis-geospatial/environmental-feeds",
+     "name": "Environmental feeds",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "uiux-design-engineering",
+   "name": "UI/UX and Design Engineering",
+   "name_th": "UI/UX และวิศวกรรมการออกแบบ",
+   "level": 4,
+   "proven": 3,
+   "subdomains": [
+    {
+     "id": "uiux-design-engineering/design-systems",
+     "name": "Design systems",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "uiux-design-engineering/ux-research-review",
+     "name": "UX review and research",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "uiux-design-engineering/prototyping",
+     "name": "Prototyping",
+     "level": 4,
+     "works": [
+      "agency-site"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "uiux-design-engineering/motion-interaction",
+     "name": "Motion and interaction",
+     "level": 4,
+     "works": [
+      "ui-flow-diagram",
+      "serum-demo"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "uiux-design-engineering/data-visualisation",
+     "name": "Data visualisation",
+     "level": 4,
+     "works": [
+      "awesome-atlas"
+     ],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "multimedia-processing",
+   "name": "Audio, Video and Image Processing",
+   "name_th": "ประมวลผลเสียง วิดีโอ และภาพ",
+   "level": 4,
+   "proven": 3,
+   "subdomains": [
+    {
+     "id": "multimedia-processing/audio-dsp",
+     "name": "Audio signal processing",
+     "level": 4,
+     "works": [
+      "local-media-ai",
+      "audio-mastering"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "multimedia-processing/video-pipelines",
+     "name": "Video pipelines",
+     "level": 4,
+     "works": [
+      "local-media-ai",
+      "content-production"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "multimedia-processing/image-print",
+     "name": "Image and print",
+     "level": 4,
+     "works": [
+      "local-media-ai"
+     ],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "developer-tools",
+   "name": "Developer Tools and Developer Experience",
+   "name_th": "เครื่องมือนักพัฒนาและประสบการณ์นักพัฒนา",
+   "level": 5,
+   "proven": 5,
+   "subdomains": [
+    {
+     "id": "developer-tools/cli-tools",
+     "name": "Command-line tools",
+     "level": 5,
+     "works": [
+      "ops-cli"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "developer-tools/sdk-libraries",
+     "name": "SDKs and libraries",
+     "level": 4,
+     "works": [
+      "ui-flow-diagram",
+      "lake-core",
+      "cellkit"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "developer-tools/developer-portal",
+     "name": "Developer portals",
+     "level": 4,
+     "works": [
+      "developer-portal"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "developer-tools/online-dev-tools",
+     "name": "Online developer tools",
+     "level": 5,
+     "works": [
+      "devtools-suite"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "developer-tools/ai-coding-harness",
+     "name": "AI coding harness",
+     "level": 4,
+     "works": [
+      "mcp-server",
+      "agent-skills"
+     ],
+     "partial_works": []
+    }
+   ]
+  },
+  {
+   "id": "emerging-technology",
+   "name": "Emerging Technologies",
+   "name_th": "เทคโนโลยีเกิดใหม่",
+   "level": 4,
+   "proven": 1,
+   "subdomains": [
+    {
+     "id": "emerging-technology/technology-radar",
+     "name": "Technology radar",
+     "level": 4,
+     "works": [
+      "tech-discovery",
+      "awesome-atlas"
+     ],
+     "partial_works": []
+    },
+    {
+     "id": "emerging-technology/on-device-ai",
+     "name": "On-device and browser AI",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "emerging-technology/privacy-tech",
+     "name": "Privacy-enhancing technology",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    },
+    {
+     "id": "emerging-technology/bio-climate-tech",
+     "name": "Bio and climate technology",
+     "level": 0,
+     "works": [],
+     "partial_works": []
+    }
+   ]
+  }
+ ],
+ "works": [
+  {
+   "id": "yaekchin-erp",
+   "name": "แยกชิ้น, small-business ERP sold by the piece",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "app-development/progressive-web-apps",
+    "enterprise-erp/accounting-tax",
+    "enterprise-erp/hr-time",
+    "enterprise-erp/inventory-pos",
+    "web-development/frontend"
+   ],
+   "problem": "A small shop needs billing, stock, withholding tax, working time or a till, not a whole ERP.",
+   "solution": "Five apps on one shared core that run in the browser and keep the data on the shop's own device.",
+   "limits": [
+    "No customers yet.",
+    "An accountant has not reviewed the tax rules.",
+    "Data stays on one device; there is no central server."
+   ],
+   "stack": [
+    "TypeScript",
+    "JavaScript"
+   ],
+   "test_cases": null,
+   "ci": null,
+   "last_commit": null,
+   "demo": "https://yaekchin.bookchaowalit.com",
+   "case_study": null,
+   "source": null
+  },
+  {
+   "id": "juristic-office",
+   "name": "ส่วนกลาง, housing-estate office",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "cybersecurity-privacy/privacy-compliance",
+    "enterprise-erp/accounting-tax",
+    "enterprise-erp/workflow-bpm",
+    "web-development/fullstack-saas"
+   ],
+   "problem": "A housing estate office tracks common fees, slips, repairs and votes on paper and in chat.",
+   "solution": "A web app with roles per project, bills with PromptPay, receipts, repairs and announcements.",
+   "limits": [
+    "No pilot estate yet.",
+    "Slip checks need a paid outside service."
+   ],
+   "stack": [
+    "Python",
+    "TypeScript",
+    "JavaScript"
+   ],
+   "test_cases": null,
+   "ci": null,
+   "last_commit": null,
+   "demo": null,
+   "case_study": null,
+   "source": null
+  },
+  {
+   "id": "social-studio",
+   "name": "โพสต์ถึงขาย, social media studio for shops",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "api-integration/third-party",
+    "web-development/fullstack-saas"
+   ],
+   "problem": "Shops cannot see which post led to a sale.",
+   "solution": "A multi-tenant app for posts, ads, sales and results in one place.",
+   "limits": [
+    "Sign-up is closed until Meta's app review and live payments are ready.",
+    "No customers yet."
+   ],
+   "stack": [
+    "TypeScript",
+    "SQL",
+    "JavaScript"
+   ],
+   "test_cases": null,
+   "ci": null,
+   "last_commit": null,
+   "demo": "https://posttosale.bookchaowalit.com",
+   "case_study": null,
+   "source": null
+  },
+  {
+   "id": "project-profit",
+   "name": "Project profit tracker",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "data-analytics/analytics-bi",
+    "enterprise-erp/accounting-tax"
+   ],
+   "problem": "A project can look busy and still lose money.",
+   "solution": "Cost, time and income per project with the margin worked out.",
+   "limits": [
+    "Not deployed."
+   ],
+   "stack": [
+    "TypeScript",
+    "Python"
+   ],
+   "test_cases": 172,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/finance-project-profit"
+  },
+  {
+   "id": "mes-shop-floor",
+   "name": "Shop-floor MES demo",
+   "level": 2,
+   "status": "Lab / Prototype",
+   "fields": [],
+   "problem": "A factory wants to see work orders, scrap and machine time on one screen.",
+   "solution": "An interactive shop-floor screen with work orders and OEE.",
+   "limits": [
+    "Sample data only."
+   ],
+   "stack": [
+    "HTML"
+   ],
+   "test_cases": 0,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": "https://bookchaowalit.com/demos/mes.html",
+   "case_study": "https://bookchaowalit.com/en/projects/mes-shop-floor",
+   "source": "https://github.com/bookchaowalit-website/portfolio-site-web"
+  },
+  {
+   "id": "stall-sales",
+   "name": "Stall sales notebook",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "app-development/progressive-web-apps",
+    "cloud-platform/serverless-edge",
+    "enterprise-erp/inventory-pos"
+   ],
+   "problem": "A market stall has no signal and no time for a till system.",
+   "solution": "A phone page that works offline, merges sales from several phones and backs itself up.",
+   "limits": [
+    "Records sales only; it never takes money.",
+    "Whoever has the shop link can edit."
+   ],
+   "stack": [
+    "JavaScript"
+   ],
+   "test_cases": null,
+   "ci": null,
+   "last_commit": null,
+   "demo": null,
+   "case_study": null,
+   "source": null
+  },
+  {
+   "id": "billbuddy",
+   "name": "BillBuddy, a LINE accounts clerk",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "ai-agents-mlops/ai-automation",
+    "api-integration/third-party",
+    "api-integration/webhooks-events"
+   ],
+   "problem": "Shops that sell on credit chase bills and slips in dozens of LINE groups.",
+   "solution": "One bot in every customer group records bills, checks slips, reminds and sums up.",
+   "limits": [
+    "The demo shop is fictional.",
+    "Real slip checks need a paid outside service."
+   ],
+   "stack": [
+    "Python"
+   ],
+   "test_cases": null,
+   "ci": null,
+   "last_commit": null,
+   "demo": null,
+   "case_study": null,
+   "source": null
+  },
+  {
+   "id": "meeting-minutes",
+   "name": "Meeting minutes in Thai",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "ai-machine-learning/nlp-llm-rag",
+    "ai-machine-learning/speech-audio"
+   ],
+   "problem": "Nobody wants to write the minutes.",
+   "solution": "A recording becomes a timestamped transcript and Thai minutes with decisions and tasks.",
+   "limits": [
+    "Sign-in only.",
+    "A person must check names and numbers."
+   ],
+   "stack": [
+    "Python",
+    "TypeScript"
+   ],
+   "test_cases": null,
+   "ci": null,
+   "last_commit": null,
+   "demo": null,
+   "case_study": null,
+   "source": null
+  },
+  {
+   "id": "doc-assistant",
+   "name": "Document assistant with citations",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "ai-machine-learning/nlp-llm-rag",
+    "database-storage/vector-search"
+   ],
+   "problem": "Staff ask the same questions that the company's documents already answer.",
+   "solution": "Upload files, ask in Thai or English, and get answers that cite their source or say \"not found\".",
+   "limits": [
+    "A lab app; the index is in memory and it is not deployed."
+   ],
+   "stack": [
+    "Python"
+   ],
+   "test_cases": 85,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/ai-doc-assistant"
+  },
+  {
+   "id": "grounded-assistant",
+   "name": "Grounded assistant",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "ai-agents-mlops/evaluation",
+    "ai-machine-learning/nlp-llm-rag"
+   ],
+   "problem": "An assistant that guesses is worse than none.",
+   "solution": "Answers only from an approved set, shows sources, and says when the evidence is not enough.",
+   "limits": [
+    "Not deployed."
+   ],
+   "stack": [
+    "Python"
+   ],
+   "test_cases": 47,
+   "ci": "success",
+   "last_commit": "2026-11-26",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/ai-grounded-assistant"
+  },
+  {
+   "id": "ai-gateway",
+   "name": "Central AI gateway",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "ai-agents-mlops/llm-gateway-cost",
+    "api-integration/gateways",
+    "api-integration/rest-design"
+   ],
+   "problem": "Every app had its own model keys, limits and costs.",
+   "solution": "One API that routes between model providers, limits use, records cost and falls back.",
+   "limits": [
+    "Serves the owner's own systems."
+   ],
+   "stack": [
+    "TypeScript",
+    "Python",
+    "SQL"
+   ],
+   "test_cases": 426,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/platform-ai-gateway-api"
+  },
+  {
+   "id": "mcp-server",
+   "name": "MCP server for every service",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "ai-agents-mlops/mcp-tooling",
+    "developer-tools/ai-coding-harness"
+   ],
+   "problem": "AI tools need the same data as the apps, with the same rules.",
+   "solution": "One MCP server that exposes tasks, goals, finance and more with safe defaults.",
+   "limits": [
+    "Runs on the owner's machines, not as a public service."
+   ],
+   "stack": [
+    "TypeScript",
+    "JavaScript"
+   ],
+   "test_cases": 202,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": null,
+   "case_study": "https://bookchaowalit.com/en/projects/mcp-server",
+   "source": "https://github.com/bookchaowalit/platform-mcp-aggregator"
+  },
+  {
+   "id": "agent-skills",
+   "name": "Skills for AI coding agents",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "ai-agents-mlops/evaluation",
+    "developer-tools/ai-coding-harness"
+   ],
+   "problem": "Agents repeat the same mistakes in every session.",
+   "solution": "Written working methods with contracts and evaluation cases that agents load when they fit.",
+   "limits": [
+    "Quality depends on the model that reads them."
+   ],
+   "stack": [
+    "Python",
+    "JavaScript"
+   ],
+   "test_cases": 107,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/platform-agent-skills"
+  },
+  {
+   "id": "mlops-pipeline",
+   "name": "MLOps reference pipeline",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "ai-agents-mlops/mlops-lifecycle",
+    "ai-machine-learning/classical-ml"
+   ],
+   "problem": "A model without a data contract and a registry cannot be trusted twice.",
+   "solution": "Dataset contract, training, evaluation, registry, staging, serving and drift checks, all reproducible.",
+   "limits": [
+    "Small text model, synthetic gold data."
+   ],
+   "stack": [
+    "Python"
+   ],
+   "test_cases": 27,
+   "ci": "success",
+   "last_commit": "2026-11-28",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/data-mlops-pipeline"
+  },
+  {
+   "id": "local-media-ai",
+   "name": "Local AI media studio",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "ai-machine-learning/generative-media",
+    "ai-machine-learning/speech-audio",
+    "multimedia-processing/audio-dsp",
+    "multimedia-processing/image-print",
+    "multimedia-processing/video-pipelines"
+   ],
+   "problem": "Paid tools for video, pictures, sound and 3D add up, and client files should stay home.",
+   "solution": "One command line that runs open models and Blender on a home GPU, with queue, checks, versions and rights records.",
+   "limits": [
+    "One 6 GB consumer GPU: long video is slow.",
+    "Some model licences limit commercial use; the tool lists them."
+   ],
+   "stack": [
+    "Python",
+    "Shell"
+   ],
+   "test_cases": 695,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/platform-infra-kit"
+  },
+  {
+   "id": "recommendation-desk",
+   "name": "Ranking desk",
+   "level": 2,
+   "status": "Lab / Prototype",
+   "fields": [],
+   "problem": "Recommenders rarely say why.",
+   "solution": "Ranks projects and prints the reason for every score.",
+   "limits": [
+    "No machine learning."
+   ],
+   "stack": [
+    "TypeScript",
+    "JavaScript"
+   ],
+   "test_cases": 38,
+   "ci": "success",
+   "last_commit": "2026-12-13",
+   "demo": "https://recommendation-engine.bookchaowalit.com",
+   "case_study": "https://bookchaowalit.com/en/projects/recommendation-engine",
+   "source": "https://github.com/bookchaowalit-ai/ai-recommendation-engine-web"
+  },
+  {
+   "id": "ai-chat-playground",
+   "name": "Model bench",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "web-development/frontend"
+   ],
+   "problem": "Picking a model by its marketing is a guess.",
+   "solution": "Sends one prompt to several models and shows the answers in parallel lanes.",
+   "limits": [
+    "Needs configured model keys."
+   ],
+   "stack": [
+    "TypeScript",
+    "JavaScript"
+   ],
+   "test_cases": 76,
+   "ci": "success",
+   "last_commit": "2026-12-24",
+   "demo": "https://chat-playground.bookchaowalit.com",
+   "case_study": "https://bookchaowalit.com/en/projects/chat-playground",
+   "source": "https://github.com/bookchaowalit-website/ai-chat-playground-web"
+  },
+  {
+   "id": "api-gateway",
+   "name": "API gateway with token exchange",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "api-integration/gateways",
+    "cybersecurity-privacy/identity-access"
+   ],
+   "problem": "Each service had to check tokens and limits itself.",
+   "solution": "One entry that verifies identity, swaps tokens per service, limits and audits.",
+   "limits": [
+    "Serves the owner's own products."
+   ],
+   "stack": [
+    "Python",
+    "Shell",
+    "TypeScript"
+   ],
+   "test_cases": 183,
+   "ci": "success",
+   "last_commit": "2026-12-18",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit-backend/platform-api-gateway"
+  },
+  {
+   "id": "identity",
+   "name": "Identity service",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "cybersecurity-privacy/identity-access",
+    "web-development/fullstack-saas"
+   ],
+   "problem": "Several products need sign-in, organisations and roles without mixing customers.",
+   "solution": "Accounts, organisations, roles and signed tokens with tenant isolation tests.",
+   "limits": [
+    "Few real accounts so far."
+   ],
+   "stack": [
+    "Python",
+    "TypeScript",
+    "SQL"
+   ],
+   "test_cases": 188,
+   "ci": "success",
+   "last_commit": "2026-12-18",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit-backend/platform-identity"
+  },
+  {
+   "id": "payment",
+   "name": "Payment service",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "api-integration/third-party",
+    "api-integration/webhooks-events",
+    "distributed-hpc/queues-workflows"
+   ],
+   "problem": "A payment event can arrive twice, late or never.",
+   "solution": "Stripe events with idempotency, an outbox and reconciliation.",
+   "limits": [
+    "Live payments are off."
+   ],
+   "stack": [
+    "Python",
+    "Shell"
+   ],
+   "test_cases": 143,
+   "ci": "success",
+   "last_commit": "2026-12-11",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit-backend/platform-payment"
+  },
+  {
+   "id": "jobs-worker",
+   "name": "Edge job queue",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "cloud-platform/serverless-edge",
+    "distributed-hpc/queues-workflows"
+   ],
+   "problem": "Scheduled work fails quietly.",
+   "solution": "A Cloudflare queue with retries and a dead-letter queue that runs the platform's timers.",
+   "limits": [
+    "Bound by the platform's free limits."
+   ],
+   "stack": [
+    "TypeScript"
+   ],
+   "test_cases": 58,
+   "ci": "success",
+   "last_commit": "2026-12-11",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/platform-jobs-worker"
+  },
+  {
+   "id": "uptime-monitor",
+   "name": "Uptime monitor on the edge",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "cloud-platform/observability",
+    "cloud-platform/serverless-edge"
+   ],
+   "problem": "A site can be down for hours before anyone notices.",
+   "solution": "Probes every system and every job's heartbeat, and alerts only on change.",
+   "limits": [
+    "Checks from one network."
+   ],
+   "stack": [
+    "TypeScript"
+   ],
+   "test_cases": 237,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/platform-uptime-worker"
+  },
+  {
+   "id": "db-backup",
+   "name": "Encrypted database backups with restore drills",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "cloud-platform/reliability-backup",
+    "database-storage/object-storage",
+    "database-storage/operations-backup"
+   ],
+   "problem": "A backup that was never restored is a hope.",
+   "solution": "Nightly encrypted dumps of every production database, mirrored at home, restored in a scheduled drill.",
+   "limits": [
+    "Recovery point is one day unless the provider's own history is used."
+   ],
+   "stack": [
+    "Shell"
+   ],
+   "test_cases": 72,
+   "ci": "success",
+   "last_commit": "2026-12-11",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/platform-db-backup"
+  },
+  {
+   "id": "infra-kit",
+   "name": "Platform kit and homelab operations",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "cloud-platform/infrastructure-as-code",
+    "cloud-platform/reliability-backup",
+    "cloud-platform/virtualization-homelab",
+    "networking-telecom/network-operations",
+    "networking-telecom/vpn-overlay"
+   ],
+   "problem": "Four machines at home must survive a power cut, a bad disk and their owner's absence.",
+   "solution": "Terraform, a two-node Proxmox cluster with a quorum device, firewalls, a mesh VPN, heartbeats and restore drills.",
+   "limits": [
+    "The cloud part of the Terraform is planned, not applied."
+   ],
+   "stack": [
+    "Python",
+    "Shell",
+    "HCL"
+   ],
+   "test_cases": 787,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/platform-infra-kit"
+  },
+  {
+   "id": "homelab-stack",
+   "name": "Self-hosted stack",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "cloud-platform/observability"
+   ],
+   "problem": "Metrics, logs and traces need one home.",
+   "solution": "Traefik, Prometheus, Grafana, Loki and Tempo with alert rules under test.",
+   "limits": [
+    "Compose files and tests; not all parts run every day."
+   ],
+   "stack": [
+    "Python",
+    "Shell"
+   ],
+   "test_cases": 19,
+   "ci": "success",
+   "last_commit": "2026-11-26",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/platform-homelab-infra"
+  },
+  {
+   "id": "ci-workflows",
+   "name": "Reusable CI and security workflows",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "cloud-platform/ci-cd",
+    "cybersecurity-privacy/supply-chain",
+    "quality-engineering/accessibility-testing",
+    "quality-engineering/e2e-visual"
+   ],
+   "problem": "200 repositories cannot each keep their own pipeline.",
+   "solution": "Shared workflows for tests, secret and dependency scans, and a design floor that looks at every page.",
+   "limits": [
+    "GitHub Actions only."
+   ],
+   "stack": [
+    "JavaScript",
+    "Python",
+    "Shell"
+   ],
+   "test_cases": 18,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/platform-ci-workflows"
+  },
+  {
+   "id": "security-service",
+   "name": "Security and audit service",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "cybersecurity-privacy/appsec",
+    "cybersecurity-privacy/privacy-compliance"
+   ],
+   "problem": "Nobody can answer who used which secret, and when, across many products.",
+   "solution": "Holds references to secrets, never their values, and an append-only audit log kept apart per workspace.",
+   "limits": [
+    "Gateway rules and the web firewall are rolled out separately."
+   ],
+   "stack": [
+    "Python",
+    "TypeScript",
+    "Shell"
+   ],
+   "test_cases": 110,
+   "ci": "success",
+   "last_commit": "2026-12-19",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit-backend/platform-security"
+  },
+  {
+   "id": "security-signals",
+   "name": "Attack signals from the edge",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "cybersecurity-privacy/detection-response"
+   ],
+   "problem": "Sign-in attacks hide in logs nobody reads.",
+   "solution": "Counts from Cloudflare and Railway logs every 15 minutes, with one message when a signal opens or closes.",
+   "limits": [
+    "Fixed rules, no learning."
+   ],
+   "stack": [
+    "Python"
+   ],
+   "test_cases": 110,
+   "ci": "success",
+   "last_commit": "2026-12-07",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/platform-security-signals"
+  },
+  {
+   "id": "posture-monitor",
+   "name": "Edge posture monitor",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "cybersecurity-privacy/detection-response",
+    "networking-telecom/network-operations"
+   ],
+   "problem": "DNS and TLS settings drift.",
+   "solution": "Rebuilds the inventory of the domain every 6 hours and alerts when a rule breaks or heals.",
+   "limits": [
+    "Watches the owner's own domain only."
+   ],
+   "stack": [
+    "Python"
+   ],
+   "test_cases": 93,
+   "ci": "success",
+   "last_commit": "2026-12-11",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/platform-posture-monitor"
+  },
+  {
+   "id": "vuln-digest",
+   "name": "Vulnerability digest",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "cybersecurity-privacy/supply-chain"
+   ],
+   "problem": "Alerts across 200 repositories are noise.",
+   "solution": "One daily digest of what changed in dependency alerts.",
+   "limits": [
+    "Reads GitHub's alerts; it finds nothing itself."
+   ],
+   "stack": [
+    "Python"
+   ],
+   "test_cases": 30,
+   "ci": "success",
+   "last_commit": "2026-11-28",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/platform-vuln-digest"
+  },
+  {
+   "id": "data-lake",
+   "name": "Lake-first data pipelines",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "data-analytics/analytics-bi",
+    "data-analytics/collection-scraping",
+    "data-analytics/pipelines-lake"
+   ],
+   "problem": "Data from dozens of sources changes shape without warning.",
+   "solution": "Raw bytes kept first, checked tables next, dbt marts last, on daily timers with freshness alerts.",
+   "limits": [
+    "Batch only."
+   ],
+   "stack": [
+    "Python",
+    "SQL",
+    "TypeScript"
+   ],
+   "test_cases": 1552,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/data-lake-pipelines"
+  },
+  {
+   "id": "tender-study",
+   "name": "How far below the reference price are IT tenders agreed?",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "data-analytics/data-science"
+   ],
+   "problem": "Before writing a bid, a small firm wants to know how low the price will go.",
+   "solution": "A study of 754 public tenders with a baseline, a model and error ranges, tested the way a bidder would have stood.",
+   "limits": [
+    "Only agreed prices are public, so it cannot say how likely a bid is to win.",
+    "Neither grouping nor the model beat the plain history."
+   ],
+   "stack": [
+    "Python"
+   ],
+   "test_cases": 24,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/data-lake-pipelines"
+  },
+  {
+   "id": "lake-core",
+   "name": "Lake runtime library",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "data-analytics/governance-catalog",
+    "developer-tools/sdk-libraries"
+   ],
+   "problem": "Every scraper wrote files its own way.",
+   "solution": "One library for exact source bytes, Parquet, manifests, lineage and DuckDB reads.",
+   "limits": [
+    "A library; it has no interface of its own."
+   ],
+   "stack": [
+    "Python"
+   ],
+   "test_cases": 49,
+   "ci": "success",
+   "last_commit": "2026-11-28",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/data-lake-core"
+  },
+  {
+   "id": "job-market-data",
+   "name": "Thai job market data",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "api-integration/rest-design",
+    "data-analytics/collection-scraping"
+   ],
+   "problem": "Job adverts disappear and nobody can see the trend.",
+   "solution": "Daily capture into the lake and a read-only API.",
+   "limits": [
+    "Public adverts only."
+   ],
+   "stack": [
+    "Python",
+    "TypeScript"
+   ],
+   "test_cases": 58,
+   "ci": "success",
+   "last_commit": "2026-11-26",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/career-job-market-data"
+  },
+  {
+   "id": "event-hub",
+   "name": "Event hub for sensors and apps",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "api-integration/webhooks-events",
+    "embedded-iot/iot-messaging"
+   ],
+   "problem": "A sensor reading should become an alert without custom glue.",
+   "solution": "Takes MQTT and HTTP events, checks identity per device, stores them first and applies rules.",
+   "limits": [
+    "A local pilot; no fleet of real devices."
+   ],
+   "stack": [
+    "Python",
+    "SQL",
+    "Shell"
+   ],
+   "test_cases": 77,
+   "ci": "success",
+   "last_commit": "2026-12-14",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/platform-event-hub-api"
+  },
+  {
+   "id": "migration-workbench",
+   "name": "Data migration workbench",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "data-analytics/analytics-bi",
+    "software-engineering/maintenance"
+   ],
+   "problem": "After a migration nobody can prove that the data is all there.",
+   "solution": "Compares both sides and lists what matches, is missing, doubled or different.",
+   "limits": [
+    "Local tool; not deployed."
+   ],
+   "stack": [
+    "Python",
+    "TypeScript",
+    "JavaScript"
+   ],
+   "test_cases": 75,
+   "ci": "success",
+   "last_commit": "2026-12-11",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/data-migration-workbench"
+  },
+  {
+   "id": "thai-business-api",
+   "name": "Thai business API",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "api-integration/rest-design",
+    "web-development/backend"
+   ],
+   "problem": "Thai addresses, slips, tax and dates break foreign tools.",
+   "solution": "One API for PromptPay QR, statements, addresses, tax and checks, sold per request.",
+   "limits": [
+    "No paying customers yet.",
+    "A slip check is a format check, not proof of payment."
+   ],
+   "stack": [
+    "Python",
+    "JavaScript"
+   ],
+   "test_cases": null,
+   "ci": null,
+   "last_commit": null,
+   "demo": "https://thaiapi.bookchaowalit.com/docs",
+   "case_study": null,
+   "source": null
+  },
+  {
+   "id": "seo-ranking-data",
+   "name": "Search ranking data",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "data-analytics/collection-scraping",
+    "web-development/content-seo"
+   ],
+   "problem": "Rank tools are expensive for a small shop.",
+   "solution": "Captures public result pages into the lake with lineage.",
+   "limits": [
+    "Small volumes."
+   ],
+   "stack": [
+    "Python",
+    "Shell"
+   ],
+   "test_cases": 69,
+   "ci": "success",
+   "last_commit": "2026-11-28",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/marketing-seo-ranking-data"
+  },
+  {
+   "id": "awesome-atlas",
+   "name": "Awesome atlas",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "emerging-technology/technology-radar",
+    "uiux-design-engineering/data-visualisation"
+   ],
+   "problem": "Thousands of project lists repeat each other.",
+   "solution": "Merges the lists, ranks projects that recur and keeps a daily trend archive.",
+   "limits": [
+    "Not deployed as a service."
+   ],
+   "stack": [
+    "TypeScript",
+    "Python"
+   ],
+   "test_cases": 77,
+   "ci": "success",
+   "last_commit": "2026-12-24",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/devtools-awesome-atlas"
+  },
+  {
+   "id": "tech-discovery",
+   "name": "Technology discovery data",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "emerging-technology/technology-radar"
+   ],
+   "problem": "New tools appear daily; memory is not a radar.",
+   "solution": "Public trend sources stored with lineage behind a read-only API.",
+   "limits": [
+    "Depends on public pages staying readable."
+   ],
+   "stack": [
+    "Python",
+    "Shell"
+   ],
+   "test_cases": 41,
+   "ci": "success",
+   "last_commit": "2026-11-26",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/tech-discovery-data"
+  },
+  {
+   "id": "booktrading",
+   "name": "BookTrading",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "software-engineering/architecture",
+    "web-development/backend"
+   ],
+   "problem": "Trading ideas need a safe place to fail.",
+   "solution": "Go and Python services with signals, grid bots and paper trading.",
+   "limits": [
+    "Paper trading only.",
+    "No claim of profit."
+   ],
+   "stack": [
+    "Python",
+    "TypeScript",
+    "Go"
+   ],
+   "test_cases": 1300,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": null,
+   "case_study": "https://bookchaowalit.com/en/projects/booktrading",
+   "source": "https://github.com/bookchaowalit-ai/finance-booktrading"
+  },
+  {
+   "id": "campaign-platform",
+   "name": "Marketing campaign platform",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "software-engineering/architecture",
+    "web-development/backend"
+   ],
+   "problem": "Campaign, audience and report tools do not share data.",
+   "solution": "Go services with a hexagonal core, Python analytics and a Next.js front end.",
+   "limits": [
+    "Not deployed."
+   ],
+   "stack": [
+    "Go",
+    "TypeScript",
+    "SQL"
+   ],
+   "test_cases": 54,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit-website/marketing-campaign-platform"
+  },
+  {
+   "id": "booklang",
+   "name": "Book language compiler",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "compilers/interpreters",
+    "compilers/parsing"
+   ],
+   "problem": "To understand compilers you have to build one end to end.",
+   "solution": "A small language with line and column errors, a stable intermediate form and a closed virtual machine.",
+   "limits": [
+    "Only variables, arithmetic and print; no loops, functions or types."
+   ],
+   "stack": [
+    "Python"
+   ],
+   "test_cases": 38,
+   "ci": "success",
+   "last_commit": "2026-11-26",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/devtools-booklang-compiler"
+  },
+  {
+   "id": "ledger-core",
+   "name": "Ledger core in Rust",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "quality-engineering/property-fuzz-mutation",
+    "systems-programming/rust-native"
+   ],
+   "problem": "A rounding error in money code is a bug nobody sees.",
+   "solution": "Typed money and double-entry rules in pure Rust, with a schema that fails when the contract drifts.",
+   "limits": [
+    "A library; production still uses the Python path."
+   ],
+   "stack": [
+    "Rust",
+    "Shell"
+   ],
+   "test_cases": 43,
+   "ci": "success",
+   "last_commit": "2026-12-21",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/finance-ledger-core"
+  },
+  {
+   "id": "polyglot-benchmark",
+   "name": "Polyglot benchmark lab",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "quality-engineering/performance-testing",
+    "web-development/backend"
+   ],
+   "problem": "Language speed claims rarely come with a fair test.",
+   "solution": "The same workloads in Python, TypeScript, Go and Rust, contract-tested before they are measured.",
+   "limits": [
+    "Shared CI machines; compare within one run."
+   ],
+   "stack": [
+    "Python",
+    "JavaScript",
+    "Rust"
+   ],
+   "test_cases": 30,
+   "ci": "success",
+   "last_commit": "2026-12-24",
+   "demo": "https://polyglot-benchmark-lab.vercel.app",
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/devtools-polyglot-benchmark"
+  },
+  {
+   "id": "cloud-benchmark",
+   "name": "Cloud benchmark lab",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "cloud-platform/ci-cd"
+   ],
+   "problem": "Hosting is chosen by habit.",
+   "solution": "Deploys one service to several hosts, measures it the same way and removes it.",
+   "limits": [
+    "No published numbers yet."
+   ],
+   "stack": [
+    "Python",
+    "JavaScript",
+    "Shell"
+   ],
+   "test_cases": 25,
+   "ci": "success",
+   "last_commit": "2026-12-19",
+   "demo": "https://cloud-benchmark-lab.vercel.app",
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/devtools-cloud-benchmark"
+  },
+  {
+   "id": "provenchain",
+   "name": "ProvenChain",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "blockchain-web3/provenance",
+    "blockchain-web3/smart-contracts"
+   ],
+   "problem": "How do you prove that a document existed on a date and has not changed?",
+   "solution": "Hashes the file locally and records only the hash in a small contract, tested on a real EVM.",
+   "limits": [
+    "Not on any public chain; that needs the owner's approval and a legal check.",
+    "No wallet interface."
+   ],
+   "stack": [
+    "JavaScript",
+    "Solidity"
+   ],
+   "test_cases": 31,
+   "ci": "success",
+   "last_commit": "2026-12-07",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/trust-provenchain"
+  },
+  {
+   "id": "usage-display",
+   "name": "AI usage display on an ESP32",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "api-integration/third-party",
+    "embedded-iot/firmware"
+   ],
+   "problem": "Paid AI plans run out without warning.",
+   "solution": "ESP32 firmware with a touch screen, updates over the air checked by hash, and a backend that keeps the keys.",
+   "limits": [
+    "No photo or video of the device yet.",
+    "Update images are hash-checked but not signed.",
+    "One board type."
+   ],
+   "stack": [
+    "TypeScript",
+    "C++",
+    "JavaScript"
+   ],
+   "test_cases": 130,
+   "ci": "success",
+   "last_commit": "2026-12-20",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit-ai/platform-ai-usage-display"
+  },
+  {
+   "id": "vr-starter",
+   "name": "WebXR reference scene",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "graphics-rendering/realtime-3d",
+    "xr/vr"
+   ],
+   "problem": "VR in a browser fails quietly and can make people sick.",
+   "solution": "A three.js scene with grab, teleport, comfort settings and an emulated-headset test in CI.",
+   "limits": [
+    "Tested on an emulated headset, not on a real one."
+   ],
+   "stack": [
+    "TypeScript",
+    "JavaScript"
+   ],
+   "test_cases": 55,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": "https://devtools-vr-starter.vercel.app",
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit-vr/devtools-vr-starter"
+  },
+  {
+   "id": "arcade",
+   "name": "Book Arcade",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "game-development/web-games"
+   ],
+   "problem": "Small games are the honest way to learn game feel.",
+   "solution": "Twelve browser games with tested rules and an accessibility check.",
+   "limits": [
+    "Short games, no accounts."
+   ],
+   "stack": [
+    "TypeScript",
+    "JavaScript",
+    "Shell"
+   ],
+   "test_cases": 170,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": "https://game-collection.bookchaowalit.com",
+   "case_study": "https://bookchaowalit.com/en/projects/game-collection",
+   "source": "https://github.com/bookchaowalit-game/games-game-collection-web"
+  },
+  {
+   "id": "scene-in-parts",
+   "name": "3D scene made of parts",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "graphics-rendering/offline-3d-production"
+   ],
+   "problem": "One change to a 3D scene should not mean rendering everything again.",
+   "solution": "A scene file that names assets, lights and shots; only shots that use a changed part render again.",
+   "limits": [
+    "Blender only; the OpenUSD export has not been opened in Unreal."
+   ],
+   "stack": [
+    "Python"
+   ],
+   "test_cases": 17,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": null,
+   "case_study": "https://bookchaowalit.com/en/projects/scene-in-parts",
+   "source": "https://github.com/bookchaowalit/platform-infra-kit"
+  },
+  {
+   "id": "serum-demo",
+   "name": "Product configurator",
+   "level": 2,
+   "status": "Lab / Prototype",
+   "fields": [
+    "uiux-design-engineering/motion-interaction"
+   ],
+   "problem": "A product page with one photo does not sell a colour.",
+   "solution": "Rendered 3D variants that change with the light and colour chosen.",
+   "limits": [
+    "Pre-rendered pictures, not live 3D."
+   ],
+   "stack": [
+    "HTML"
+   ],
+   "test_cases": 0,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": "https://bookchaowalit.com/demos/serum.html",
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit-website/portfolio-site-web"
+  },
+  {
+   "id": "portfolio-site",
+   "name": "Portfolio site",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "quality-engineering/e2e-visual",
+    "quality-engineering/unit-integration",
+    "web-development/content-seo",
+    "web-development/frontend"
+   ],
+   "problem": "A portfolio should prove its claims.",
+   "solution": "Two languages, a case study per project, and tests that fail when a card claims what does not ship.",
+   "limits": [
+    "62 older demos are paused and marked offline."
+   ],
+   "stack": [
+    "TypeScript",
+    "Python",
+    "JavaScript"
+   ],
+   "test_cases": 342,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": "https://bookchaowalit.com",
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit-website/portfolio-site-web"
+  },
+  {
+   "id": "portfolio-mobile",
+   "name": "Portfolio app in Flutter",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "app-development/cross-platform-mobile"
+   ],
+   "problem": "One portfolio for phone and tablet without two code bases.",
+   "solution": "A Flutter app with projects, skills and contact.",
+   "limits": [
+    "Not in the stores."
+   ],
+   "stack": [
+    "Dart",
+    "Python",
+    "C++"
+   ],
+   "test_cases": 16,
+   "ci": "success",
+   "last_commit": "2026-12-11",
+   "demo": null,
+   "case_study": "https://bookchaowalit.com/en/projects/bookchaowalit-portfolio-mobile",
+   "source": "https://github.com/bookchaowalit-website/portfolio-site-mobile"
+  },
+  {
+   "id": "goal-tracker-mobile",
+   "name": "Goal tracker in Flutter",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "app-development/cross-platform-mobile"
+   ],
+   "problem": "Goals are set and forgotten.",
+   "solution": "Local-first goals with milestones.",
+   "limits": [
+    "Not in the stores."
+   ],
+   "stack": [
+    "Dart",
+    "Kotlin"
+   ],
+   "test_cases": 29,
+   "ci": "success",
+   "last_commit": "2026-12-11",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit-mobile/productivity-goal-tracker-mobile"
+  },
+  {
+   "id": "journal-ios",
+   "name": "Journal in SwiftUI",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "app-development/native-ios-macos"
+   ],
+   "problem": "A journal should open fast and stay private.",
+   "solution": "A small native app with local storage.",
+   "limits": [
+    "Not in the store."
+   ],
+   "stack": [
+    "Swift"
+   ],
+   "test_cases": 15,
+   "ci": "success",
+   "last_commit": "2026-12-07",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit-mobile/productivity-journal-mobile"
+  },
+  {
+   "id": "pomodoro-android",
+   "name": "Pomodoro in Kotlin",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "app-development/native-android"
+   ],
+   "problem": "A timer must survive the screen turning off.",
+   "solution": "A native Kotlin app with tested timer rules.",
+   "limits": [
+    "Not in the store."
+   ],
+   "stack": [
+    "Kotlin"
+   ],
+   "test_cases": 12,
+   "ci": "success",
+   "last_commit": "2026-11-26",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit-mobile/productivity-pomodoro-timer-mobile"
+  },
+  {
+   "id": "devtools-suite",
+   "name": "Devtools workbench",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "developer-tools/online-dev-tools",
+    "web-development/frontend"
+   ],
+   "problem": "Pasting data into unknown websites is a risk.",
+   "solution": "Seventeen developer tools that run in the browser and send nothing out.",
+   "limits": [
+    "No saved history between devices."
+   ],
+   "stack": [
+    "TypeScript",
+    "JavaScript"
+   ],
+   "test_cases": 256,
+   "ci": "success",
+   "last_commit": "2026-12-24",
+   "demo": "https://devtools.bookchaowalit.com",
+   "case_study": "https://bookchaowalit.com/en/projects/devtools-workbench",
+   "source": "https://github.com/bookchaowalit-website/devtools-suite-web"
+  },
+  {
+   "id": "ops-cli",
+   "name": "Operations command line",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "data-analytics/governance-catalog",
+    "developer-tools/cli-tools"
+   ],
+   "problem": "Running many systems by hand does not scale to one person.",
+   "solution": "One command line for diaries, tasks, sync jobs and checks, with dry runs.",
+   "limits": [
+    "Written for the owner's own systems."
+   ],
+   "stack": [
+    "Python",
+    "Shell",
+    "SQL"
+   ],
+   "test_cases": 1622,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": null,
+   "case_study": "https://bookchaowalit.com/en/projects/solo-empire-cli",
+   "source": "https://github.com/bookchaowalit/platform-ops-cli"
+  },
+  {
+   "id": "cellkit",
+   "name": "Service toolkit",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "database-storage/relational-modelling",
+    "developer-tools/sdk-libraries",
+    "software-engineering/architecture"
+   ],
+   "problem": "Thirty services with thirty ways to do the same thing.",
+   "solution": "One file describes a service; the toolkit makes the API, migrations, roles, publisher and MCP server.",
+   "limits": [
+    "PostgreSQL and Python only."
+   ],
+   "stack": [
+    "Python",
+    "SQL",
+    "Shell"
+   ],
+   "test_cases": 407,
+   "ci": "success",
+   "last_commit": "2026-12-18",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/platform-cellkit"
+  },
+  {
+   "id": "developer-portal",
+   "name": "Developer portal",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "developer-tools/developer-portal"
+   ],
+   "problem": "Who owns this service and where are its docs?",
+   "solution": "A Backstage catalogue of services, APIs and documents.",
+   "limits": [
+    "Runs locally."
+   ],
+   "stack": [
+    "TypeScript",
+    "JavaScript"
+   ],
+   "test_cases": 27,
+   "ci": "success",
+   "last_commit": "2026-12-11",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/platform-developer-portal"
+  },
+  {
+   "id": "ui-flow-diagram",
+   "name": "Flow diagram component",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "developer-tools/sdk-libraries",
+    "uiux-design-engineering/motion-interaction"
+   ],
+   "problem": "Architecture pictures go stale.",
+   "solution": "A React component that draws and animates a flow from a JSON file.",
+   "limits": [
+    "Not published to npm."
+   ],
+   "stack": [
+    "TypeScript"
+   ],
+   "test_cases": 69,
+   "ci": "success",
+   "last_commit": "2026-12-13",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/ui-flow-diagram"
+  },
+  {
+   "id": "audio-mastering",
+   "name": "Audio mastering tool",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "multimedia-processing/audio-dsp"
+   ],
+   "problem": "A batch of recordings must sound equally loud.",
+   "solution": "Trims, normalises and checks a batch the same way every time, without AI.",
+   "limits": [
+    "Needs FFmpeg."
+   ],
+   "stack": [
+    "Python"
+   ],
+   "test_cases": 109,
+   "ci": "success",
+   "last_commit": "2026-11-28",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/content-audio-mastering-cli"
+  },
+  {
+   "id": "content-production",
+   "name": "Content production platform",
+   "level": 4,
+   "status": "Verified Portfolio",
+   "fields": [
+    "multimedia-processing/video-pipelines",
+    "software-engineering/architecture"
+   ],
+   "problem": "The same facts are typed again for each picture, video and post.",
+   "solution": "Structured data goes in once; adapters render each format and check it.",
+   "limits": [
+    "Local platform."
+   ],
+   "stack": [
+    "Python",
+    "JavaScript",
+    "TypeScript"
+   ],
+   "test_cases": 2429,
+   "ci": "success",
+   "last_commit": "2026-12-17",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/content-production"
+  },
+  {
+   "id": "requirements-docs",
+   "name": "Specifications and decision records",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "database-storage/relational-modelling",
+    "software-engineering/architecture",
+    "software-engineering/requirements"
+   ],
+   "problem": "Decisions get lost and features are built twice.",
+   "solution": "Specs with numbered acceptance criteria, decision records and a task cell that traces both.",
+   "limits": [
+    "Internal platform."
+   ],
+   "stack": [
+    "Python",
+    "SQL",
+    "TypeScript"
+   ],
+   "test_cases": 641,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": null,
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit/platform-empire"
+  },
+  {
+   "id": "agency-site",
+   "name": "Agency site and proposal showcase",
+   "level": 5,
+   "status": "Production",
+   "fields": [
+    "uiux-design-engineering/prototyping",
+    "web-development/frontend"
+   ],
+   "problem": "Clients buy what they can click.",
+   "solution": "A bilingual agency site with working sample products per industry.",
+   "limits": [
+    "Samples are made up and marked as samples."
+   ],
+   "stack": [
+    "TypeScript",
+    "JavaScript",
+    "Python"
+   ],
+   "test_cases": 204,
+   "ci": "success",
+   "last_commit": "2026-12-25",
+   "demo": "https://agency.bookchaowalit.com",
+   "case_study": null,
+   "source": "https://github.com/bookchaowalit-agency/agency-main-web"
+  }
+ ]
+}
