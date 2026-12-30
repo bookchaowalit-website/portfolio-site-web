@@ -1,5 +1,6 @@
 import { after, NextRequest, NextResponse } from 'next/server';
 import { trackServer } from '@/lib/server-analytics';
+import { captureLead, leadCaptureEnabled } from '@/lib/lead-capture';
 import { Resend } from 'resend';
 import { clientIp, verifyTurnstile } from '@/lib/turnstile';
 
@@ -112,8 +113,23 @@ export async function POST(request: NextRequest) {
             process.env.RESEND_FROM ||
             'Contact Form <onboarding@resend.dev>';
 
-        // Send email using Resend
-        const { data, error } = await resend.emails.send({
+        // Task #947/#1000: the CRM copy is off unless LEADS_CAPTURE_ENABLED=true; the mail is sent either way.
+        const leadRequested = leadCaptureEnabled();
+        if (leadRequested && body.leadConsent !== true) {
+            return NextResponse.json(
+                { error: 'Consent is required', code: 'LEAD_CONSENT_REQUIRED' },
+                { status: 400 }
+            );
+        }
+        const leadInput = {
+            name, email, subject, message, locale,
+            pagePath: body.pagePath,
+            utm: body.utm,
+            marketingConsent: body.marketingConsent === true,
+        };
+
+        // Send email using Resend (and the CRM copy in parallel; it never throws and never delays past its timeout)
+        const [{ data, error }, leadCaptured] = await Promise.all([resend.emails.send({
             from: fromAddress,
             to: process.env.CONTACT_EMAIL || 'contact@bookchaowalit.com',
             subject: `New Contact: ${safeSubject}`,
@@ -151,7 +167,9 @@ export async function POST(request: NextRequest) {
         </html>
       `,
             replyTo: email.trim(), // Allow replying directly to the sender
-        });
+        }),
+            leadRequested ? captureLead(leadInput) : Promise.resolve(null),
+        ]);
 
         if (error) {
             console.error('Resend API Error:', error);
@@ -168,6 +186,8 @@ export async function POST(request: NextRequest) {
         after(() => trackServer('contact_sent', { locale }));
 
         return NextResponse.json({
+            // Only when the switch is on: whether the CRM took the lead (drives the generate_lead event).
+            ...(leadRequested ? { leadCaptured: leadCaptured === true } : {}),
             success: true,
             message: 'Message sent successfully! I\'ll get back to you within 24-48 hours.'
         });

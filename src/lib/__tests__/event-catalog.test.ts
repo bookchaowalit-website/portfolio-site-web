@@ -36,8 +36,8 @@ function sourceFiles(dir: string): string[] {
 }
 
 describe("event catalog", () => {
-  it("lists the five pilot events", () => {
-    assert.deepEqual([...listed].sort(), ["$pageview", "click_demo", "click_source", "contact_sent", "view_project"]);
+  it("lists the pilot events", () => {
+    assert.deepEqual([...listed].sort(), ["$pageview", "click_demo", "click_source", "contact_sent", "generate_lead", "lead_form_submit", "view_project"]);
   });
 
   it("every catalog event has a call site that names it", () => {

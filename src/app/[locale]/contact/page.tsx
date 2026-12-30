@@ -4,6 +4,7 @@ import { ContactClient } from '@/components/contact-client';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
 import { JsonLd } from "@/components/json-ld";
+import { leadCaptureEnabled } from "@/lib/lead-capture";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -75,6 +76,7 @@ export default async function Contact({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://bookchaowalit.com';
+  const leadCapture = leadCaptureEnabled();
   const breadcrumbItems = [
     { name: locale === 'th' ? 'หน้าแรก' : 'Home', url: baseUrl },
     { name: locale === 'th' ? 'ติดต่อ' : 'Contact', url: `${baseUrl}/${locale}/contact` },
@@ -105,7 +107,7 @@ export default async function Contact({ params }: Props) {
       <BreadcrumbNav items={[
         { name: locale === 'th' ? 'ติดต่อ' : 'Contact' },
       ]} />
-      <ContactClient />
+      <ContactClient leadCapture={leadCapture} />
     </div>
   );
 }
