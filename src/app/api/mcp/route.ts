@@ -161,7 +161,10 @@ async function handleToolCall(request: any) {
     }, { status: 400 });
   }
 
-  const handler = toolHandlers[tool as keyof typeof toolHandlers];
+  // Own names only: `toString` and `constructor` are on every object and are not tools.
+  const handler = Object.hasOwn(toolHandlers, tool)
+    ? toolHandlers[tool as keyof typeof toolHandlers]
+    : undefined;
 
   if (!handler) {
     return NextResponse.json({

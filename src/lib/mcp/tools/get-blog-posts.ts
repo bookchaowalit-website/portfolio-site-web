@@ -50,7 +50,7 @@ export async function handleGetBlogPosts(args: Record<string, unknown>): Promise
 
     // Apply limit if specified
     if (args.limit && typeof args.limit === 'number') {
-      posts = posts.slice(0, Math.min(args.limit, 50));
+      posts = posts.slice(0, Math.min(Math.max(args.limit, 1), 50));
     }
 
     const postsData = posts.map(post => ({
