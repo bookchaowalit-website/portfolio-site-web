@@ -27,6 +27,7 @@
     "test:a11y": "playwright test e2e/a11y-axe.spec.ts --project=chromium",
     "test": "npm run test:data-products && npm run test:portfolio && npm run test:lib",
     "test:lib": "node --experimental-strip-types --test src/lib/__tests__/*.test.ts",
+    "test:server": "node --test tests/api/*.test.mjs tests/integration/*.test.mjs",
     "audit:links": "node --experimental-strip-types scripts/live-link-audit.mjs",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build --quiet"

@@ -19,10 +19,11 @@ permissions:
 
 jobs:
   web:
-    uses: bookchaowalit/platform-ci-workflows/.github/workflows/ci-node.yml@87dc5e1c7e0416886a6371d5a101bb2ccba38edd # v1.1.1
+    uses: bookchaowalit/platform-ci-workflows/.github/workflows/ci-node.yml@5a8b543d5ea8ae6285fcaba8f557b1532003154a # v1.9.1
     with:
       node-version: "22"
       require-tests: true
+      max-skipped: "0"
       build-command: npm run build
 
   quality:
@@ -50,13 +51,13 @@ jobs:
         run: npm run test:portfolio
 
   security:
-    uses: bookchaowalit/platform-ci-workflows/.github/workflows/security.yml@493a7f5c322219e61245cf17f1fa34de2c35a22b # v1.6.6
+    uses: bookchaowalit/platform-ci-workflows/.github/workflows/security.yml@5a8b543d5ea8ae6285fcaba8f557b1532003154a # v1.9.1
 
   design-floor:
     # ADR-0007 design floor (12 rules, 5 widths) on a production build. The analytics flags make
     # the consent banner render as it does on bookchaowalit.com (placeholder key: nothing is sent
     # before consent, and CI never consents).
-    uses: bookchaowalit/platform-ci-workflows/.github/workflows/design-floor.yml@94e6da380d371b361d317fb9ec1985aa32a7a3d0 # v1.8.0
+    uses: bookchaowalit/platform-ci-workflows/.github/workflows/design-floor.yml@5a8b543d5ea8ae6285fcaba8f557b1532003154a # v1.9.1
     with:
       node-version: "22"
       build-command: npm run build
@@ -91,6 +92,10 @@ jobs:
         env:
           # Build must not require live secrets; contact/newsletter fail closed at runtime.
           NEXT_TELEMETRY_DISABLED: "1"
+
+      # They start their own servers from this build, on free ports and without any keys.
+      - name: API and integration tests
+        run: npm run test:server
 
       - name: Start production server
         run: |
