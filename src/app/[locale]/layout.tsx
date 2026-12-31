@@ -204,7 +204,7 @@ export default async function LocaleLayout({
               </PageTransition>
             </ErrorBoundary>
           </main>
-          <Footer />
+          <Footer year={new Date().getFullYear()} />
           <BackToTop />
           <Analytics mode="production" />
           {readConfig() && <AnalyticsProvider slot="bottom" />}

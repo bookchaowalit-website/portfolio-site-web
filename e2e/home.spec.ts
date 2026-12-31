@@ -32,6 +32,21 @@ test.describe('Homepage', () => {
     });
   }
 
+  // The server writes the page once; a browser in another year, time zone or language must agree with it.
+  // Otherwise React stops with a hydration error (it did in Thailand on 1 January 2027).
+  test('a browser in another year and language agrees with the page', async ({ browser }) => {
+    const context = await browser.newContext({ locale: 'th-TH', timezoneId: 'Asia/Bangkok' });
+    const page = await context.newPage();
+    await page.clock.setFixedTime(new Date(Date.UTC(new Date().getUTCFullYear() + 5, 5, 1)));
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(`${page.url()} ${error.message}`));
+    for (const path of ['/en', '/th', '/en/blog', '/th/blog', '/en/projects', '/en/contact']) {
+      await page.goto(path, { waitUntil: 'networkidle' });
+    }
+    expect(errors).toEqual([]);
+    await context.close();
+  });
+
   test('has all major sections', async ({ page }) => {
     await page.goto('/en');
     // Keep the homepage focused on identity, work, writing, and contact.
