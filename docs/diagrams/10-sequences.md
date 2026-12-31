@@ -12,6 +12,7 @@ sequenceDiagram
   participant API as POST /api/contact
   participant RS as Resend API
   participant PH as PostHog EU capture
+  participant LD as Leads API
   V->>UI: Submit form
   UI->>UI: Client validation
   UI->>API: JSON name, email, subject, message, locale
@@ -28,12 +29,15 @@ sequenceDiagram
     else accepted
       API-->>UI: 200 success
       API--)PH: after(): POST /i/v0/e/ contact_sent locale, random distinct_id, ip null
+      opt CONTACT_LEADS_ENABLED, off by default
+        API--)LD: after(): POST lead source portfolio-contact, one try, 5 s
+      end
     end
   end
   UI-->>V: Status message
 ```
 
-Sources: `src/components/contact-client.tsx`, `src/app/api/contact/route.ts`, `src/lib/server-analytics.ts`
+Sources: `src/components/contact-client.tsx`, `src/app/api/contact/route.ts`, `src/lib/server-analytics.ts`, `src/lib/contact-lead.ts`
 
 ## 2. Case study view + consent-gated events
 

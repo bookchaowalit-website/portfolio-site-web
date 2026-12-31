@@ -25,7 +25,7 @@ E2E = Playwright (`e2e/`); ไม่มี integration test ที่ยิง A
 | Axe a11y (5 routes) | — | — | `e2e/a11y-axe.spec.ts` | ✅ (`test:a11y`) |
 | Lighthouse a11y ≥ 0.9 (4 routes) | — | — | `lighthouserc.ci.json` | ✅ |
 | Contact form labels | — | — | `e2e/pages.spec.ts` | ❌ |
-| **Contact API validation / 503 / Resend** | **gap** | **gap** | **gap** (labels only) | — |
+| Contact API validation / 503 / Resend / leads | `contact-lead.test.ts` | `tests/api/routes.test.mjs`, `tests/integration/contact-leads.test.mjs` | **gap** (labels only) | ✅ (`test:server`) |
 | **Newsletter API** | **gap** | **gap** | **gap** | — |
 | **MCP endpoint** | **gap** (`scripts/test-mcp.mjs` manual, `npm run mcp:test`) | **gap** | — | — |
 | **Screenshot allowlist** | indirect (`publicDemoUrl` tests) | **gap** | — | — |

@@ -670,6 +670,7 @@
         "title": "Information We Collect",
         "website_analytics": "Optional usage analytics (PostHog, EU servers), only if you allow it in the analytics banner; cookieless page counts (Vercel Web Analytics)",
         "contact_info": "Contact form submissions",
+        "contact_lead": "Contact form submissions: your name, email, subject and message, sent to us by email and saved in our customer system (CRM) with a note that they came from this form",
         "usage_data": "General usage patterns and preferences",
         "newsletter": "The email address you enter in the newsletter form (stored with the email provider Kit)"
       },
@@ -677,6 +678,7 @@
         "title": "How We Use Information",
         "improve_services": "To improve our services and user experience",
         "respond_inquiries": "To respond to inquiries and provide support",
+        "follow_up": "To follow up contact form inquiries and count how many we receive",
         "analytics": "To analyze website performance and usage patterns",
         "newsletter": "To send the checklist and the weekly letter you signed up for; unsubscribe from the link in any email"
       },

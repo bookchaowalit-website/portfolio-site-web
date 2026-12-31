@@ -106,7 +106,8 @@ Full catalog with call sites and tests: [EVENTS.md](EVENTS.md).
 Privacy and data rules:
 
 - No names, emails, phone numbers or message text go to PostHog or Sentry.
-  Contact form content goes only to the owner's inbox through Resend. The
+  Contact form content goes only to the owner's inbox through Resend, and also to
+  the CRM if the owner turns on contact leads (off; `CONTACT-LEADS-SETUP.md`). The
   wrappers drop any property or value not on the allow-list.
 - Consent (PDPA): browser events need consent. The banner
   (`src/components/analytics/consent-banner.tsx`, en + th) offers Decline and

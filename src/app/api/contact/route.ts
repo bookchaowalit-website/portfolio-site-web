@@ -1,6 +1,7 @@
 import { after, NextRequest, NextResponse } from 'next/server';
 import { trackServer } from '@/lib/server-analytics';
 import { Resend } from 'resend';
+import { recordContactLead } from '@/lib/contact-lead';
 import { clientIp, verifyTurnstile } from '@/lib/turnstile';
 
 // Initialize Resend only if API key is available
@@ -113,7 +114,7 @@ export async function POST(request: NextRequest) {
             'Contact Form <onboarding@resend.dev>';
 
         // Send email using Resend
-        const { data, error } = await resend.emails.send({
+        const { error } = await resend.emails.send({
             from: fromAddress,
             to: process.env.CONTACT_EMAIL || 'contact@bookchaowalit.com',
             subject: `New Contact: ${safeSubject}`,
@@ -154,18 +155,28 @@ export async function POST(request: NextRequest) {
         });
 
         if (error) {
-            console.error('Resend API Error:', error);
+            // The error's kind only: its message can repeat an address from the form.
+            console.error('Resend API Error:', error.name);
             return NextResponse.json(
                 { error: 'Failed to send message. Please try again later.' },
                 { status: 500 }
             );
         }
 
-        console.log('Email sent successfully:', data);
+        console.log('Email sent successfully');
 
         // KPI-O-01: count the delivered message after the response is sent.
         // Locale only, a fresh random id, no IP; off unless analytics is enabled.
         after(() => trackServer('contact_sent', { locale }));
+
+        // Also save it as a lead (off by default, CONTACT-LEADS-SETUP.md). After the
+        // response, so a slow or broken leads API cannot affect the email or the visitor.
+        after(() => recordContactLead({
+            name: name.trim(),
+            email: email.trim(),
+            subject: safeSubject,
+            message: message.trim(),
+        }));
 
         return NextResponse.json({
             success: true,
@@ -173,7 +184,7 @@ export async function POST(request: NextRequest) {
         });
 
     } catch (error) {
-        console.error('Contact form error:', error);
+        console.error('Contact form error:', error instanceof Error ? error.name : 'unknown');
         return NextResponse.json(
             { error: 'Internal server error. Please try again later.' },
             { status: 500 }

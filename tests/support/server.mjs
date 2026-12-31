@@ -46,7 +46,7 @@ export async function startSite(env = {}) {
   while (Date.now() < deadline && child.exitCode === null) {
     try {
       await fetch(`${base}/api/search`, { signal: AbortSignal.timeout(2000) });
-      return { base, stop };
+      return { base, stop, output: () => output };
     } catch {
       await new Promise((resolve) => setTimeout(resolve, 200));
     }

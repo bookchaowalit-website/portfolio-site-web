@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-json-ld';
 import { BreadcrumbNav } from '@/components/breadcrumb-nav';
 import { JsonLd } from "@/components/json-ld";
+import { contactLeadsEnabled } from '@/lib/contact-lead';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -60,6 +61,7 @@ export default async function PrivacyPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'privacy' });
+  const savesLeads = contactLeadsEnabled();
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://bookchaowalit.com';
   const breadcrumbItems = [
     { name: 'Home', url: baseUrl },
@@ -112,7 +114,7 @@ export default async function PrivacyPage({ params }: Props) {
               <h3 className="text-lg font-semibold mb-2">{t('general.data_collection.title')}</h3>
               <ul className="list-disc list-inside text-muted-foreground space-y-1">
                 <li>{t('general.data_collection.website_analytics')}</li>
-                <li>{t('general.data_collection.contact_info')}</li>
+                <li>{t(savesLeads ? 'general.data_collection.contact_lead' : 'general.data_collection.contact_info')}</li>
                 <li>{t('general.data_collection.newsletter')}</li>
                 <li>{t('general.data_collection.usage_data')}</li>
               </ul>
@@ -123,6 +125,7 @@ export default async function PrivacyPage({ params }: Props) {
               <ul className="list-disc list-inside text-muted-foreground space-y-1">
                 <li>{t('general.data_usage.improve_services')}</li>
                 <li>{t('general.data_usage.respond_inquiries')}</li>
+                {savesLeads && <li>{t('general.data_usage.follow_up')}</li>}
                 <li>{t('general.data_usage.newsletter')}</li>
                 <li>{t('general.data_usage.analytics')}</li>
               </ul>

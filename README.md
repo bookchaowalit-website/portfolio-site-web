@@ -159,6 +159,7 @@ put API tokens in `NEXT_PUBLIC_*` variables.
 | `GITHUB_TOKEN` | No | — | Without token: 60 req/hr limit |
 | `RESEND_API_KEY` | No | — | Required for delivery; without it the form returns an unavailable state and keeps the user's input |
 | `RESEND_FROM` | Production | `Contact Form <onboarding@resend.dev>` in development | Set a verified `bookchaowalit.com` sender for production; see `RESEND-DOMAIN-SETUP.md` |
+| `CONTACT_LEADS_ENABLED`, `LEADS_API_URL`, `LEADS_API_TOKEN` | No | — | Off by default. All three also save a delivered contact message as a CRM lead; read `CONTACT-LEADS-SETUP.md` first |
 
 ---
 
@@ -410,6 +411,7 @@ Framer Motion and decorative components (FloatingDoodles, Footer) are also lazy-
 - **Runtime:** Node.js
 - **Validation:** Server-side type, length, required-field, and email-format checks (with matching client constraints)
 - **Email:** Resend API
+- **CRM lead:** Off by default; when configured, saved after the email is accepted, and a failure never affects the email or the answer (`CONTACT-LEADS-SETUP.md`)
 - **Unavailable state:** Returns `503 CONTACT_SERVICE_UNAVAILABLE` if `RESEND_API_KEY` is not set; the client shows the direct email fallback and preserves the form
 - **Security:** Server-side type/length validation, email format validation, HTML escaping, and newline normalization; rate limiting is still a deployment concern
 

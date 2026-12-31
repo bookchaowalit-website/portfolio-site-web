@@ -6,7 +6,7 @@ Status: **done**
 
 | Method | Path | Runtime | Input | Output | Caller | External call |
 |---|---|---|---|---|---|---|
-| POST | `/api/contact` | Node (default) | JSON `name`, `email`, `subject`, `message`, `locale` | 200 / 400 `VALIDATION_ERROR` / 503 `CONTACT_SERVICE_UNAVAILABLE` / 500 | `contact-client.tsx` | Resend `emails.send`; PostHog capture (after) |
+| POST | `/api/contact` | Node (default) | JSON `name`, `email`, `subject`, `message`, `locale` | 200 / 400 `VALIDATION_ERROR` / 503 `CONTACT_SERVICE_UNAVAILABLE` / 500 | `contact-client.tsx` | Resend `emails.send`; PostHog capture (after); leads API (after, ปิดเป็นค่าเริ่มต้น) |
 | POST | `/api/newsletter` | Edge | JSON `email` | 200 / 400 / 500 | `blog-client-wrapper.tsx` | Resend `POST /audiences/{RESEND_AUDIENCE_ID}/contacts` |
 | GET | `/api/github` | Edge | — | `{repos[8], fetchedAt, username}` / 429 / 502 / 500 | MCP `get_github_repos` | GitHub `GET /users/{GITHUB_USERNAME}/repos` |
 | GET | `/api/github-stars` | Node | — | `[{slug, repo, stars}]`, `[]` on error | `projects-client.tsx`, `project-detail-client.tsx` | GitHub `GET /users/{owner}/repos` per owner, ≤ 3 pages |
@@ -43,6 +43,7 @@ flowchart LR
   G -->|"GITHUB_TOKEN optional"| GH["api.github.com"]
   GS -->|"GITHUB_TOKEN optional"| GH
   SS --> ML["api.microlink.io"]
+  C -.->|"off by default: LEADS_API_URL, LEADS_API_TOKEN"| LD["Leads API"]
   C --> SA
   SA -->|"NEXT_PUBLIC_POSTHOG_KEY, /i/v0/e/"| PH["PostHog EU"]
   BA -->|"after consent"| PH
