@@ -11,7 +11,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Header: Story = { render: () => <Navigation /> };
 export const HeaderMobile: Story = { render: () => <Navigation />, globals: { viewport: { value: "w375" } } };
-export const SiteFooter: Story = { name: "Footer", render: () => <Footer /> };
+export const SiteFooter: Story = { name: "Footer", render: () => <Footer year={2027} /> };
 export const Controls: Story = {
   render: () => (
     <div className="flex items-center gap-4 p-4">

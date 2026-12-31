@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Link } from "@/i18n/routing";
 import { Pencil, Star } from "lucide-react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 type BlogPost = {
   slug: string;
@@ -28,7 +28,9 @@ function NotebookPostEntry({
 }) {
   const reducedMotion = useReducedMotion();
   const t = useTranslations('blog');
-  const date = new Date(post.publishedAt).toLocaleDateString(undefined, {
+  // The page's language and a fixed time zone: the server and every browser must write the same date.
+  const date = new Date(post.publishedAt).toLocaleDateString(useLocale() === "th" ? "th-TH" : "en-US", {
+    timeZone: "UTC",
     year: "numeric",
     month: "short",
     day: "numeric",
