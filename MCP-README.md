@@ -283,7 +283,7 @@ src/lib/mcp/
     └── get-contact-info.ts     # Contact info handler
 ```
 
-- **Runtime:** Node.js (required for full MCP SDK compatibility)
+- **Runtime:** Node.js (the blog tools read MDX files from disk)
 - **Data sources:** Static project data, MDX files, GitHub API
 - **Auth:** None required — all data is public
 - **CORS:** Enabled (`Access-Control-Allow-Origin: *`)
