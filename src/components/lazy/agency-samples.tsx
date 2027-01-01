@@ -3,8 +3,8 @@
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-// The page that lists the 14 agency sites. It is not the front page of that domain, which is a brand of its own.
-// The sites are samples, so the note beside the link has to say that they are not 14 businesses taking work.
+// The overview page (in Thai) of the 14 service fields. It is not the front page of that domain, which is a brand of
+// its own. Some fields are only planned, so the note has to say that they are not 14 agencies taking work.
 const AGENCIES_URL = "https://agency.bookchaowalit.com/agencies/";
 
 export function AgencySamples() {

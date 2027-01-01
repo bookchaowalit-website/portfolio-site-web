@@ -80,10 +80,10 @@ test.describe('Homepage', () => {
   }
 
   for (const { locale, link, note } of [
-    { locale: 'en', link: 'See the 14 sample agency sites', note: 'It does not mean that 14 agencies are open for work.' },
-    { locale: 'th', link: 'ดูตัวอย่างเว็บเอเจนซี 14 สาขา', note: 'ไม่ได้แปลว่าทั้ง 14 สาขาเปิดรับงาน' },
+    { locale: 'en', link: 'See the overview of 14 agency fields', note: 'A sample overview page, in Thai, of 14 service fields, including ones still being planned. It does not mean that 14 agencies are open for work.' },
+    { locale: 'th', link: 'ดูหน้ารวมเอเจนซี 14 สาขา', note: 'หน้ารวมตัวอย่างของงานบริการ 14 สาขา มีทั้งสาขาที่ยังเป็นแผน ไม่ได้แปลว่าทั้ง 14 สาขาเปิดรับงาน' },
   ]) {
-    test(`links to the page of sample agency sites and says what it is (${locale})`, async ({ page }) => {
+    test(`links to the agency overview page and says what it is (${locale})`, async ({ page }) => {
       await page.goto(`/${locale}`);
       const anchor = page.locator('#agencies').getByRole('link', { name: link, exact: true });
       await expect(anchor).toBeVisible();
