@@ -679,7 +679,8 @@
         "title": "How We Use Information",
         "improve_services": "To improve our services and user experience",
         "respond_inquiries": "To respond to inquiries and provide support",
-        "contact_retention": "How long we keep contact form submissions: in the CRM, 12 months from the day you send the form, then your name, email and message are erased automatically, unless you became a customer or have a quote from us. The copy in our mailbox is not erased automatically. You can ask us to delete both at any time, at the email address below",
+        "contact_retention": "Contact form: kept in the CRM for 12 months from the day you send it. Your name, email and message are then erased automatically, unless you became a customer or have a quote from us",
+        "contact_mail_copy": "The copy of the form in our mailbox is not erased automatically. You can ask us to delete both at any time, at the email address below",
         "follow_up": "To follow up contact form inquiries and count how many we receive",
         "analytics": "To analyze website performance and usage patterns",
         "newsletter": "To send the checklist and the weekly letter you signed up for; unsubscribe from the link in any email"

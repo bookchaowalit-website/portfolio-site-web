@@ -128,6 +128,7 @@ export default async function PrivacyPage({ params }: Props) {
                 <li>{t('general.data_usage.respond_inquiries')}</li>
                 {savesLeads && <li>{t('general.data_usage.follow_up')}</li>}
                 {savesLeads && <li className="break-words">{t('general.data_usage.contact_retention')}</li>}
+                {savesLeads && <li className="break-words">{t('general.data_usage.contact_mail_copy')}</li>}
                 <li>{t('general.data_usage.newsletter')}</li>
                 <li>{t('general.data_usage.analytics')}</li>
               </ul>
