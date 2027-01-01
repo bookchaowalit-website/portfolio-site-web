@@ -669,6 +669,7 @@
       "data_collection": {
         "title": "Information We Collect",
         "website_analytics": "Optional usage analytics (PostHog, EU servers), only if you allow it in the analytics banner; cookieless page counts (Vercel Web Analytics)",
+        "check_tools": "Our free store check and LINE bot check (seo-analyzer.bookchaowalit.com): page views and use of the checks (PostHog, EU servers), only if you allow it in the banner there; never what you type",
         "contact_info": "Contact form submissions",
         "usage_data": "General usage patterns and preferences",
         "newsletter": "The email address you enter in the newsletter form (stored with the email provider Kit)"

@@ -112,6 +112,7 @@ export default async function PrivacyPage({ params }: Props) {
               <h3 className="text-lg font-semibold mb-2">{t('general.data_collection.title')}</h3>
               <ul className="list-disc list-inside text-muted-foreground space-y-1">
                 <li>{t('general.data_collection.website_analytics')}</li>
+                <li className="break-words">{t('general.data_collection.check_tools')}</li>
                 <li>{t('general.data_collection.contact_info')}</li>
                 <li>{t('general.data_collection.newsletter')}</li>
                 <li>{t('general.data_collection.usage_data')}</li>
