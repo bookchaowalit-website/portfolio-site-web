@@ -11,10 +11,11 @@ const SUPPORT_LINKS = [
   { key: "supportCocoa", emoji: "🍫", href: "https://buy.stripe.com/9B65kE8Z1gXsbOdf6K3ks04" },
 ] as const;
 
-export function Footer() {
+/** `year` comes from the server: a browser in another time zone, or a page built last year, would work out
+ *  another year than the one in the page, and React then stops with a hydration error. */
+export function Footer({ year }: { year: number }) {
   const t = useTranslations("footer");
   const tNav = useTranslations("nav");
-  const currentYear = new Date().getFullYear();
   const reducedMotion = useReducedMotion();
 
   const hoverPrimary = reducedMotion ? {} : { y: -3, scale: 1.08 };
@@ -327,7 +328,7 @@ export function Footer() {
               className="text-center"
             >
               <p className="text-sm text-muted-foreground font-[family-name:var(--font-doodle)]">
-                {t("copyright", { year: currentYear })}
+                {t("copyright", { year })}
               </p>
               <p className="text-xs text-foreground mt-1 flex items-center justify-center gap-1" dangerouslySetInnerHTML={{ __html: t.raw("madeWith") }} />
               <p className="text-xs text-foreground mt-1">

@@ -6,7 +6,8 @@ export const runtime = 'edge';
 
 export async function POST(request: NextRequest) {
   try {
-    const { email, turnstileToken } = await request.json();
+    // A body that is not a JSON object is the sender's mistake (400), not a server error.
+    const { email, turnstileToken } = (await request.json().catch(() => null)) ?? {};
     const address = typeof email === 'string' ? email.trim() : email;
 
     if (!isValidEmail(address)) {

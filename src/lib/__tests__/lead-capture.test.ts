@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import { captureLead, leadCaptureEnabled, leadPagePath, leadPayload, leadUtm } from "../lead-capture.ts";
@@ -170,5 +171,19 @@ describe("consent-gated analytics (G1, G3, G4)", () => {
     assert.equal(sanitizeProps("lead_form_submit", { lang: "fr", page_path: "/fr", ...utmProps("") }), null);
     const numericCampaign = utmProps("?utm_campaign=202701202701");
     assert.equal(numericCampaign.utm_campaign, "unknown");
+  });
+});
+
+describe("privacy page", () => {
+  it("tells about the CRM copy only while lead capture is on, in both languages", () => {
+    const read = (path: string) => readFileSync(new URL(`../../../${path}`, import.meta.url), "utf8");
+    const page = read("src/app/[locale]/privacy/page.tsx");
+    assert.match(page, /const savesLeads = leadCaptureEnabled\(\)/);
+    assert.match(page, /savesLeads \? 'general\.data_collection\.contact_lead'/);
+    for (const locale of ["en", "th"]) {
+      const { data_collection, data_usage } = JSON.parse(read(`messages/${locale}.json`)).privacy.general;
+      assert.match(data_collection.contact_lead, /CRM/);
+      assert.ok(data_usage.follow_up);
+    }
   });
 });
