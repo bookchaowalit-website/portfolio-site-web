@@ -105,6 +105,9 @@ npm run dev
 ```
 
 > **Note:** The dev server uses Turbopack by default. For webpack mode: `npm run dev:webpack`
+>
+> If it stops with "file watch limit reached" on Linux, `fix-inotify.sh` raises the limit (read it first: it uses `sudo`
+> and changes a system setting for good).
 
 ---
 

@@ -171,8 +171,10 @@ should be trusted versus interrogated.
 4. **UI/UX a11y pass (done 2026-08-11):** page titles use semantic
    `MixedTypographyTitle as="h1"`; homepage sections `as="h2"`; theme/help
    use 44px `Button size="icon"`; project filters/GitHub/stats banner
-   mobile layout tightened. Still Planned: measured Lighthouse run.
-5. Optional Lighthouse numbers for interview evidence (still Planned).
+   mobile layout tightened.
+5. **Lighthouse numbers (measured):** accessibility and SEO are 100 on `/en`, `/th`, `/en/projects`
+   and `/en/blog` (production, mobile, median of 3, November 2026). Performance varies by page
+   and run. CI checks Lighthouse accessibility. All runs and dates: `IMPROVEMENT-LOG.md`.
 
 ## Status
 
