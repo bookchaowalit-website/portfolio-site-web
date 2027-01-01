@@ -105,6 +105,11 @@ npm run dev
 ```
 
 > **Note:** The dev server uses Turbopack by default. For webpack mode: `npm run dev:webpack`
+>
+> If it stops with "file watch limit reached" on Linux, look at it with
+> `cat /proc/sys/fs/inotify/max_user_watches` and, when it is lower, raise it until the next restart with
+> `sudo sysctl fs.inotify.max_user_watches=524288`. `fix-inotify.sh` is an old helper kept for reference: do not run it as it
+> is, it replaces `/etc/sysctl.d/99-inotify.conf`.
 
 ---
 
