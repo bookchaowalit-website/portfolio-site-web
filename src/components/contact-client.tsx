@@ -118,7 +118,8 @@ export function ContactClient({ leadCapture = false }: { leadCapture?: boolean }
         // Clear form on success
         setFormData({ name: "", email: "", subject: "", message: "" });
         const leadProps = { lang: locale === "th" ? "th" : "en", page_path: sanitizePath(window.location.href), ...utmProps(window.location.search) };
-        analytics.track("lead_form_submit", leadProps);
+        // Both events belong to lead capture: with the switch off the form counts nothing new.
+        if (leadCapture) analytics.track("lead_form_submit", leadProps);
         if (leadCapture && data.leadCaptured === true) analytics.track("generate_lead", leadProps);
         setLeadConsent(false);
         setMarketingConsent(false);

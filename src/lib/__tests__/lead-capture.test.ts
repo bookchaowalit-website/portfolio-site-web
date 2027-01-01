@@ -59,7 +59,8 @@ describe("lead payload", () => {
     assert.equal(payload.consent, true);
     assert.equal(payload.test, false);
     assert.equal(payload.marketing_consent, false);
-    assert.equal(payload.notice_version, "agency-inquiry-th-v1");
+    assert.equal(payload.notice_version, "portfolio-contact-th-v1");
+    assert.equal(leadPayload({ ...input, locale: "en" }).notice_version, "portfolio-contact-en-v1");
     assert.deepEqual(payload.attribution, { utm_source: "line_oa", utm_medium: "chat", utm_campaign: "trial_2027", utm_content: "button_top" });
     assert.match(String(payload.submission_id), /^[A-Za-z0-9_-]{16,100}$/);
   });
@@ -171,6 +172,24 @@ describe("consent-gated analytics (G1, G3, G4)", () => {
     assert.equal(sanitizeProps("lead_form_submit", { lang: "fr", page_path: "/fr", ...utmProps("") }), null);
     const numericCampaign = utmProps("?utm_campaign=202701202701");
     assert.equal(numericCampaign.utm_campaign, "unknown");
+  });
+});
+
+describe("contact form and route", () => {
+  const read = (path: string) => readFileSync(new URL(`../../../${path}`, import.meta.url), "utf8");
+
+  it("counts nothing new while the switch is off", () => {
+    const tracked = read("src/components/contact-client.tsx").split("\n").filter((line) => line.includes("analytics.track("));
+    assert.equal(tracked.length, 2);
+    for (const line of tracked) assert.match(line, /if \(leadCapture\b/);
+  });
+
+  it("sends the mail first, and the CRM copy only with the visitor's yes", () => {
+    const route = read("src/app/api/contact/route.ts");
+    assert.match(route, /leadRequested = leadCaptureEnabled\(\) && body\.leadConsent === true/);
+    assert.doesNotMatch(route, /LEAD_CONSENT_REQUIRED/);
+    assert.ok(route.indexOf("emails.send(") < route.indexOf("if (error)"));
+    assert.ok(route.indexOf("if (error)") < route.indexOf("await captureLead("));
   });
 });
 

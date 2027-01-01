@@ -4,8 +4,9 @@
 // (short timeout) never changes the answer to the visitor. Nothing from the message is logged: only a fixed reason.
 import { randomUUID } from 'node:crypto';
 
-// The CRM accepts one notice version; it must match NOTICE_VERSION in sales-crm services/crm-api/agency.py.
-export const LEAD_NOTICE_VERSION = 'agency-inquiry-th-v1';
+// Which text the visitor agreed to: LEAD_NOTICE in lead-capture-notice.ts, one version for each language. They must match
+// LEAD_NOTICE_VERSIONS in sales-crm services/crm-api/agency.py; a new wording needs a new version in both places.
+export const LEAD_NOTICE_VERSIONS = { th: 'portfolio-contact-th-v1', en: 'portfolio-contact-en-v1' } as const;
 const DEFAULT_TIMEOUT_MS = 2500;
 const PRODUCT = 'portfolio';
 const MAX_NEED = 600;
@@ -61,6 +62,7 @@ export function leadUtm(raw: unknown): Partial<Record<(typeof UTM_KEYS)[number],
 }
 
 export function leadPayload(input: LeadInput) {
+  const lang = input.locale === 'th' ? 'th' : 'en';
   return {
     name: input.name.trim(),
     company: 'ไม่ระบุ',
@@ -68,11 +70,11 @@ export function leadPayload(input: LeadInput) {
     need: `${input.subject.trim()}\n\n${input.message.trim()}`.slice(0, MAX_NEED),
     vertical: 'technology',
     consent: true,
-    notice_version: LEAD_NOTICE_VERSION,
+    notice_version: LEAD_NOTICE_VERSIONS[lang],
     submission_id: randomUUID().replaceAll('-', ''),
     product: PRODUCT,
     page_path: leadPagePath(input.pagePath),
-    lang: input.locale === 'th' ? 'th' : 'en',
+    lang,
     marketing_consent: input.marketingConsent === true,
     test: false,
     attribution: leadUtm(input.utm),

@@ -1,4 +1,5 @@
 // The privacy text for the contact form when lead capture is on. Shown only when LEADS_CAPTURE_ENABLED is true.
+// A change of this wording needs a new version in LEAD_NOTICE_VERSIONS (lead-capture.ts) and in the CRM.
 // Draft: needs the owner's (and a lawyer's) review before the switch is turned on. The retention period is
 // stated on the privacy page; this text says where to find it and does not invent a number.
 export const LEAD_NOTICE = {

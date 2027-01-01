@@ -670,7 +670,7 @@
         "title": "Information We Collect",
         "website_analytics": "Optional usage analytics (PostHog, EU servers), only if you allow it in the analytics banner; cookieless page counts (Vercel Web Analytics)",
         "contact_info": "Contact form submissions",
-        "contact_lead": "Contact form submissions: your name, email, subject and message, the page and campaign link you came from, and whether you agreed to receive news. They are sent to us by email and saved in our customer system (CRM)",
+        "contact_lead": "Contact form submissions: your name, email, subject and message are sent to us by email and saved in our customer system (CRM). In the CRM we also save the page you sent the form from, its language, the campaign link you came from, and whether you agreed to receive news",
         "usage_data": "General usage patterns and preferences",
         "newsletter": "The email address you enter in the newsletter form (stored with the email provider Kit)"
       },

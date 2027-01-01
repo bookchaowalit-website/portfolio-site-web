@@ -113,14 +113,9 @@ export async function POST(request: NextRequest) {
             process.env.RESEND_FROM ||
             'Contact Form <onboarding@resend.dev>';
 
-        // Task #947/#1000: the CRM copy is off unless LEADS_CAPTURE_ENABLED=true; the mail is sent either way.
-        const leadRequested = leadCaptureEnabled();
-        if (leadRequested && body.leadConsent !== true) {
-            return NextResponse.json(
-                { error: 'Consent is required', code: 'LEAD_CONSENT_REQUIRED' },
-                { status: 400 }
-            );
-        }
+        // Task #947/#1000: the CRM copy is off unless LEADS_CAPTURE_ENABLED=true. It needs the visitor's own yes; without it
+        // (a page opened before the switch was turned on) the mail still goes out and the CRM gets nothing.
+        const leadRequested = leadCaptureEnabled() && body.leadConsent === true;
         const leadInput = {
             name, email, subject, message, locale,
             pagePath: body.pagePath,
@@ -128,8 +123,8 @@ export async function POST(request: NextRequest) {
             marketingConsent: body.marketingConsent === true,
         };
 
-        // Send email using Resend (and the CRM copy in parallel; it never throws and never delays past its timeout)
-        const [{ data, error }, leadCaptured] = await Promise.all([resend.emails.send({
+        // Send email using Resend
+        const { data, error } = await resend.emails.send({
             from: fromAddress,
             to: process.env.CONTACT_EMAIL || 'contact@bookchaowalit.com',
             subject: `New Contact: ${safeSubject}`,
@@ -167,9 +162,7 @@ export async function POST(request: NextRequest) {
         </html>
       `,
             replyTo: email.trim(), // Allow replying directly to the sender
-        }),
-            leadRequested ? captureLead(leadInput) : Promise.resolve(null),
-        ]);
+        });
 
         if (error) {
             console.error('Resend API Error:', error);
@@ -181,13 +174,16 @@ export async function POST(request: NextRequest) {
 
         console.log('Email sent successfully:', data);
 
+        // Only after the mail went out, so a visitor who has to send again makes one lead. Never throws; short timeout.
+        const leadCaptured = leadRequested && await captureLead(leadInput);
+
         // KPI-O-01: count the delivered message after the response is sent.
         // Locale only, a fresh random id, no IP; off unless analytics is enabled.
         after(() => trackServer('contact_sent', { locale }));
 
         return NextResponse.json({
             // Only when the switch is on: whether the CRM took the lead (drives the generate_lead event).
-            ...(leadRequested ? { leadCaptured: leadCaptured === true } : {}),
+            ...(leadRequested ? { leadCaptured } : {}),
             success: true,
             message: 'Message sent successfully! I\'ll get back to you within 24-48 hours.'
         });
