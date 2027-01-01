@@ -40,6 +40,11 @@ type PropRule = readonly string[] | RegExp
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const EVIDENCE_LEVELS = ['live', 'prototype', 'internal_system', 'experiment', 'none'] as const
 const PROJECT_PROPS = { project_slug: SLUG, evidence_level: EVIDENCE_LEVELS }
+// Task #947/#1000: contact form events. Campaign tags are 'unknown' when the page address has none.
+const UTM_VALUE = /^(?:unknown|[a-z0-9][a-z0-9._-]{0,63})$/
+const PAGE_PATH = /^\/[A-Za-z0-9_.:/-]{0,60}$/
+const UTM_PROPS = { utm_source: UTM_VALUE, utm_medium: UTM_VALUE, utm_campaign: UTM_VALUE, utm_content: UTM_VALUE }
+const LEAD_PROPS = { lang: ['th', 'en'], page_path: PAGE_PATH, ...UTM_PROPS }
 
 // Every browser event and the only values each property may take. Anything not
 // listed (names, emails, message text, URLs, query strings, ids) is dropped
@@ -49,6 +54,8 @@ export const BROWSER_EVENTS: Record<string, Record<string, PropRule>> = {
   view_project: PROJECT_PROPS,
   click_demo: PROJECT_PROPS,
   click_source: PROJECT_PROPS,
+  lead_form_submit: LEAD_PROPS,
+  generate_lead: LEAD_PROPS,
 }
 
 // Pseudonymous ids only: cuid / uuid style, no spaces, no "@".
@@ -123,6 +130,21 @@ export function sanitizeProps(event: string, props: Record<string, unknown> = {}
     clean[key] = value
   }
   return { ...clean, product: PRODUCT }
+}
+
+// The four campaign tags of a page address, lower case; a value that is not a plain tag (or looks like an id) is 'unknown'.
+export function utmProps(search: string): Record<'utm_source' | 'utm_medium' | 'utm_campaign' | 'utm_content', string> {
+  let params: URLSearchParams
+  try {
+    params = new URLSearchParams(search)
+  } catch {
+    params = new URLSearchParams()
+  }
+  const value = (key: string) => {
+    const raw = (params.get(key) ?? '').trim().toLowerCase()
+    return /^[a-z0-9][a-z0-9._-]{0,63}$/.test(raw) && !ID_SEGMENT.some((pattern) => pattern.test(raw)) ? raw : 'unknown'
+  }
+  return { utm_source: value('utm_source'), utm_medium: value('utm_medium'), utm_campaign: value('utm_campaign'), utm_content: value('utm_content') }
 }
 
 function browserStorage(): StorageLike | null {

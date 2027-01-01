@@ -11,6 +11,8 @@ import { SketchyFrame, StickyNote } from "@/components/ui/notebook-elements";
 import { useState, useMemo, useCallback } from "react";
 import { TURNSTILE_SITE_KEY, TurnstileWidget } from "@/components/turnstile-widget";
 import { useLocale, useTranslations } from "next-intl";
+import { analytics, sanitizePath, utmProps } from "@/lib/browser-analytics";
+import { LEAD_NOTICE } from "@/lib/lead-capture-notice";
 import { Mail, Phone, MapPin, Github, Linkedin, Twitter, PenTool, BookOpen, Briefcase, Zap, Bot, BarChart3, Code, ShoppingBag, TrendingUp, CheckCircle2, XCircle, Rocket } from "lucide-react";
 
 type ContactFormData = {
@@ -22,9 +24,12 @@ type ContactFormData = {
 
 type ContactTouched = Partial<Record<keyof ContactFormData, boolean>>;
 
-export function ContactClient() {
+export function ContactClient({ leadCapture = false }: { leadCapture?: boolean } = {}) {
   const t = useTranslations("contact");
   const locale = useLocale();
+  const notice = LEAD_NOTICE[locale === "th" ? "th" : "en"];
+  const [leadConsent, setLeadConsent] = useState(false);
+  const [marketingConsent, setMarketingConsent] = useState(false);
 
   const [formData, setFormData] = useState<ContactFormData>({
     name: "",
@@ -96,7 +101,11 @@ export function ContactClient() {
           'Content-Type': 'application/json',
         },
         // locale feeds the anonymous contact_sent count (KPI-O-01).
-        body: JSON.stringify({ ...formData, locale, turnstileToken: botToken }),
+        body: JSON.stringify({
+          ...formData, locale, turnstileToken: botToken,
+          // Lead capture only: the consent answers, the page path and the campaign tags of this page address (kept nowhere).
+          ...(leadCapture ? { leadConsent, marketingConsent, pagePath: sanitizePath(window.location.href), utm: utmProps(window.location.search) } : {}),
+        }),
       });
 
       const data = await response.json().catch(() => ({}));
@@ -108,6 +117,12 @@ export function ContactClient() {
         });
         // Clear form on success
         setFormData({ name: "", email: "", subject: "", message: "" });
+        const leadProps = { lang: locale === "th" ? "th" : "en", page_path: sanitizePath(window.location.href), ...utmProps(window.location.search) };
+        // Both events belong to lead capture: with the switch off the form counts nothing new.
+        if (leadCapture) analytics.track("lead_form_submit", leadProps);
+        if (leadCapture && data.leadCaptured === true) analytics.track("generate_lead", leadProps);
+        setLeadConsent(false);
+        setMarketingConsent(false);
       } else {
         const message = data.code === 'CONTACT_SERVICE_UNAVAILABLE'
           ? t('errorServiceUnavailable')
@@ -253,6 +268,26 @@ export function ContactClient() {
                 />
                 {errors.message && <p id="message-error" className="text-xs text-destructive font-[family-name:var(--font-doodle)]" role="alert">{errors.message}</p>}
               </div>
+
+              {leadCapture && (
+                <div className="space-y-3 border border-border p-4 text-sm" data-testid="lead-notice">
+                  <p>{notice.purpose}</p>
+                  <p className="text-muted-foreground">
+                    {notice.details}{" "}
+                    <a href={locale === "th" ? "/th/privacy" : "/en/privacy"} className="underline underline-offset-2">{notice.link}</a>
+                  </p>
+                  <label className="flex items-start gap-2">
+                    <input type="checkbox" name="leadConsent" className="mt-1" required checked={leadConsent} disabled={isSubmitting}
+                      onChange={(e) => setLeadConsent(e.target.checked)} />
+                    <span>{notice.consent}</span>
+                  </label>
+                  <label className="flex items-start gap-2">
+                    <input type="checkbox" name="marketingConsent" className="mt-1" checked={marketingConsent} disabled={isSubmitting}
+                      onChange={(e) => setMarketingConsent(e.target.checked)} />
+                    <span>{notice.marketing}</span>
+                  </label>
+                </div>
+              )}
 
               <TurnstileWidget onToken={setBotToken} resetKey={botReset} action="contact" compactWhenNarrow />
 

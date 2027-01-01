@@ -671,6 +671,7 @@
         "website_analytics": "Optional usage analytics (PostHog, EU servers), only if you allow it in the analytics banner; cookieless page counts (Vercel Web Analytics)",
         "check_tools": "Our free store check and LINE bot check (seo-analyzer.bookchaowalit.com): page views and use of the checks (PostHog, EU servers), only if you allow it in the banner there; never what you type",
         "contact_info": "Contact form submissions",
+        "contact_lead": "Contact form submissions: your name, email, subject and message are sent to us by email and saved in our customer system (CRM). In the CRM we also save the page you sent the form from, its language, the campaign link you came from, and whether you agreed to receive news",
         "usage_data": "General usage patterns and preferences",
         "newsletter": "The email address you enter in the newsletter form (stored with the email provider Kit)"
       },
@@ -678,6 +679,9 @@
         "title": "How We Use Information",
         "improve_services": "To improve our services and user experience",
         "respond_inquiries": "To respond to inquiries and provide support",
+        "contact_retention": "Contact form: kept in the CRM for 12 months from the day you send it. Your name, email and message are then erased automatically, unless you became a customer or have a quote from us",
+        "contact_mail_copy": "The copy of the form in our mailbox is not erased automatically. You can ask us to delete both at any time, at the email address below",
+        "follow_up": "To follow up contact form inquiries and count how many we receive",
         "analytics": "To analyze website performance and usage patterns",
         "newsletter": "To send the checklist and the weekly letter you signed up for; unsubscribe from the link in any email"
       },

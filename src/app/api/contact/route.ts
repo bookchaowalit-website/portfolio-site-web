@@ -1,5 +1,6 @@
 import { after, NextRequest, NextResponse } from 'next/server';
 import { trackServer } from '@/lib/server-analytics';
+import { captureLead, leadCaptureEnabled } from '@/lib/lead-capture';
 import { Resend } from 'resend';
 import { clientIp, verifyTurnstile } from '@/lib/turnstile';
 
@@ -112,6 +113,16 @@ export async function POST(request: NextRequest) {
             process.env.RESEND_FROM ||
             'Contact Form <onboarding@resend.dev>';
 
+        // Task #947/#1000: the CRM copy is off unless LEADS_CAPTURE_ENABLED=true. It needs the visitor's own yes; without it
+        // (a page opened before the switch was turned on) the mail still goes out and the CRM gets nothing.
+        const leadRequested = leadCaptureEnabled() && body.leadConsent === true;
+        const leadInput = {
+            name, email, subject, message, locale,
+            pagePath: body.pagePath,
+            utm: body.utm,
+            marketingConsent: body.marketingConsent === true,
+        };
+
         // Send email using Resend
         const { data, error } = await resend.emails.send({
             from: fromAddress,
@@ -163,11 +174,16 @@ export async function POST(request: NextRequest) {
 
         console.log('Email sent successfully:', data);
 
+        // Only after the mail went out, so a visitor who has to send again makes one lead. Never throws; short timeout.
+        const leadCaptured = leadRequested && await captureLead(leadInput);
+
         // KPI-O-01: count the delivered message after the response is sent.
         // Locale only, a fresh random id, no IP; off unless analytics is enabled.
         after(() => trackServer('contact_sent', { locale }));
 
         return NextResponse.json({
+            // Only when the switch is on: whether the CRM took the lead (drives the generate_lead event).
+            ...(leadRequested ? { leadCaptured } : {}),
             success: true,
             message: 'Message sent successfully! I\'ll get back to you within 24-48 hours.'
         });
