@@ -79,6 +79,22 @@ test.describe('Homepage', () => {
     });
   }
 
+  for (const { locale, link, note } of [
+    { locale: 'en', link: 'See the overview of 14 agency fields', note: 'A sample overview page, in Thai, of 14 service fields, including ones still being planned. It does not mean that 14 agencies are open for work.' },
+    { locale: 'th', link: 'ดูหน้ารวมเอเจนซี 14 สาขา', note: 'หน้ารวมตัวอย่างของงานบริการ 14 สาขา มีทั้งสาขาที่ยังเป็นแผน ไม่ได้แปลว่าทั้ง 14 สาขาเปิดรับงาน' },
+  ]) {
+    test(`links to the agency overview page and says what it is (${locale})`, async ({ page }) => {
+      await page.goto(`/${locale}`);
+      const anchor = page.locator('#agencies').getByRole('link', { name: link, exact: true });
+      await expect(anchor).toBeVisible();
+      await expect(anchor).toHaveAttribute('href', 'https://agency.bookchaowalit.com/agencies/');
+      // A new tab, so the portfolio stays open behind it.
+      await expect(anchor).toHaveAttribute('target', '_blank');
+      await expect(page.locator('#agencies').getByText(note)).toBeVisible();
+      await expect(anchor).toHaveAccessibleDescription(new RegExp(note));
+    });
+  }
+
   test('skip-to-content link works', async ({ page }) => {
     await page.goto('/en');
     const skipLink = page.locator('a.sr-only:has-text("Skip to content")');

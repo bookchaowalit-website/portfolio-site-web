@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 // Imported directly, not with next/dynamic: a dynamic section arrives after the page as a grey
 // placeholder that a script then swaps, so the page jumped while it loaded.
 import { AboutSection } from '@/components/lazy/about-section';
+import { AgencySamples } from '@/components/lazy/agency-samples';
 import { BlogSection } from '@/components/lazy/blog-section';
 import { ContactSection } from '@/components/lazy/contact-section';
 import { FeaturedProjects } from '@/components/lazy/featured-projects';
@@ -169,6 +170,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <ErrorBoundary>
         <div id="field-sites">
           <FieldSites />
+        </div>
+      </ErrorBoundary>
+      <ErrorBoundary>
+        <div id="agencies">
+          <AgencySamples />
         </div>
       </ErrorBoundary>
       <ErrorBoundary>
