@@ -682,7 +682,7 @@ uploads the finished files. It is off until a deploy key exists: a Vercel token 
 secret `VERCEL_TOKEN` of the GitHub environment `vercel-production` (branch `main` only).
 
 1. Run the workflow with mode `trial`. Visitors keep the current site; look at the new build in Vercel.
-2. Run it with mode `live` and check the site. To go back, promote the previous deployment in Vercel.
+2. Run it with mode `live` and check the site. It goes back to the previous version by itself when the smoke check fails.
 3. Set `main` to `false` in `vercel.json` and the repository variable `DEPLOY_FROM_GITHUB` to `on`, together.
    A merge made with the workflow token `GITHUB_TOKEN` (autopilot) starts no push workflow: run this one by hand then.
 

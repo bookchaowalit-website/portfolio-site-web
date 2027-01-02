@@ -92,16 +92,43 @@ jobs:
       - name: Build
         run: vercel build --prod --yes
 
-      - name: Upload the finished build
+      # Also proves in a trial that the way back can be found before visitors are moved.
+      - name: Note the version that is live now
+        id: before
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          MODE: ${{ inputs.mode || 'live' }}
         run: |
-          args=(--prebuilt --prod --archive=tgz --yes)
-          [ "$MODE" = live ] || args+=(--skip-domain)
-          url="$(vercel deploy "${args[@]}")"
-          echo "Deployed ($MODE): $url" >> "$GITHUB_STEP_SUMMARY"
+          id="$(curl -fsS --max-time 30 -H "Authorization: Bearer $VERCEL_TOKEN" \
+            "https://api.vercel.com/v13/deployments/bookchaowalit.com?teamId=$VERCEL_ORG_ID" | jq -er '.id')"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          echo "Live before this run: $id" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the finished build
+        id: upload
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          url="$(vercel deploy --prebuilt --prod --skip-domain --archive=tgz --yes)"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Uploaded, not live yet: $url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Give visitors the new build
+        id: promote
+        if: github.event_name == 'push' || inputs.mode == 'live'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          NEW_URL: ${{ steps.upload.outputs.url }}
+        run: vercel promote "$NEW_URL" --yes --timeout=5m
 
       - name: Smoke-check the production site
         if: github.event_name == 'push' || inputs.mode == 'live'
         run: scripts/deploy-smoke.sh https://bookchaowalit.com
+
+      - name: Go back to the version before
+        if: failure() && steps.promote.outcome != 'skipped' && steps.before.outputs.id != ''
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          PREVIOUS: ${{ steps.before.outputs.id }}
+        run: |
+          vercel rollback "$PREVIOUS" --yes --timeout=5m
+          echo "The new build failed its check, visitors are back on $PREVIOUS" >> "$GITHUB_STEP_SUMMARY"
