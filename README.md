@@ -657,11 +657,11 @@ The site uses Tailwind CSS v4 with CSS custom properties defined in `src/app/glo
 1. Push code to GitHub
 2. Import repository on [Vercel](https://vercel.com)
 3. Add environment variables in Project Settings → Environment Variables
-4. Deploy — auto-deploys on every push to `main` that changes the site (see Previews and skipped builds)
+4. Deploy — every push to `main` that changes the site goes live (see Building on GitHub instead of Vercel)
 
 ### Previews and skipped builds
 
-Vercel bills every build, so `vercel.json` deploys only `main` and branches named `preview/...`. Pull requests are
+Vercel bills every build, so `vercel.json` lets it build only branches named `preview/...`. Pull requests are
 built and pictured by CI instead. To get a preview link for the branch you are on (the empty commit is needed:
 Vercel does not build a commit again that is already on another branch):
 
@@ -671,20 +671,23 @@ git commit --allow-empty -m "preview"
 git push -u origin HEAD
 ```
 
-Before each build `scripts/vercel-ignore-build.sh` also checks what changed: a push with only docs, specs, tests,
-stories or CI files is not built, and the live site stays on the last build. To build anyway, push an empty commit or
-set `FORCE_BUILD=1` in the project's variables.
+A push with only docs, specs, tests, stories or CI files is not built, and the live site stays on the last build: on
+`main` by the `paths-ignore` of the deploy workflow (to build anyway, run it by hand), on a preview branch by
+`scripts/vercel-ignore-build.sh` (push an empty commit or set `FORCE_BUILD=1` in the project's variables).
 
 ### Building on GitHub instead of Vercel
 
-`.github/workflows/deploy-production.yml` builds the site on GitHub, which is free for a public repository, and
-uploads the finished files. It is off until a deploy key exists: a Vercel token for this project only, saved as the
-secret `VERCEL_TOKEN` of the GitHub environment `vercel-production` (branch `main` only).
+A push to `main` that changes the site is built by `.github/workflows/deploy-production.yml` on GitHub, which is free for
+a public repository. Vercel only unpacks the finished files: 2 billed CPU minutes instead of 8 (measured 2027-01-02).
+The new build gets the domain, then the smoke check runs; when that fails the site goes back to the version before.
 
-1. Run the workflow with mode `trial`. Visitors keep the current site; look at the new build in Vercel.
-2. Run it with mode `live` and check the site. It goes back to the previous version by itself when the smoke check fails.
-3. Set `main` to `false` in `vercel.json` and the repository variable `DEPLOY_FROM_GITHUB` to `on`, together.
-   A merge made with the workflow token `GITHUB_TOKEN` (autopilot) starts no push workflow: run this one by hand then.
+- A push deploys only while the repository variable `DEPLOY_FROM_GITHUB` is `on`; without it `main` is not deployed at all.
+- By hand: run the workflow with mode `live`. Mode `trial` uploads the build but visitors keep the current site.
+- The key is a Vercel token for this project only, in the secret `VERCEL_TOKEN` of the GitHub environment
+  `vercel-production` (branch `main` only). It ends on 2028-01-02: make a new one before that.
+- A merge by autopilot starts no push workflow, so `autopilot.yml` starts this one itself after such a merge.
+- Back to building on Vercel: set `main` to `true` in `vercel.json` and the repository variable `DEPLOY_FROM_GITHUB`
+  to `off`, together.
 
 ### Environment Variables on Vercel
 

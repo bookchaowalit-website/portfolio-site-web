@@ -1,6 +1,6 @@
 # 15 — CI/CD pipeline
 
-Status: **done**. 3 workflows: `ci.yml`, `deploy-smoke.yml`, `autopilot.yml`; deploy ทำโดย Vercel Git ไม่ใช่ Actions
+Status: **done**. 4 workflows: `ci.yml`, `deploy-production.yml`, `deploy-smoke.yml`, `autopilot.yml`; deploy ทำโดย `deploy-production.yml` ตั้งแต่ 2027-01-02 ([ADR-0007](08-adr/ADR-0007-build-on-github.md))
 
 ```mermaid
 flowchart TD
@@ -33,7 +33,7 @@ flowchart TD
   A11Y --> APS
   LH --> APS
 
-  PUSH --> VERCEL["Vercel Git: build and deploy Production, not gated by CI"]
+  PUSH --> VERCEL["deploy-production.yml: build on GitHub, upload to Vercel, promote, smoke check, roll back on failure; not gated by CI"]
   VERCEL --> DS
   DS --> SMK{"state success and environment Production?"}
   SMK -- "yes" --> SM["deploy-smoke: scripts/deploy-smoke.sh https://bookchaowalit.com"]

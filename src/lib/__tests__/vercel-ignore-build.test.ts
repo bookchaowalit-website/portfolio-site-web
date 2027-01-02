@@ -66,9 +66,9 @@ test("builds when a site file moves into a folder the site does not use", (t) =>
   assert.equal(run({ VERCEL_GIT_PREVIOUS_SHA: first, VERCEL_GIT_COMMIT_REF: "main" }), BUILD);
 });
 
-test("Vercel deploys main and the preview/ branches, no other", () => {
+test("Vercel builds only the preview/ branches; GitHub builds main", () => {
   const { git, ignoreCommand } = JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf8"));
-  assert.deepEqual(git.deploymentEnabled, { "**": false, main: true, "preview/**": true });
+  assert.deepEqual(git.deploymentEnabled, { "**": false, main: false, "preview/**": true });
   assert.equal(ignoreCommand, "bash scripts/vercel-ignore-build.sh");
 });
 

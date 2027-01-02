@@ -1,6 +1,6 @@
 # ADR-0002 — Hosting บน Vercel Git integration; CI ไม่ deploy และ deploy-smoke ตรวจหลัง deploy
 
-- Status: **accepted (retro-documented)** — 2026-11-03
+- Status: **superseded by [ADR-0007](ADR-0007-build-on-github.md)** (2027-01-02); accepted (retro-documented) 2026-11-03
 
 ## Context
 Solo operator, free plan Vercel (100 deploy / 24 ชม. ใช้ร่วมทั้ง team), repo public ใช้ GitHub-hosted runner

@@ -1,9 +1,9 @@
 # Builds the site here (free on a public repository) and uploads the finished files, so Vercel does
-# not build it and should not bill Build CPU Minutes. Off until the owner has made the deploy key:
+# not build it: 2 billed CPU minutes instead of 8 (measured 2027-01-02). Ways to start it:
 # - Run by hand with mode "trial": builds and uploads, but visitors keep the current site.
 # - Run by hand with mode "live": the same, then the new build becomes bookchaowalit.com.
 # - A push to main goes live only when the repository variable DEPLOY_FROM_GITHUB is "on".
-#   Set "main" to false in vercel.json at the same time, or Vercel builds a second time.
+#   "main" is false in vercel.json for the same reason: otherwise Vercel builds a second time.
 # VERCEL_TOKEN is a secret of the environment "vercel-production" (main only), never of the repository.
 name: Deploy from GitHub
 
