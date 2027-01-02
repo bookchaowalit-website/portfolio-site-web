@@ -34,7 +34,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-production
+  # A trial has its own queue, so it never pushes out a live run that waits.
+  group: deploy-production-${{ inputs.mode == 'trial' && 'trial' || 'live' }}
   cancel-in-progress: false
 
 jobs:
@@ -44,7 +45,8 @@ jobs:
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'workflow_dispatch' || vars.DEPLOY_FROM_GITHUB == 'on')
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # The step limits add up to less than this, so there is always time left to go back.
+    timeout-minutes: 60
     environment: vercel-production
     env:
       VERCEL_ORG_ID: team_APNFvAx5YstCawatQ1MBneND
@@ -53,20 +55,24 @@ jobs:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - name: Checkout
+        timeout-minutes: 3
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       # Node 24 is the version set on the Vercel project, which also runs the functions.
       - name: Setup Node.js
+        timeout-minutes: 3
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24"
 
       - name: Install the Vercel CLI
+        timeout-minutes: 4
         run: npm install --global vercel@69.12.0
 
       - name: Read the project settings
+        timeout-minutes: 3
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
@@ -79,6 +85,7 @@ jobs:
       # The browser code must not be built without these (no analytics, no error reports), for example
       # when Vercel gives an empty value for a variable marked sensitive. Prints names only.
       - name: Check the public build variables
+        timeout-minutes: 1
         run: |
           file=.vercel/.env.production.local
           bad=0
@@ -90,10 +97,12 @@ jobs:
           exit "$bad"
 
       - name: Build
+        timeout-minutes: 15
         run: vercel build --prod --yes
 
       # Also proves in a trial that the way back can be found before visitors are moved.
       - name: Note the version that is live now
+        timeout-minutes: 1
         id: before
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
@@ -104,6 +113,7 @@ jobs:
           echo "Live before this run: $id" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the finished build
+        timeout-minutes: 8
         id: upload
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
@@ -113,6 +123,7 @@ jobs:
           echo "Uploaded, not live yet: $url" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Give visitors the new build
+        timeout-minutes: 6
         id: promote
         if: github.event_name == 'push' || inputs.mode == 'live'
         env:
@@ -121,10 +132,12 @@ jobs:
         run: vercel promote "$NEW_URL" --yes --timeout=5m
 
       - name: Smoke-check the production site
+        timeout-minutes: 5
         if: github.event_name == 'push' || inputs.mode == 'live'
         run: scripts/deploy-smoke.sh https://bookchaowalit.com
 
       - name: Go back to the version before
+        timeout-minutes: 6
         if: failure() && steps.promote.outcome != 'skipped' && steps.before.outputs.id != ''
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
