@@ -681,6 +681,7 @@ A push to `main` that changes the site is built by `.github/workflows/deploy-pro
 a public repository. Vercel only unpacks the finished files: 2 billed CPU minutes instead of 8 (measured 2027-01-02).
 The new build gets the domain, then the smoke check runs; when that fails the site goes back to the version before.
 
+- A push deploys only while the repository variable `DEPLOY_FROM_GITHUB` is `on`; without it `main` is not deployed at all.
 - By hand: run the workflow with mode `live`. Mode `trial` uploads the build but visitors keep the current site.
 - The key is a Vercel token for this project only, in the secret `VERCEL_TOKEN` of the GitHub environment
   `vercel-production` (branch `main` only). It ends on 2028-01-02: make a new one before that.
