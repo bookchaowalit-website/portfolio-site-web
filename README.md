@@ -685,7 +685,7 @@ The new build gets the domain, then the smoke check runs; when that fails the si
 - By hand: run the workflow with mode `live`. Mode `trial` uploads the build but visitors keep the current site.
 - The key is a Vercel token for this project only, in the secret `VERCEL_TOKEN` of the GitHub environment
   `vercel-production` (branch `main` only). It ends on 2028-01-02: make a new one before that.
-- A merge made with the workflow token `GITHUB_TOKEN` (autopilot) starts no push workflow: run it by hand then.
+- A merge by autopilot starts no push workflow, so `autopilot.yml` starts this one itself after such a merge.
 - Back to building on Vercel: set `main` to `true` in `vercel.json` and the repository variable `DEPLOY_FROM_GITHUB`
   to `off`, together.
 
