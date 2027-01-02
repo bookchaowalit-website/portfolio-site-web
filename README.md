@@ -675,6 +675,17 @@ Before each build `scripts/vercel-ignore-build.sh` also checks what changed: a p
 stories or CI files is not built, and the live site stays on the last build. To build anyway, push an empty commit or
 set `FORCE_BUILD=1` in the project's variables.
 
+### Building on GitHub instead of Vercel
+
+`.github/workflows/deploy-production.yml` builds the site on GitHub, which is free for a public repository, and
+uploads the finished files. It is off until a deploy key exists: a Vercel token for this project only, saved as the
+secret `VERCEL_TOKEN` of the GitHub environment `vercel-production` (branch `main` only).
+
+1. Run the workflow with mode `trial`. Visitors keep the current site; look at the new build in Vercel.
+2. Run it with mode `live` and check the site. It goes back to the previous version by itself when the smoke check fails.
+3. Set `main` to `false` in `vercel.json` and the repository variable `DEPLOY_FROM_GITHUB` to `on`, together.
+   A merge made with the workflow token `GITHUB_TOKEN` (autopilot) starts no push workflow: run this one by hand then.
+
 ### Environment Variables on Vercel
 
 Add all variables from `.env.example` in the Vercel dashboard. Mark `GITHUB_TOKEN` and `RESEND_API_KEY` as sensitive.
